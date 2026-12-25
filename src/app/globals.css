@@ -62,6 +62,7 @@ summary:hover {
 img {
   display: block;
   width: 100%;
+  height: auto;
 }
 header img {
   width: 105px;
@@ -749,6 +750,7 @@ details[open] summary:after {
 .big {
   max-height: 58vh;
   width: auto;
+  height: auto;
   max-width: 100%;
   margin: auto;
   object-fit: contain;

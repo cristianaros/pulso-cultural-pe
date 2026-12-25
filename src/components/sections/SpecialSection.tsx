@@ -1,0 +1,34 @@
+import { pulsoContent } from "@/data/pulsoContent";
+import { Bilingual } from "@/components/ui/Bilingual";
+import { SpecialTicketsClient } from "@/components/sections/SpecialTicketsClient";
+
+export function SpecialSection() {
+  const { special } = pulsoContent;
+
+  return (
+    <>
+      <section id="special">
+        <div className="wrap split">
+          <div>
+            <div className="kicker">{special.kicker}</div>
+            <h2>
+              <Bilingual text={special.heading} />
+            </h2>
+            <p>
+              <Bilingual text={special.description} />
+            </p>
+            <b>
+              <span>
+                <Bilingual text={special.tapPrompt} />
+              </span>
+            </b>
+          </div>
+
+          <SpecialTicketsClient />
+        </div>
+      </section>
+
+      <div className="trim" />
+    </>
+  );
+}

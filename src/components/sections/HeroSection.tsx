@@ -1,0 +1,93 @@
+import Image from "next/image";
+import { pulsoContent } from "@/data/pulsoContent";
+import { Bilingual } from "@/components/ui/Bilingual";
+
+export function HeroSection() {
+  const { hero } = pulsoContent;
+
+  return (
+    <>
+      <section className="hero">
+        <Image
+          className="land"
+          src={hero.land.src}
+          width={hero.land.width}
+          height={hero.land.height}
+          unoptimized={hero.land.unoptimized}
+          priority
+          alt=""
+        />
+        <Image
+          className="woman"
+          src={hero.woman.src}
+          width={hero.woman.width}
+          height={hero.woman.height}
+          unoptimized={hero.woman.unoptimized}
+          priority
+          alt=""
+        />
+        <Image
+          className="bird"
+          src={hero.bird.src}
+          width={hero.bird.width}
+          height={hero.bird.height}
+          unoptimized={hero.bird.unoptimized}
+          priority
+          alt=""
+        />
+
+        <div className="intro">
+          <h1>
+            <Image
+              src={hero.logo.src}
+              width={hero.logo.width}
+              height={hero.logo.height}
+              unoptimized={hero.logo.unoptimized}
+              priority
+              alt="PULSO"
+            />
+          </h1>
+
+          <div className="slogan">
+            <Bilingual text={hero.slogan} />
+          </div>
+
+          <div className="event">
+            <Bilingual text={hero.event} />
+          </div>
+
+          <div className="date">
+            {hero.dateStart}{" "}
+            <small>
+              <Bilingual text={hero.dayStart} />
+            </small>{" "}
+            — {hero.dateEnd}{" "}
+            <small>
+              <Bilingual text={hero.dayEnd} />
+            </small>
+          </div>
+
+          <div className="venue">
+            {`${hero.hours}\u3000`}
+            <span>
+              <Bilingual text={hero.admission} />
+            </span>
+            <br />
+            <span>
+              <Bilingual text={hero.venue} />
+            </span>
+          </div>
+
+          <a href="#visit" className="cta">
+            <span>
+              <Bilingual text={hero.cta} />
+            </span>
+            {"\u3000↓"}
+          </a>
+        </div>
+      </section>
+
+      <div className="trim" />
+    </>
+  );
+}

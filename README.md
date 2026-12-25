@@ -1,13 +1,13 @@
 # PULSO | ペルー文化展 — Alessandra Kohatsu
 
-Proyecto Next.js (App Router + TypeScript) que replica fielmente el diseño, las ilustraciones originales, la estructura y las interacciones bilingües (`JP / ES`) de `PULSO-Demo-Web.html`, listo para desplegar en **Vercel**.
+Aplicación web cultural bilingüe (`JP / ES`) construida con **Next.js 16 (App Router) + TypeScript estricto**, optimizada para carga instantánea en celulares al escanear los códigos QR de la exhibición y lista para desplegar en **Vercel**.
 
-## Estructura de archivos
+## Arquitectura Next.js + TypeScript
 
-- `public/assets/` — Activos vectoriales SVG e ilustraciones PNG originales (`logo-header.svg`, `logo-hero.svg`, `hero-woman.svg`, `hero-land.svg`, `bird.svg`, `flower.svg`, `flowers.svg`, `trim.svg`, `retablo.svg`, ilustraciones de `CULTURE`, `postcard0.png`, `bolsas.png` y `ticket0..2.png`).
-- `src/app/globals.css` — Hoja de estilos exacta del diseño original.
-- `src/data/pulsoContent.ts` — Textos bilingües (`JP / ES`), escenas culturales, desplegables, colección de productos y tickets conmemorativos.
-- `src/app/page.tsx` — Página completa con las 7 secciones (`HOME`, `ABOUT`, `CULTURE`, `RETABLO`, `GOODS`, `SPECIAL` y `EXHIBITION`), filtros, cambio de idioma y visor modal `<dialog>`.
+- **`src/types/pulso.ts`**: Interfaces y tipos estrictos de dominio (`Locale`, `BilingualText`, `ImageAsset`, `GoodItem`, `CommemorativeTicket`, `ModalState`, `PulsoSiteContent`).
+- **`src/data/pulsoContent.ts`**: Diccionario tipado (`satisfies PulsoSiteContent`) con todos los textos en japonés y español, rutas y dimensiones intrínsecas de activos.
+- **`src/app/page.tsx` & `src/components/sections/*.tsx`**: **Server Components** puros para la estructura de las 7 secciones (`HOME`, `ABOUT`, `CULTURE`, `RETABLO`, `GOODS`, `SPECIAL` y `EXHIBITION`), delegando únicamente las hojas interactivas a islas cliente ligeras (`Header`, `Bilingual`, `GoodsGalleryClient`, `SpecialTicketsClient`, `PreviewDialog`, `ScrollRevealObserver`).
+- **`public/assets/` & `next/image`**: Vectores SVG optimizados con SVGO y gráficos raster convertidos a WebP de alta nitidez (~680 KB en total, ~35 KB en portada inicial con `priority` para LCP inmediato y `CLS = 0`).
 
 ## Desarrollo y despliegue
 
@@ -16,4 +16,4 @@ npm install
 npm run dev
 ```
 
-Conecta el repositorio `cristianaros/pulso-cultural-pe` en **Vercel** con la configuración predeterminada de Next.js.
+Conecta `cristianaros/pulso-cultural-pe` en **Vercel** con los valores predeterminados de Next.js (`npm run build`).
