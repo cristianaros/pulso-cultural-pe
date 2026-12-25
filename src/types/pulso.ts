@@ -46,6 +46,7 @@ export interface GoodItem {
   readonly bgColor: `#${string}`;
   readonly assets: readonly ImageAsset[];
   readonly backAsset?: ImageAsset;
+  readonly featuredInAll?: boolean;
   readonly name: BilingualText;
   readonly description: BilingualText;
 }
@@ -124,6 +125,8 @@ export interface PulsoSiteContent {
     readonly modalReferenceNote: BilingualText;
     readonly viewBackLabel: BilingualText;
     readonly viewFrontLabel: BilingualText;
+    readonly expandAllLabel: BilingualText;
+    readonly collapseAllLabel: BilingualText;
   };
   readonly special: {
     readonly kicker: string;

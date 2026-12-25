@@ -322,16 +322,38 @@ summary {
 }
 .pin img {
   height: 65%;
-  padding: 9%;
+  width: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  padding: 8%;
   background: var(--c);
   border-radius: 50%;
   box-shadow: inset 1px -5px 8px #0002;
-  transform: rotate(-12deg);
+  transform: rotate(-10deg);
 }
 .key img {
-  height: 58%;
+  width: auto;
+  height: auto;
+  max-height: 58%;
+  max-width: 70%;
+  object-fit: contain;
   top: 31%;
   filter: drop-shadow(0 0 3px white) drop-shadow(3px 6px 3px #0003);
+}
+.more-wrap {
+  margin-top: 32px;
+  text-align: center;
+}
+.more-btn {
+  font-size: 14px;
+  border: 1px solid #17375942;
+  border-radius: 30px;
+  padding: 10px 22px;
+  background: white;
+}
+.more-btn:hover {
+  background: #143566;
+  color: white;
 }
 .key:before {
   content: '';

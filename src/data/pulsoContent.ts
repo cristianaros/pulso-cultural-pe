@@ -1,10 +1,276 @@
-import type { ImageAsset, PulsoSiteContent } from "@/types/pulso";
+import type {
+  BilingualText,
+  GoodItem,
+  ImageAsset,
+  PulsoSiteContent,
+} from "@/types/pulso";
 
 const STICKER_BACK_ASSET: ImageAsset = {
   src: "/assets/stickers/sticker-back.webp",
   width: 760,
   height: 692,
 };
+
+interface MotifDefinition {
+  readonly slug: string;
+  readonly asset: ImageAsset;
+  readonly motifName: BilingualText;
+  readonly stickerBg: `#${string}`;
+  readonly pinBg: `#${string}`;
+  readonly keyBg: `#${string}`;
+  readonly motifStory: BilingualText;
+}
+
+/**
+ * Los 12 motivos ilustrados oficiales de PULSO compartidos entre
+ * Stickers (ステッカー), Pins (缶バッジ) y Llaveros acrílicos (アクリルキーホルダー).
+ */
+const PULSO_MOTIFS: readonly MotifDefinition[] = [
+  {
+    slug: "01-pulso",
+    asset: {
+      src: "/assets/stickers/sticker-01-pulso.webp",
+      width: 760,
+      height: 520,
+    },
+    motifName: { ja: "PULSOロゴ", es: "Logo PULSO" },
+    stickerBg: "#fad6a8",
+    pinBg: "#f8bd38",
+    keyBg: "#b9d7f0",
+    motifStory: {
+      ja: "花とアンデスの階段文様をあしらった、展覧会「PULSO」のシンボルロゴデザイン。",
+      es: "Diseño con el logotipo oficial de PULSO coronado por una flor andina y greca escalonada.",
+    },
+  },
+  {
+    slug: "02-llama",
+    asset: {
+      src: "/assets/stickers/sticker-02-llama.webp",
+      width: 506,
+      height: 760,
+    },
+    motifName: { ja: "リャマ", es: "Llama" },
+    stickerBg: "#f3e3cc",
+    pinBg: "#fac2bd",
+    keyBg: "#a8cec0",
+    motifStory: {
+      ja: "色鮮やかなアンデス織りの布とポンポンで飾られた、穏やかな表情のリャマ。",
+      es: "Llama andina decorada con su tradicional manta tejida y coloridos pompones de lana.",
+    },
+  },
+  {
+    slug: "03-zampona",
+    asset: {
+      src: "/assets/stickers/sticker-03-zampona.webp",
+      width: 677,
+      height: 760,
+    },
+    motifName: { ja: "サンポーニャ", es: "Zampoña" },
+    stickerBg: "#b9d7f0",
+    pinBg: "#a8cec0",
+    keyBg: "#f8dfa1",
+    motifStory: {
+      ja: "アンデスの風を奏でる伝統楽器サンポーニャに、幾何学模様の織り帯を添えて。",
+      es: "Instrumento tradicional de viento andino decorado con cinta textil en zigzag y borlas.",
+    },
+  },
+  {
+    slug: "04-chakana",
+    asset: {
+      src: "/assets/stickers/sticker-04-chakana.webp",
+      width: 760,
+      height: 673,
+    },
+    motifName: { ja: "アンデス文様", es: "Greca Andina" },
+    stickerBg: "#f8dfa1",
+    pinBg: "#b9d7f0",
+    keyBg: "#fad6a8",
+    motifStory: {
+      ja: "アンデスの世界観を象徴する階段状の幾何学モチーフ（チャカナ）。",
+      es: "Símbolo geométrico escalonado inspirado en los tejidos ancestrales de los Andes.",
+    },
+  },
+  {
+    slug: "05-emblema",
+    asset: {
+      src: "/assets/stickers/sticker-05-emblema.webp",
+      width: 760,
+      height: 518,
+    },
+    motifName: { ja: "展覧会エンブレム", es: "Emblema Harajuku" },
+    stickerBg: "#fac2bd",
+    pinBg: "#fad6a8",
+    keyBg: "#f3e3cc",
+    motifStory: {
+      ja: "東京・原宿での開催日程（2027.3.5–3.7）を刻んだ来場記念エンブレム。",
+      es: "Emblema conmemorativo con las fechas de la exposición PULSO en Harajuku, Tokio.",
+    },
+  },
+  {
+    slug: "06-flor",
+    asset: {
+      src: "/assets/stickers/sticker-06-flor.webp",
+      width: 760,
+      height: 530,
+    },
+    motifName: { ja: "アンデスの花", es: "Flor Andina" },
+    stickerBg: "#fad6a8",
+    pinBg: "#f8bd38",
+    keyBg: "#fac2bd",
+    motifStory: {
+      ja: "レタブロの扉絵付けから着想を得た、ペルーの華やかな花モチーフ。",
+      es: "Motivo floral inspirado en los trazos pintados a mano de los retablos ayacuchanos.",
+    },
+  },
+  {
+    slug: "07-machu-picchu",
+    asset: {
+      src: "/assets/stickers/sticker-07-machu-picchu.webp",
+      width: 760,
+      height: 635,
+    },
+    motifName: { ja: "マチュピチュ", es: "Machu Picchu" },
+    stickerBg: "#a8cec0",
+    pinBg: "#f3e3cc",
+    keyBg: "#b9d7f0",
+    motifStory: {
+      ja: "黄金の太陽に照らされる、アンデスの石造りの遺跡と緑の段々畑。",
+      es: "Ciudadela inca y andenes verdes iluminados por el sol de las montañas.",
+    },
+  },
+  {
+    slug: "08-chullo",
+    asset: {
+      src: "/assets/stickers/sticker-08-chullo.webp",
+      width: 633,
+      height: 760,
+    },
+    motifName: { ja: "チューヨ", es: "Chullo" },
+    stickerBg: "#b9d7f0",
+    pinBg: "#fac2bd",
+    keyBg: "#f8dfa1",
+    motifStory: {
+      ja: "黄色いポンポンと階段文様が可愛らしい、アンデスの耳当て付きニット帽。",
+      es: "Gorro tradicional andino tejido con orejeras, grecas escalonadas y pompón.",
+    },
+  },
+  {
+    slug: "09-mapa-peru",
+    asset: {
+      src: "/assets/stickers/sticker-09-mapa-peru.webp",
+      width: 550,
+      height: 760,
+    },
+    motifName: { ja: "ペルー地図", es: "Mapa del Perú" },
+    stickerBg: "#f3e3cc",
+    pinBg: "#a8cec0",
+    keyBg: "#fad6a8",
+    motifStory: {
+      ja: "赤と白のナショナルカラーで描いた、故郷ペルーのシルエット。",
+      es: "Silueta del territorio peruano vestida con los colores rojo y blanco de su bandera.",
+    },
+  },
+  {
+    slug: "10-marinera",
+    asset: {
+      src: "/assets/stickers/sticker-10-marinera.webp",
+      width: 760,
+      height: 630,
+    },
+    motifName: { ja: "マリネラ", es: "Marinera" },
+    stickerBg: "#fac2bd",
+    pinBg: "#f8dfa1",
+    keyBg: "#b9d7f0",
+    motifStory: {
+      ja: "白いハンカチを掲げ、大きく広がる赤いスカートで舞う優雅な瞬間。",
+      es: "El giro elegante del pañuelo blanco y la falda roja en plena danza de marinera.",
+    },
+  },
+  {
+    slug: "11-torito",
+    asset: {
+      src: "/assets/stickers/sticker-11-torito.webp",
+      width: 741,
+      height: 760,
+    },
+    motifName: { ja: "プカラの牛", es: "Torito de Pucará" },
+    stickerBg: "#f8dfa1",
+    pinBg: "#b9d7f0",
+    keyBg: "#fac2bd",
+    motifStory: {
+      ja: "幸せと家内安全のお守りとして愛される、花模様の赤い陶器の牛。",
+      es: "Figura tradicional de cerámica andina, símbolo de protección, felicidad y prosperidad.",
+    },
+  },
+  {
+    slug: "13-ceviche",
+    asset: {
+      src: "/assets/stickers/sticker-13-ceviche.webp",
+      width: 651,
+      height: 760,
+    },
+    motifName: { ja: "セビーチェ", es: "Ceviche" },
+    stickerBg: "#a8cec0",
+    pinBg: "#fad6a8",
+    keyBg: "#a8cec0",
+    motifStory: {
+      ja: "ライムと赤玉ねぎ、唐辛子が彩る、ペルーを代表する一皿をイラストに。",
+      es: "El plato más emblemático del Perú con limón verde, cebolla roja, ají y culantro fresco.",
+    },
+  },
+];
+
+const GENERATED_PIN_ITEMS: readonly GoodItem[] = PULSO_MOTIFS.map((m) => ({
+  id: `pin-${m.slug}`,
+  category: "pin",
+  variant: "pin",
+  bgColor: m.pinBg,
+  assets: [m.asset],
+  featuredInAll: m.slug === "06-flor",
+  name: {
+    ja: `缶バッジ · ${m.motifName.ja}`,
+    es: `Pin · ${m.motifName.es}`,
+  },
+  description: {
+    ja: `${m.motifStory.ja} 胸元やバッグにペルーの彩りを添える缶バッジ仕様。`,
+    es: `${m.motifStory.es} Versión en pin circular para llevar un toque de color en la ropa o mochila.`,
+  },
+}));
+
+const GENERATED_KEYCHAIN_ITEMS: readonly GoodItem[] = PULSO_MOTIFS.map((m) => ({
+  id: `key-${m.slug}`,
+  category: "key",
+  variant: "key",
+  bgColor: m.keyBg,
+  assets: [m.asset],
+  featuredInAll: m.slug === "02-llama",
+  name: {
+    ja: `キーホルダー · ${m.motifName.ja}`,
+    es: `Llavero · ${m.motifName.es}`,
+  },
+  description: {
+    ja: `${m.motifStory.ja} 鍵やポーチに付けて毎日持ち歩けるアクリルキーホルダー仕様。`,
+    es: `${m.motifStory.es} Versión en llavero acrílico troquelado para acompañar tus llaves o bolso.`,
+  },
+}));
+
+const GENERATED_STICKER_ITEMS: readonly GoodItem[] = PULSO_MOTIFS.map((m) => ({
+  id: `sticker-${m.slug}`,
+  category: "stick",
+  variant: "stick",
+  bgColor: m.stickerBg,
+  assets: [m.asset],
+  backAsset: STICKER_BACK_ASSET,
+  featuredInAll: m.slug === "01-pulso",
+  name: {
+    ja: `ステッカー · ${m.motifName.ja}`,
+    es: `Sticker · ${m.motifName.es}`,
+  },
+  description: {
+    ja: `${m.motifStory.ja} ノートやスマートフォンに貼って楽しめるダイカットステッカー。`,
+    es: `${m.motifStory.es} Versión en sticker troquelado para personalizar libretas, laptop o celular.`,
+  },
+}));
 
 export const pulsoContent = {
   meta: {
@@ -216,8 +482,11 @@ export const pulsoContent = {
       { id: "all", label: { ja: "すべて", es: "Todo" } },
       { id: "post", label: { ja: "ポストカード", es: "Postal" } },
       { id: "tote", label: { ja: "トートバッグ", es: "Bolsa de tela" } },
-      { id: "pin", label: { ja: "缶バッジ", es: "Pin" } },
-      { id: "key", label: { ja: "アクリルキーホルダー", es: "Llavero acrílico" } },
+      { id: "pin", label: { ja: "缶バッジ", es: "Pins" } },
+      {
+        id: "key",
+        label: { ja: "アクリルキーホルダー", es: "Llaveros acrílicos" },
+      },
       { id: "stick", label: { ja: "ステッカー", es: "Stickers" } },
       { id: "bag", label: { ja: "紙袋", es: "Bolsas de papel" } },
     ],
@@ -228,6 +497,7 @@ export const pulsoContent = {
         variant: "post",
         bgColor: "#fac2bd",
         assets: [{ src: "/assets/postcard0.webp", width: 567, height: 840 }],
+        featuredInAll: true,
         name: { ja: "ポストカード", es: "Postal" },
         description: {
           ja: "マリネラの白いハンカチと、波のように広がる赤いスカート。踊りの一瞬を一枚に。",
@@ -240,291 +510,23 @@ export const pulsoContent = {
         variant: "tote",
         bgColor: "#a8cec0",
         assets: [],
+        featuredInAll: true,
         name: { ja: "トートバッグ", es: "Bolsa de tela" },
         description: {
           ja: "アヤクーチョのレタブロを、毎日持ち歩けるトートバッグに。",
           es: "Un retablo de Ayacucho para llevar a diario.",
         },
       },
-      {
-        id: "pin",
-        category: "pin",
-        variant: "pin",
-        bgColor: "#f8bd38",
-        assets: [
-          {
-            src: "/assets/flower.svg",
-            width: 130,
-            height: 122,
-            unoptimized: true,
-          },
-        ],
-        name: { ja: "缶バッジ", es: "Pin" },
-        description: {
-          ja: "ペルーの色を胸元やバッグに添える、小さなアクセント。",
-          es: "Un toque de color para la ropa o la mochila.",
-        },
-      },
-      {
-        id: "keychain",
-        category: "key",
-        variant: "key",
-        bgColor: "#b9d7f0",
-        assets: [
-          {
-            src: "/assets/bird.svg",
-            width: 450,
-            height: 415,
-            unoptimized: true,
-          },
-        ],
-        name: { ja: "アクリルキーホルダー", es: "Llavero acrílico" },
-        description: {
-          ja: "羽ばたくハチドリを、手のひらに収まるサイズに。",
-          es: "El colibrí del cartel, en una pieza que cabe en la palma de la mano.",
-        },
-      },
-      /* --- 12 Diseños Oficiales de Stickers PULSO --- */
-      {
-        id: "sticker-01-pulso",
-        category: "stick",
-        variant: "stick",
-        bgColor: "#fad6a8",
-        assets: [
-          {
-            src: "/assets/stickers/sticker-01-pulso.webp",
-            width: 760,
-            height: 520,
-          },
-        ],
-        backAsset: STICKER_BACK_ASSET,
-        name: { ja: "ステッカー · PULSOロゴ", es: "Sticker · Logo PULSO" },
-        description: {
-          ja: "花とアンデスの階段文様をあしらった、PULSOロゴのダイカットステッカー。",
-          es: "Sticker troquelado con el logotipo de PULSO, flor andina y greca escalonada.",
-        },
-      },
-      {
-        id: "sticker-02-llama",
-        category: "stick",
-        variant: "stick",
-        bgColor: "#f3e3cc",
-        assets: [
-          {
-            src: "/assets/stickers/sticker-02-llama.webp",
-            width: 506,
-            height: 760,
-          },
-        ],
-        backAsset: STICKER_BACK_ASSET,
-        name: { ja: "ステッカー · リャマ", es: "Sticker · Llama" },
-        description: {
-          ja: "色鮮やかな織り布とポンポンで飾られた、穏やかな表情のリャマ。",
-          es: "Llama andina decorada con su tradicional manta tejida y pompones de lana.",
-        },
-      },
-      {
-        id: "sticker-03-zampona",
-        category: "stick",
-        variant: "stick",
-        bgColor: "#b9d7f0",
-        assets: [
-          {
-            src: "/assets/stickers/sticker-03-zampona.webp",
-            width: 677,
-            height: 760,
-          },
-        ],
-        backAsset: STICKER_BACK_ASSET,
-        name: { ja: "ステッカー · サンポーニャ", es: "Sticker · Zampoña" },
-        description: {
-          ja: "アンデスの風を奏でる伝統楽器サンポーニャに、幾何学模様の帯を添えて。",
-          es: "Instrumento tradicional de viento andino decorado con cinta textil y borlas.",
-        },
-      },
-      {
-        id: "sticker-04-chakana",
-        category: "stick",
-        variant: "stick",
-        bgColor: "#f8dfa1",
-        assets: [
-          {
-            src: "/assets/stickers/sticker-04-chakana.webp",
-            width: 760,
-            height: 673,
-          },
-        ],
-        backAsset: STICKER_BACK_ASSET,
-        name: { ja: "ステッカー · アンデス文様", es: "Sticker · Greca Andina" },
-        description: {
-          ja: "アンデスの世界観を象徴する階段状の幾何学モチーフを配したステッカー。",
-          es: "Símbolo geométrico escalonado inspirado en los tejidos tradicionales de los Andes.",
-        },
-      },
-      {
-        id: "sticker-05-emblema",
-        category: "stick",
-        variant: "stick",
-        bgColor: "#fac2bd",
-        assets: [
-          {
-            src: "/assets/stickers/sticker-05-emblema.webp",
-            width: 760,
-            height: 518,
-          },
-        ],
-        backAsset: STICKER_BACK_ASSET,
-        name: {
-          ja: "ステッカー · 展覧会エンブレム",
-          es: "Sticker · Emblema Harajuku",
-        },
-        description: {
-          ja: "東京・原宿での開催日程（2027.3.5–3.7）を刻んだ、来場記念デザインのステッカー。",
-          es: "Sello conmemorativo con las fechas de la exposición PULSO en Harajuku, Tokio.",
-        },
-      },
-      {
-        id: "sticker-06-flor",
-        category: "stick",
-        variant: "stick",
-        bgColor: "#fad6a8",
-        assets: [
-          {
-            src: "/assets/stickers/sticker-06-flor.webp",
-            width: 760,
-            height: 530,
-          },
-        ],
-        backAsset: STICKER_BACK_ASSET,
-        name: { ja: "ステッカー · アンデスの花", es: "Sticker · Flor Andina" },
-        description: {
-          ja: "レタブロの絵付けから着想を得た、華やかな花モチーフのステッカー。",
-          es: "Motivo floral inspirado en los trazos pintados a mano de los retablos ayacuchanos.",
-        },
-      },
-      {
-        id: "sticker-07-machu-picchu",
-        category: "stick",
-        variant: "stick",
-        bgColor: "#a8cec0",
-        assets: [
-          {
-            src: "/assets/stickers/sticker-07-machu-picchu.webp",
-            width: 760,
-            height: 635,
-          },
-        ],
-        backAsset: STICKER_BACK_ASSET,
-        name: { ja: "ステッカー · マチュピチュ", es: "Sticker · Machu Picchu" },
-        description: {
-          ja: "黄金の太陽に照らされる、アンデスの石造りの遺跡と緑の段々畑。",
-          es: "Ciudadela inca y andenes verdes iluminados por el sol de las montañas.",
-        },
-      },
-      {
-        id: "sticker-08-chullo",
-        category: "stick",
-        variant: "stick",
-        bgColor: "#b9d7f0",
-        assets: [
-          {
-            src: "/assets/stickers/sticker-08-chullo.webp",
-            width: 633,
-            height: 760,
-          },
-        ],
-        backAsset: STICKER_BACK_ASSET,
-        name: { ja: "ステッカー · チューヨ", es: "Sticker · Chullo" },
-        description: {
-          ja: "黄色いポンポンと階段文様が可愛らしい、アンデスの耳当て付きニット帽。",
-          es: "Gorro tradicional andino tejido con orejeras, grecas escalonadas y pompón.",
-        },
-      },
-      {
-        id: "sticker-09-mapa-peru",
-        category: "stick",
-        variant: "stick",
-        bgColor: "#f3e3cc",
-        assets: [
-          {
-            src: "/assets/stickers/sticker-09-mapa-peru.webp",
-            width: 550,
-            height: 760,
-          },
-        ],
-        backAsset: STICKER_BACK_ASSET,
-        name: { ja: "ステッカー · ペルー地図", es: "Sticker · Mapa del Perú" },
-        description: {
-          ja: "赤と白のナショナルカラーで描いた、故郷ペルーのシルエット。",
-          es: "Silueta del territorio peruano vestida con los colores rojo y blanco de su bandera.",
-        },
-      },
-      {
-        id: "sticker-10-marinera",
-        category: "stick",
-        variant: "stick",
-        bgColor: "#fac2bd",
-        assets: [
-          {
-            src: "/assets/stickers/sticker-10-marinera.webp",
-            width: 760,
-            height: 630,
-          },
-        ],
-        backAsset: STICKER_BACK_ASSET,
-        name: { ja: "ステッカー · マリネラ", es: "Sticker · Marinera" },
-        description: {
-          ja: "白いハンカチを掲げ、大きく広がる赤いスカートで舞う優雅な瞬間。",
-          es: "El giro elegante del pañuelo blanco y la falda roja en plena danza de marinera.",
-        },
-      },
-      {
-        id: "sticker-11-torito",
-        category: "stick",
-        variant: "stick",
-        bgColor: "#f8dfa1",
-        assets: [
-          {
-            src: "/assets/stickers/sticker-11-torito.webp",
-            width: 741,
-            height: 760,
-          },
-        ],
-        backAsset: STICKER_BACK_ASSET,
-        name: {
-          ja: "ステッカー · プカラの牛",
-          es: "Sticker · Torito de Pucará",
-        },
-        description: {
-          ja: "幸せと家内安全のお守りとして愛される、花模様の赤い陶器の牛。",
-          es: "Figura tradicional de cerámica andina, símbolo de protección, felicidad y prosperidad.",
-        },
-      },
-      {
-        id: "sticker-13-ceviche",
-        category: "stick",
-        variant: "stick",
-        bgColor: "#a8cec0",
-        assets: [
-          {
-            src: "/assets/stickers/sticker-13-ceviche.webp",
-            width: 651,
-            height: 760,
-          },
-        ],
-        backAsset: STICKER_BACK_ASSET,
-        name: { ja: "ステッカー · セビーチェ", es: "Sticker · Ceviche" },
-        description: {
-          ja: "ライムと赤玉ねぎ、唐辛子が彩る、ペルーを代表する一皿をイラストに。",
-          es: "El plato más emblemático del Perú con limón verde, cebolla roja, ají y culantro fresco.",
-        },
-      },
+      ...GENERATED_PIN_ITEMS,
+      ...GENERATED_KEYCHAIN_ITEMS,
+      ...GENERATED_STICKER_ITEMS,
       {
         id: "paper-bags",
         category: "bag",
         variant: "bag",
         bgColor: "#f3e3cc",
         assets: [{ src: "/assets/bolsas.webp", width: 1200, height: 800 }],
+        featuredInAll: true,
         name: { ja: "紙袋", es: "Bolsas de papel" },
         description: {
           ja: "２枚を並べると、アンデスの女性とハチドリが向かい合います。",
@@ -547,6 +549,14 @@ export const pulsoContent = {
     viewFrontLabel: {
       ja: "表面デザインに戻る",
       es: "Volver al frente",
+    },
+    expandAllLabel: {
+      ja: "すべてのアイテムを見る（全39点） ＋",
+      es: "Ver los 39 diseños de la colección ＋",
+    },
+    collapseAllLabel: {
+      ja: "ピックアップ表示に戻す −",
+      es: "Mostrar vista resumida −",
     },
   },
   special: {
