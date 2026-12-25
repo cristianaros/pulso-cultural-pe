@@ -1,20 +1,24 @@
 import React from "react";
 import Image from "next/image";
-import type { GoodItem } from "@/types/pulso";
+import type { GoodItem, ImageAsset } from "@/types/pulso";
 
 export function GoodArtCard({
   item,
   priority = false,
+  overrideAsset,
 }: {
   readonly item: GoodItem;
   readonly priority?: boolean;
+  readonly overrideAsset?: ImageAsset;
 }) {
+  const assetsToRender = overrideAsset ? [overrideAsset] : item.assets;
+
   return (
     <span
       className={`art ${item.variant}`}
       style={{ "--bg": item.bgColor } as React.CSSProperties}
     >
-      {item.assets.map((asset) => (
+      {assetsToRender.map((asset) => (
         <Image
           key={asset.src}
           src={asset.src}

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useLanguage, usePreviewModal } from "@/context/PulsoProviders";
 import { pulsoContent } from "@/data/pulsoContent";
@@ -8,8 +8,9 @@ import { GoodArtCard } from "@/components/ui/GoodArtCard";
 
 export function PreviewDialog() {
   const { t } = useLanguage();
-  const { modal, stepModal, closeModal } = usePreviewModal();
+  const { modal, stepModal, closeModal, getActiveGoodList } = usePreviewModal();
   const dialogRef = useRef<HTMLDialogElement | null>(null);
+  const [flippedItemKey, setFlippedItemKey] = useState<string | null>(null);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -32,14 +33,17 @@ export function PreviewDialog() {
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [modal.open, stepModal]);
 
+  const activeGoodsList = getActiveGoodList();
   const activeTicket =
     pulsoContent.special.tickets[modal.index] ?? pulsoContent.special.tickets[0];
-  const activeGood =
-    pulsoContent.goods.items[modal.index] ?? pulsoContent.goods.items[0];
+  const activeGood = activeGoodsList[modal.index] ?? activeGoodsList[0];
   const totalCount =
     modal.mode === "ticket"
       ? pulsoContent.special.tickets.length
-      : pulsoContent.goods.items.length;
+      : activeGoodsList.length;
+
+  const currentGoodKey = `${modal.category}:${modal.index}:${modal.open}`;
+  const showBack = flippedItemKey === currentGoodKey;
 
   return (
     <dialog
@@ -87,12 +91,41 @@ export function PreviewDialog() {
               </h3>
             </>
           ) : (
-            <>
-              <GoodArtCard item={activeGood} priority />
-              <h3>{t(activeGood.name)}</h3>
-              <p>{t(activeGood.description)}</p>
-              <small>{t(pulsoContent.goods.modalReferenceNote)}</small>
-            </>
+            activeGood && (
+              <>
+                <GoodArtCard
+                  item={activeGood}
+                  priority
+                  overrideAsset={
+                    showBack && activeGood.backAsset
+                      ? activeGood.backAsset
+                      : undefined
+                  }
+                />
+                <div className="modal-head-row">
+                  <h3>{t(activeGood.name)}</h3>
+                  {activeGood.backAsset && (
+                    <button
+                      type="button"
+                      className="flip-btn"
+                      onClick={() =>
+                        setFlippedItemKey((prev) =>
+                          prev === currentGoodKey ? null : currentGoodKey
+                        )
+                      }
+                    >
+                      {t(
+                        showBack
+                          ? pulsoContent.goods.viewFrontLabel
+                          : pulsoContent.goods.viewBackLabel
+                      )}
+                    </button>
+                  )}
+                </div>
+                <p>{t(activeGood.description)}</p>
+                <small>{t(pulsoContent.goods.modalReferenceNote)}</small>
+              </>
+            )
           ))}
       </div>
 

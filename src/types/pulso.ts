@@ -32,12 +32,20 @@ export interface CultureAccordionItem {
 }
 
 export type GoodVariant = "post" | "tote" | "pin" | "key" | "stick" | "bag";
+export type GoodCategoryId = "all" | GoodVariant;
+
+export interface GoodFilterCategory {
+  readonly id: GoodCategoryId;
+  readonly label: BilingualText;
+}
 
 export interface GoodItem {
   readonly id: string;
+  readonly category: GoodVariant;
   readonly variant: GoodVariant;
   readonly bgColor: `#${string}`;
   readonly assets: readonly ImageAsset[];
+  readonly backAsset?: ImageAsset;
   readonly name: BilingualText;
   readonly description: BilingualText;
 }
@@ -54,6 +62,7 @@ export type ModalMode = "good" | "ticket";
 export interface ModalState {
   readonly open: boolean;
   readonly mode: ModalMode;
+  readonly category: GoodCategoryId;
   readonly index: number;
 }
 
@@ -109,10 +118,12 @@ export interface PulsoSiteContent {
   readonly goods: {
     readonly kicker: string;
     readonly heading: BilingualText;
-    readonly allFilter: BilingualText;
+    readonly categories: readonly GoodFilterCategory[];
     readonly items: readonly GoodItem[];
     readonly note: BilingualText;
     readonly modalReferenceNote: BilingualText;
+    readonly viewBackLabel: BilingualText;
+    readonly viewFrontLabel: BilingualText;
   };
   readonly special: {
     readonly kicker: string;
