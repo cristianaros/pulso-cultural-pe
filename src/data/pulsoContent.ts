@@ -220,39 +220,573 @@ const PULSO_MOTIFS: readonly MotifDefinition[] = [
   },
 ];
 
-const GENERATED_PIN_ITEMS: readonly GoodItem[] = PULSO_MOTIFS.map((m) => ({
-  id: `pin-${m.slug}`,
-  category: "pin",
-  variant: "pin",
-  bgColor: m.pinBg,
-  assets: [m.asset],
-  featuredInAll: m.slug === "06-flor",
-  name: {
-    ja: `缶バッジ · ${m.motifName.ja}`,
-    es: `Pin · ${m.motifName.es}`,
+const PIN_ITEMS: readonly GoodItem[] = [
+  {
+    id: "pin-logo",
+    category: "pin",
+    variant: "pin",
+    bgColor: "#f1e3cf",
+    assets: [{ src: "/assets/pins/pin-01-logo.webp", width: 757, height: 760 }],
+    name: { ja: "缶バッジ · PULSOロゴ", es: "Pin · Logo PULSO" },
+    description: {
+      ja: "PULSOの世界観を一つの丸い缶バッジに。胸元やバッグにペルーの彩りを添えます。",
+      es: "El universo de PULSO en un pin circular para llevar color peruano en la ropa o mochila.",
+    },
   },
-  description: {
-    ja: `${m.motifStory.ja} 胸元やバッグにペルーの彩りを添える缶バッジ仕様。`,
-    es: `${m.motifStory.es} Versión en pin circular para llevar un toque de color en la ropa o mochila.`,
+  {
+    id: "pin-mapa",
+    category: "pin",
+    variant: "pin",
+    bgColor: "#f4c9c4",
+    assets: [{ src: "/assets/pins/pin-02-mapa.webp", width: 760, height: 757 }],
+    name: { ja: "缶バッジ · ペルー地図", es: "Pin · Mapa del Perú" },
+    description: {
+      ja: "PULSOの世界観を一つの丸い缶バッジに。胸元やバッグにペルーの彩りを添えます。",
+      es: "El universo de PULSO en un pin circular para llevar color peruano en la ropa o mochila.",
+    },
   },
-}));
+  {
+    id: "pin-ceviche",
+    category: "pin",
+    variant: "pin",
+    bgColor: "#f6c6bf",
+    assets: [
+      { src: "/assets/pins/pin-03-ceviche.webp", width: 757, height: 760 },
+    ],
+    name: { ja: "缶バッジ · セビーチェ", es: "Pin · Ceviche" },
+    description: {
+      ja: "PULSOの世界観を一つの丸い缶バッジに。胸元やバッグにペルーの彩りを添えます。",
+      es: "El universo de PULSO en un pin circular para llevar color peruano en la ropa o mochila.",
+    },
+  },
+  {
+    id: "pin-retablo",
+    category: "pin",
+    variant: "pin",
+    bgColor: "#f1e3cf",
+    assets: [
+      { src: "/assets/pins/pin-04-retablo.webp", width: 757, height: 760 },
+    ],
+    name: { ja: "缶バッジ · レタブロ", es: "Pin · Retablo" },
+    description: {
+      ja: "PULSOの世界観を一つの丸い缶バッジに。胸元やバッグにペルーの彩りを添えます。",
+      es: "El universo de PULSO en un pin circular para llevar color peruano en la ropa o mochila.",
+    },
+  },
+  {
+    id: "pin-llama",
+    category: "pin",
+    variant: "pin",
+    bgColor: "#f4c9c4",
+    assets: [
+      { src: "/assets/pins/pin-05-llama.webp", width: 757, height: 760 },
+    ],
+    name: { ja: "缶バッジ · リャマ", es: "Pin · Llama" },
+    description: {
+      ja: "PULSOの世界観を一つの丸い缶バッジに。胸元やバッグにペルーの彩りを添えます。",
+      es: "El universo de PULSO en un pin circular para llevar color peruano en la ropa o mochila.",
+    },
+  },
+  {
+    id: "pin-machu-picchu",
+    category: "pin",
+    variant: "pin",
+    bgColor: "#b9d7f0",
+    assets: [
+      { src: "/assets/pins/pin-06-machu-picchu.webp", width: 757, height: 760 },
+    ],
+    name: { ja: "缶バッジ · マチュピチュ", es: "Pin · Machu Picchu" },
+    description: {
+      ja: "PULSOの世界観を一つの丸い缶バッジに。胸元やバッグにペルーの彩りを添えます。",
+      es: "El universo de PULSO en un pin circular para llevar color peruano en la ropa o mochila.",
+    },
+  },
+  {
+    id: "pin-marinera",
+    category: "pin",
+    variant: "pin",
+    bgColor: "#b9d7f0",
+    assets: [
+      { src: "/assets/pins/pin-07-marinera.webp", width: 760, height: 752 },
+    ],
+    name: { ja: "缶バッジ · マリネラ", es: "Pin · Marinera" },
+    description: {
+      ja: "PULSOの世界観を一つの丸い缶バッジに。胸元やバッグにペルーの彩りを添えます。",
+      es: "El universo de PULSO en un pin circular para llevar color peruano en la ropa o mochila.",
+    },
+  },
+  {
+    id: "pin-flor",
+    category: "pin",
+    variant: "pin",
+    bgColor: "#f1e3cf",
+    assets: [{ src: "/assets/pins/pin-08-flor.webp", width: 760, height: 760 }],
+    featuredInAll: true,
+    name: { ja: "缶バッジ · アンデスの花", es: "Pin · Flor Andina" },
+    description: {
+      ja: "PULSOの世界観を一つの丸い缶バッジに。胸元やバッグにペルーの彩りを添えます。",
+      es: "El universo de PULSO en un pin circular para llevar color peruano en la ropa o mochila.",
+    },
+  },
+  {
+    id: "pin-torito",
+    category: "pin",
+    variant: "pin",
+    bgColor: "#a8cec0",
+    assets: [
+      { src: "/assets/pins/pin-09-torito.webp", width: 757, height: 760 },
+    ],
+    name: { ja: "缶バッジ · プカラの牛", es: "Pin · Torito de Pucará" },
+    description: {
+      ja: "PULSOの世界観を一つの丸い缶バッジに。胸元やバッグにペルーの彩りを添えます。",
+      es: "El universo de PULSO en un pin circular para llevar color peruano en la ropa o mochila.",
+    },
+  },
+];
 
-const GENERATED_KEYCHAIN_ITEMS: readonly GoodItem[] = PULSO_MOTIFS.map((m) => ({
-  id: `key-${m.slug}`,
-  category: "key",
-  variant: "key",
-  bgColor: m.keyBg,
-  assets: [m.asset],
-  featuredInAll: m.slug === "02-llama",
-  name: {
-    ja: `キーホルダー · ${m.motifName.ja}`,
-    es: `Llavero · ${m.motifName.es}`,
+const KEYCHAIN_ITEMS: readonly GoodItem[] = [
+  {
+    id: "key-mapa",
+    category: "key",
+    variant: "key",
+    bgColor: "#e9e2f1",
+    assets: [
+      { src: "/assets/keychains/key-01-mapa.webp", width: 406, height: 746 },
+    ],
+    name: { ja: "キーホルダー · ペルー地図", es: "Llavero · Mapa del Perú" },
+    description: {
+      ja: "鍵やポーチに付けて毎日持ち歩ける、ダイカットのアクリルキーホルダー。",
+      es: "Llavero acrílico troquelado para acompañar tus llaves, mochila o bolso a diario.",
+    },
   },
-  description: {
-    ja: `${m.motifStory.ja} 鍵やポーチに付けて毎日持ち歩けるアクリルキーホルダー仕様。`,
-    es: `${m.motifStory.es} Versión en llavero acrílico troquelado para acompañar tus llaves o bolso.`,
+  {
+    id: "key-ceviche",
+    category: "key",
+    variant: "key",
+    bgColor: "#e9e2f1",
+    assets: [
+      { src: "/assets/keychains/key-02-ceviche.webp", width: 476, height: 668 },
+    ],
+    name: { ja: "キーホルダー · セビーチェ", es: "Llavero · Ceviche" },
+    description: {
+      ja: "鍵やポーチに付けて毎日持ち歩ける、ダイカットのアクリルキーホルダー。",
+      es: "Llavero acrílico troquelado para acompañar tus llaves, mochila o bolso a diario.",
+    },
   },
-}));
+  {
+    id: "key-chullo",
+    category: "key",
+    variant: "key",
+    bgColor: "#e9e2f1",
+    assets: [
+      { src: "/assets/keychains/key-03-chullo.webp", width: 422, height: 740 },
+    ],
+    name: { ja: "キーホルダー · チューヨ", es: "Llavero · Chullo" },
+    description: {
+      ja: "鍵やポーチに付けて毎日持ち歩ける、ダイカットのアクリルキーホルダー。",
+      es: "Llavero acrílico troquelado para acompañar tus llaves, mochila o bolso a diario.",
+    },
+  },
+  {
+    id: "key-marinera",
+    category: "key",
+    variant: "key",
+    bgColor: "#e9e2f1",
+    assets: [
+      {
+        src: "/assets/keychains/key-04-marinera.webp",
+        width: 500,
+        height: 643,
+      },
+    ],
+    name: { ja: "キーホルダー · マリネラ", es: "Llavero · Marinera" },
+    description: {
+      ja: "鍵やポーチに付けて毎日持ち歩ける、ダイカットのアクリルキーホルダー。",
+      es: "Llavero acrílico troquelado para acompañar tus llaves, mochila o bolso a diario.",
+    },
+  },
+  {
+    id: "key-torito",
+    category: "key",
+    variant: "key",
+    bgColor: "#e9e2f1",
+    assets: [
+      { src: "/assets/keychains/key-05-torito.webp", width: 513, height: 601 },
+    ],
+    name: { ja: "キーホルダー · プカラの牛", es: "Llavero · Torito de Pucará" },
+    description: {
+      ja: "鍵やポーチに付けて毎日持ち歩ける、ダイカットのアクリルキーホルダー。",
+      es: "Llavero acrílico troquelado para acompañar tus llaves, mochila o bolso a diario.",
+    },
+  },
+  {
+    id: "key-logo",
+    category: "key",
+    variant: "key",
+    bgColor: "#e9e2f1",
+    assets: [
+      { src: "/assets/keychains/key-06-logo.webp", width: 492, height: 676 },
+    ],
+    name: { ja: "キーホルダー · PULSOロゴ", es: "Llavero · Logo PULSO" },
+    description: {
+      ja: "鍵やポーチに付けて毎日持ち歩ける、ダイカットのアクリルキーホルダー。",
+      es: "Llavero acrílico troquelado para acompañar tus llaves, mochila o bolso a diario.",
+    },
+  },
+  {
+    id: "key-llama-montana",
+    category: "key",
+    variant: "key",
+    bgColor: "#e9e2f1",
+    assets: [
+      {
+        src: "/assets/keychains/key-07-llama-montana.webp",
+        width: 487,
+        height: 680,
+      },
+    ],
+    name: { ja: "キーホルダー · リャマと山", es: "Llavero · Llama y montaña" },
+    description: {
+      ja: "鍵やポーチに付けて毎日持ち歩ける、ダイカットのアクリルキーホルダー。",
+      es: "Llavero acrílico troquelado para acompañar tus llaves, mochila o bolso a diario.",
+    },
+  },
+  {
+    id: "key-retablo",
+    category: "key",
+    variant: "key",
+    bgColor: "#e9e2f1",
+    assets: [
+      { src: "/assets/keychains/key-08-retablo.webp", width: 476, height: 701 },
+    ],
+    name: { ja: "キーホルダー · レタブロ", es: "Llavero · Retablo" },
+    description: {
+      ja: "鍵やポーチに付けて毎日持ち歩ける、ダイカットのアクリルキーホルダー。",
+      es: "Llavero acrílico troquelado para acompañar tus llaves, mochila o bolso a diario.",
+    },
+  },
+  {
+    id: "key-llama",
+    category: "key",
+    variant: "key",
+    bgColor: "#e9e2f1",
+    assets: [
+      { src: "/assets/keychains/key-09-llama.webp", width: 473, height: 651 },
+    ],
+    featuredInAll: true,
+    name: { ja: "キーホルダー · リャマ", es: "Llavero · Llama" },
+    description: {
+      ja: "鍵やポーチに付けて毎日持ち歩ける、ダイカットのアクリルキーホルダー。",
+      es: "Llavero acrílico troquelado para acompañar tus llaves, mochila o bolso a diario.",
+    },
+  },
+  {
+    id: "key-emblema",
+    category: "key",
+    variant: "key",
+    bgColor: "#e9e2f1",
+    assets: [
+      { src: "/assets/keychains/key-10-emblema.webp", width: 504, height: 660 },
+    ],
+    name: {
+      ja: "キーホルダー · 展覧会エンブレム",
+      es: "Llavero · Emblema Harajuku",
+    },
+    description: {
+      ja: "鍵やポーチに付けて毎日持ち歩ける、ダイカットのアクリルキーホルダー。",
+      es: "Llavero acrílico troquelado para acompañar tus llaves, mochila o bolso a diario.",
+    },
+  },
+  {
+    id: "key-flor",
+    category: "key",
+    variant: "key",
+    bgColor: "#e9e2f1",
+    assets: [
+      { src: "/assets/keychains/key-11-flor.webp", width: 476, height: 689 },
+    ],
+    name: { ja: "キーホルダー · アンデスの花", es: "Llavero · Flor Andina" },
+    description: {
+      ja: "鍵やポーチに付けて毎日持ち歩ける、ダイカットのアクリルキーホルダー。",
+      es: "Llavero acrílico troquelado para acompañar tus llaves, mochila o bolso a diario.",
+    },
+  },
+  {
+    id: "key-machu-picchu",
+    category: "key",
+    variant: "key",
+    bgColor: "#e9e2f1",
+    assets: [
+      {
+        src: "/assets/keychains/key-12-machu-picchu.webp",
+        width: 528,
+        height: 590,
+      },
+    ],
+    name: { ja: "キーホルダー · マチュピチュ", es: "Llavero · Machu Picchu" },
+    description: {
+      ja: "鍵やポーチに付けて毎日持ち歩ける、ダイカットのアクリルキーホルダー。",
+      es: "Llavero acrílico troquelado para acompañar tus llaves, mochila o bolso a diario.",
+    },
+  },
+  {
+    id: "key-zampona",
+    category: "key",
+    variant: "key",
+    bgColor: "#e9e2f1",
+    assets: [
+      { src: "/assets/keychains/key-13-zampona.webp", width: 463, height: 688 },
+    ],
+    name: { ja: "キーホルダー · サンポーニャ", es: "Llavero · Zampoña" },
+    description: {
+      ja: "鍵やポーチに付けて毎日持ち歩ける、ダイカットのアクリルキーホルダー。",
+      es: "Llavero acrílico troquelado para acompañar tus llaves, mochila o bolso a diario.",
+    },
+  },
+  {
+    id: "key-logo-retablo",
+    category: "key",
+    variant: "key",
+    bgColor: "#e9e2f1",
+    assets: [
+      {
+        src: "/assets/keychains/key-14-logo-retablo.webp",
+        width: 476,
+        height: 701,
+      },
+    ],
+    name: { ja: "キーホルダー · PULSOレタブロ", es: "Llavero · Retablo PULSO" },
+    description: {
+      ja: "鍵やポーチに付けて毎日持ち歩ける、ダイカットのアクリルキーホルダー。",
+      es: "Llavero acrílico troquelado para acompañar tus llaves, mochila o bolso a diario.",
+    },
+  },
+];
+
+const NEW_STICKER_ITEMS: readonly GoodItem[] = [
+  {
+    id: "sticker-new-emblema",
+    category: "stick",
+    variant: "stick",
+    bgColor: "#fad6a8",
+    assets: [
+      {
+        src: "/assets/stickers/sticker-n-01-emblema.webp",
+        width: 660,
+        height: 450,
+      },
+    ],
+    name: {
+      ja: "ステッカー · 展覧会エンブレム",
+      es: "Sticker · Emblema Harajuku",
+    },
+    description: {
+      ja: "ノートやスマートフォンに貼って楽しめるダイカットステッカー。",
+      es: "Sticker troquelado para personalizar libretas, laptop o celular.",
+    },
+  },
+  {
+    id: "sticker-new-marinera",
+    category: "stick",
+    variant: "stick",
+    bgColor: "#fad6a8",
+    assets: [
+      {
+        src: "/assets/stickers/sticker-n-02-marinera.webp",
+        width: 640,
+        height: 531,
+      },
+    ],
+    name: { ja: "ステッカー · マリネラ", es: "Sticker · Marinera" },
+    description: {
+      ja: "ノートやスマートフォンに貼って楽しめるダイカットステッカー。",
+      es: "Sticker troquelado para personalizar libretas, laptop o celular.",
+    },
+  },
+  {
+    id: "sticker-new-patron",
+    category: "stick",
+    variant: "stick",
+    bgColor: "#fad6a8",
+    assets: [
+      {
+        src: "/assets/stickers/sticker-n-03-patron.webp",
+        width: 611,
+        height: 555,
+      },
+    ],
+    name: { ja: "ステッカー · PULSOパターン", es: "Sticker · Patrón PULSO" },
+    description: {
+      ja: "ノートやスマートフォンに貼って楽しめるダイカットステッカー。",
+      es: "Sticker troquelado para personalizar libretas, laptop o celular.",
+    },
+  },
+  {
+    id: "sticker-new-logo",
+    category: "stick",
+    variant: "stick",
+    bgColor: "#fad6a8",
+    assets: [
+      {
+        src: "/assets/stickers/sticker-n-04-logo.webp",
+        width: 657,
+        height: 449,
+      },
+    ],
+    name: {
+      ja: "ステッカー · PULSOロゴ（立体）",
+      es: "Sticker · Logo PULSO (relieve)",
+    },
+    description: {
+      ja: "ノートやスマートフォンに貼って楽しめるダイカットステッカー。",
+      es: "Sticker troquelado para personalizar libretas, laptop o celular.",
+    },
+  },
+  {
+    id: "sticker-new-flor",
+    category: "stick",
+    variant: "stick",
+    bgColor: "#fad6a8",
+    assets: [
+      {
+        src: "/assets/stickers/sticker-n-05-flor.webp",
+        width: 667,
+        height: 465,
+      },
+    ],
+    name: { ja: "ステッカー · アンデスの花", es: "Sticker · Flor Andina" },
+    description: {
+      ja: "ノートやスマートフォンに貼って楽しめるダイカットステッカー。",
+      es: "Sticker troquelado para personalizar libretas, laptop o celular.",
+    },
+  },
+  {
+    id: "sticker-new-torito",
+    category: "stick",
+    variant: "stick",
+    bgColor: "#fad6a8",
+    assets: [
+      {
+        src: "/assets/stickers/sticker-n-06-torito.webp",
+        width: 567,
+        height: 581,
+      },
+    ],
+    name: { ja: "ステッカー · プカラの牛", es: "Sticker · Torito de Pucará" },
+    description: {
+      ja: "ノートやスマートフォンに貼って楽しめるダイカットステッカー。",
+      es: "Sticker troquelado para personalizar libretas, laptop o celular.",
+    },
+  },
+  {
+    id: "sticker-new-chakana",
+    category: "stick",
+    variant: "stick",
+    bgColor: "#fad6a8",
+    assets: [
+      {
+        src: "/assets/stickers/sticker-n-07-chakana.webp",
+        width: 610,
+        height: 539,
+      },
+    ],
+    name: { ja: "ステッカー · アンデス文様", es: "Sticker · Greca Andina" },
+    description: {
+      ja: "ノートやスマートフォンに貼って楽しめるダイカットステッカー。",
+      es: "Sticker troquelado para personalizar libretas, laptop o celular.",
+    },
+  },
+  {
+    id: "sticker-new-chullo",
+    category: "stick",
+    variant: "stick",
+    bgColor: "#fad6a8",
+    assets: [
+      {
+        src: "/assets/stickers/sticker-n-08-chullo.webp",
+        width: 514,
+        height: 617,
+      },
+    ],
+    name: { ja: "ステッカー · チューヨ", es: "Sticker · Chullo" },
+    description: {
+      ja: "ノートやスマートフォンに貼って楽しめるダイカットステッカー。",
+      es: "Sticker troquelado para personalizar libretas, laptop o celular.",
+    },
+  },
+  {
+    id: "sticker-new-mapa",
+    category: "stick",
+    variant: "stick",
+    bgColor: "#fad6a8",
+    assets: [
+      {
+        src: "/assets/stickers/sticker-n-09-mapa.webp",
+        width: 471,
+        height: 653,
+      },
+    ],
+    name: { ja: "ステッカー · ペルー地図", es: "Sticker · Mapa del Perú" },
+    description: {
+      ja: "ノートやスマートフォンに貼って楽しめるダイカットステッカー。",
+      es: "Sticker troquelado para personalizar libretas, laptop o celular.",
+    },
+  },
+  {
+    id: "sticker-new-ceviche",
+    category: "stick",
+    variant: "stick",
+    bgColor: "#fad6a8",
+    assets: [
+      {
+        src: "/assets/stickers/sticker-n-10-ceviche.webp",
+        width: 474,
+        height: 553,
+      },
+    ],
+    name: { ja: "ステッカー · セビーチェ", es: "Sticker · Ceviche" },
+    description: {
+      ja: "ノートやスマートフォンに貼って楽しめるダイカットステッカー。",
+      es: "Sticker troquelado para personalizar libretas, laptop o celular.",
+    },
+  },
+  {
+    id: "sticker-new-machu-picchu",
+    category: "stick",
+    variant: "stick",
+    bgColor: "#fad6a8",
+    assets: [
+      {
+        src: "/assets/stickers/sticker-n-11-machu-picchu.webp",
+        width: 634,
+        height: 529,
+      },
+    ],
+    name: { ja: "ステッカー · マチュピチュ", es: "Sticker · Machu Picchu" },
+    description: {
+      ja: "ノートやスマートフォンに貼って楽しめるダイカットステッカー。",
+      es: "Sticker troquelado para personalizar libretas, laptop o celular.",
+    },
+  },
+  {
+    id: "sticker-new-llama",
+    category: "stick",
+    variant: "stick",
+    bgColor: "#fad6a8",
+    assets: [
+      {
+        src: "/assets/stickers/sticker-n-12-llama.webp",
+        width: 453,
+        height: 681,
+      },
+    ],
+    name: { ja: "ステッカー · リャマ", es: "Sticker · Llama" },
+    description: {
+      ja: "ノートやスマートフォンに貼って楽しめるダイカットステッカー。",
+      es: "Sticker troquelado para personalizar libretas, laptop o celular.",
+    },
+  },
+];
 
 const GENERATED_STICKER_ITEMS: readonly GoodItem[] = PULSO_MOTIFS.map((m) => ({
   id: `sticker-${m.slug}`,
@@ -382,7 +916,11 @@ export const pulsoContent = {
     scenes: [
       {
         id: "marinera",
-        asset: { src: "/assets/culture-marinera.webp", width: 228, height: 170 },
+        asset: {
+          src: "/assets/culture-marinera.webp",
+          width: 228,
+          height: 170,
+        },
         alt: "Marinera",
         title: { ja: "マリネラ", es: "Marinera" },
         description: {
@@ -523,9 +1061,10 @@ export const pulsoContent = {
           es: "Un retablo de Ayacucho para llevar a diario.",
         },
       },
-      ...GENERATED_PIN_ITEMS,
-      ...GENERATED_KEYCHAIN_ITEMS,
+      ...PIN_ITEMS,
+      ...KEYCHAIN_ITEMS,
       ...GENERATED_STICKER_ITEMS,
+      ...NEW_STICKER_ITEMS,
       {
         id: "paper-bags",
         category: "bag",
@@ -561,8 +1100,8 @@ export const pulsoContent = {
       es: "Reverso del sticker",
     },
     expandAllLabel: {
-      ja: "すべてのアイテムを見る（全39点） ＋",
-      es: "Ver los 39 diseños de la colección ＋",
+      ja: "すべてのアイテムを見る（全50点） ＋",
+      es: "Ver los 50 diseños de la colección ＋",
     },
     collapseAllLabel: {
       ja: "ピックアップ表示に戻す −",

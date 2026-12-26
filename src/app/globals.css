@@ -317,24 +317,19 @@ summary {
   top: 8%;
 }
 .pin img {
-  height: 65%;
   width: auto;
-  aspect-ratio: 1;
+  height: auto;
+  max-width: 80%;
+  max-height: 80%;
   object-fit: contain;
-  padding: 8%;
-  background: var(--c);
-  border-radius: 50%;
-  box-shadow: inset 1px -5px 8px #0002;
-  transform: rotate(-10deg);
+  filter: drop-shadow(2px 7px 6px #271e2933);
 }
 .key img {
   width: auto;
   height: auto;
-  max-height: 58%;
-  max-width: 70%;
+  max-height: 88%;
+  max-width: 84%;
   object-fit: contain;
-  top: 31%;
-  filter: drop-shadow(0 0 3px white) drop-shadow(3px 6px 3px #0003);
 }
 .more-wrap {
   margin-top: 32px;
@@ -350,16 +345,6 @@ summary {
 .more-btn:hover {
   background: #143566;
   color: white;
-}
-.key:before {
-  content: '';
-  position: absolute;
-  top: 9%;
-  height: 23%;
-  aspect-ratio: 1;
-  border-radius: 100%;
-  border: 5px solid #f5f5f5;
-  box-shadow: 1px 3px 4px #0004;
 }
 #visit {
   background: var(--n);
@@ -561,8 +546,7 @@ dialog p {
     border-radius: 9px;
     aspect-ratio: 1;
   }
-  .item .tote:after,
-  .item .key:before {
+  .item .tote:after {
     border-width: 4px;
   }
   .item .bag img {
