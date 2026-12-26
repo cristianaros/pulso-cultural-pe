@@ -293,12 +293,18 @@ export const pulsoContent = {
       { href: "#special", label: { ja: "記念券", es: "Tickets" } },
       { href: "#visit", label: { ja: "開催情報", es: "Visita" } },
     ],
-    langInitialAria: "Cambiar idioma",
     langToggleAria: {
-      ja: "Cambiar a español",
-      es: "日本語に切り替える",
+      ja: "スペイン語に切り替える",
+      es: "Cambiar a japonés",
     },
-    menuAria: "Menu",
+    menuOpenAria: {
+      ja: "メニューを開く",
+      es: "Abrir menú",
+    },
+    menuCloseAria: {
+      ja: "メニューを閉じる",
+      es: "Cerrar menú",
+    },
   },
   hero: {
     land: {
@@ -550,6 +556,10 @@ export const pulsoContent = {
       ja: "表面デザインに戻る",
       es: "Volver al frente",
     },
+    backAltSuffix: {
+      ja: "裏面デザイン",
+      es: "Reverso del sticker",
+    },
     expandAllLabel: {
       ja: "すべてのアイテムを見る（全39点） ＋",
       es: "Ver los 39 diseños de la colección ＋",
@@ -618,11 +628,14 @@ export const pulsoContent = {
   },
   footer: {
     copyright: "© 2027 PULSO · Alessandra Kohatsu ",
-    topAria: "Top",
+    topAria: {
+      ja: "ページの先頭へ戻る",
+      es: "Volver arriba",
+    },
   },
   dialog: {
-    closeAria: "Cerrar / 閉じる",
-    prevAria: "Anterior / 前へ",
-    nextAria: "Siguiente / 次へ",
+    closeAria: { ja: "閉じる", es: "Cerrar" },
+    prevAria: { ja: "前へ", es: "Anterior" },
+    nextAria: { ja: "次へ", es: "Siguiente" },
   },
 } satisfies PulsoSiteContent;

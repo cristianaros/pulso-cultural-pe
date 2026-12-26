@@ -14,7 +14,7 @@ export function HeroSection() {
           width={hero.land.width}
           height={hero.land.height}
           unoptimized={hero.land.unoptimized}
-          priority
+          loading="eager"
           alt=""
         />
         <Image
@@ -23,7 +23,7 @@ export function HeroSection() {
           width={hero.woman.width}
           height={hero.woman.height}
           unoptimized={hero.woman.unoptimized}
-          priority
+          loading="eager"
           alt=""
         />
         <Image
@@ -32,7 +32,7 @@ export function HeroSection() {
           width={hero.bird.width}
           height={hero.bird.height}
           unoptimized={hero.bird.unoptimized}
-          priority
+          loading="eager"
           alt=""
         />
 
@@ -43,7 +43,8 @@ export function HeroSection() {
               width={hero.logo.width}
               height={hero.logo.height}
               unoptimized={hero.logo.unoptimized}
-              priority
+              preload
+              fetchPriority="high"
               alt="PULSO"
             />
           </h1>

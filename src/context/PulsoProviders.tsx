@@ -19,16 +19,20 @@ import { pulsoContent } from "@/data/pulsoContent";
 
 interface LanguageContextValue {
   readonly locale: Locale;
-  readonly hasToggled: boolean;
   readonly toggleLocale: () => void;
   readonly t: (text: BilingualText) => string;
 }
 
 interface ModalContextValue {
   readonly modal: ModalState;
-  readonly openGood: (category: GoodCategoryId, indexInCategory: number) => void;
+  readonly openGood: (
+    category: GoodCategoryId,
+    indexInList: number,
+    featuredOnly?: boolean
+  ) => void;
   readonly openTicket: (index: number) => void;
   readonly stepModal: (delta: number) => void;
+  readonly toggleModalBack: () => void;
   readonly closeModal: () => void;
   readonly getActiveGoodList: () => readonly GoodItem[];
 }
@@ -44,20 +48,26 @@ function wrapIndex(index: number, length: number): number {
 }
 
 export function getGoodsByCategory(
-  category: GoodCategoryId
+  category: GoodCategoryId,
+  featuredOnly = false
 ): readonly GoodItem[] {
-  if (category === "all") return pulsoContent.goods.items;
+  if (category === "all") {
+    return featuredOnly
+      ? pulsoContent.goods.items.filter((item) => item.featuredInAll)
+      : pulsoContent.goods.items;
+  }
   return pulsoContent.goods.items.filter((item) => item.category === category);
 }
 
 export function PulsoProviders({ children }: { children: React.ReactNode }) {
   const [locale, setLocale] = useState<Locale>("ja");
-  const [hasToggled, setHasToggled] = useState(false);
   const [modal, setModal] = useState<ModalState>({
     open: false,
     mode: "good",
     category: "all",
+    featuredOnly: true,
     index: 0,
+    showBack: false,
   });
 
   useEffect(() => {
@@ -66,19 +76,21 @@ export function PulsoProviders({ children }: { children: React.ReactNode }) {
 
   const toggleLocale = useCallback(() => {
     setLocale((prev) => (prev === "ja" ? "es" : "ja"));
-    setHasToggled(true);
   }, []);
 
   const t = useCallback((text: BilingualText) => text[locale], [locale]);
 
   const openGood = useCallback(
-    (category: GoodCategoryId, indexInCategory: number) => {
-      const list = getGoodsByCategory(category);
+    (category: GoodCategoryId, indexInList: number, featuredOnly = false) => {
+      const effectiveFeatured = category === "all" && featuredOnly;
+      const list = getGoodsByCategory(category, effectiveFeatured);
       setModal({
         open: true,
         mode: "good",
         category,
-        index: wrapIndex(indexInCategory, list.length),
+        featuredOnly: effectiveFeatured,
+        index: wrapIndex(indexInList, list.length),
+        showBack: false,
       });
     },
     []
@@ -89,7 +101,9 @@ export function PulsoProviders({ children }: { children: React.ReactNode }) {
       open: true,
       mode: "ticket",
       category: "all",
+      featuredOnly: false,
       index: wrapIndex(index, TICKETS_COUNT),
+      showBack: false,
     });
   }, []);
 
@@ -98,26 +112,37 @@ export function PulsoProviders({ children }: { children: React.ReactNode }) {
       const total =
         prev.mode === "ticket"
           ? TICKETS_COUNT
-          : getGoodsByCategory(prev.category).length;
+          : getGoodsByCategory(prev.category, prev.featuredOnly).length;
+      if (total <= 1) return prev;
       return {
         ...prev,
         index: wrapIndex(prev.index + delta, total),
+        showBack: false,
       };
     });
   }, []);
 
+  const toggleModalBack = useCallback(() => {
+    setModal((prev) => ({
+      ...prev,
+      showBack: !prev.showBack,
+    }));
+  }, []);
+
   const closeModal = useCallback(() => {
-    setModal((prev) => (prev.open ? { ...prev, open: false } : prev));
+    setModal((prev) =>
+      prev.open ? { ...prev, open: false, showBack: false } : prev
+    );
   }, []);
 
   const getActiveGoodList = useCallback(
-    () => getGoodsByCategory(modal.category),
-    [modal.category]
+    () => getGoodsByCategory(modal.category, modal.featuredOnly),
+    [modal.category, modal.featuredOnly]
   );
 
   const langValue = useMemo<LanguageContextValue>(
-    () => ({ locale, hasToggled, toggleLocale, t }),
-    [locale, hasToggled, toggleLocale, t]
+    () => ({ locale, toggleLocale, t }),
+    [locale, toggleLocale, t]
   );
 
   const modalValue = useMemo<ModalContextValue>(
@@ -126,10 +151,19 @@ export function PulsoProviders({ children }: { children: React.ReactNode }) {
       openGood,
       openTicket,
       stepModal,
+      toggleModalBack,
       closeModal,
       getActiveGoodList,
     }),
-    [modal, openGood, openTicket, stepModal, closeModal, getActiveGoodList]
+    [
+      modal,
+      openGood,
+      openTicket,
+      stepModal,
+      toggleModalBack,
+      closeModal,
+      getActiveGoodList,
+    ]
   );
 
   return (

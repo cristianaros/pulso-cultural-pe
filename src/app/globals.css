@@ -15,9 +15,12 @@ h3 {
   margin: 0;
 }
 body {
-  font-family: Arial, 'Hiragino Kaku Gothic ProN', 'Noto Sans CJK JP', sans-serif;
+  font-family: Arial, "Hiragino Sans", "Noto Sans CJK JP", sans-serif;
   color: var(--n);
   background: var(--c);
+}
+body:has(dialog[open]) {
+  overflow: hidden;
 }
 a,
 button {
@@ -242,7 +245,7 @@ summary {
   font-weight: bold;
 }
 #goods {
-  background: #ffe9c5;
+  background: #fff7ea;
 }
 #gallery {
   display: grid;
@@ -277,6 +280,7 @@ summary {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 8px;
   margin-top: 14px;
   font-size: 18px;
 }
@@ -284,6 +288,7 @@ summary {
   content: '＋';
   color: var(--r);
   font-size: 24px;
+  flex-shrink: 0;
 }
 .art.bag img {
   width: 100%;
@@ -292,15 +297,6 @@ summary {
 }
 .post img {
   transform: rotate(-9deg);
-}
-.tickets img {
-  height: 70%;
-}
-.tickets img:first-child {
-  transform: translateX(-95%) rotate(-10deg);
-}
-.tickets img:last-child {
-  transform: translateX(95%) rotate(10deg);
 }
 .tote:before {
   content: '';
@@ -418,6 +414,10 @@ dialog p {
 }
 .arrows {
   justify-content: space-between;
+}
+.arrows button:disabled {
+  opacity: 0.3;
+  cursor: default;
 }
 .arrows span {
   font-size: 14px;
@@ -572,9 +572,6 @@ dialog p {
   h3 {
     font-size: 20px;
   }
-  #visit p {
-    margin: 5px 0 15px;
-  }
   footer {
     font-size: 11px;
     height: 60px;
@@ -585,28 +582,6 @@ dialog p {
   #close {
     top: 23px;
     right: 23px;
-  }
-}
-@media (max-width: 380px) {
-  .hero {
-    height: calc(460px + 56vw);
-  }
-  .venue {
-    font-size: 12px;
-  }
-  .intro {
-    padding-top: 28px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .bird {
-    animation: none;
-  }
-  .art img {
-    transition: none;
   }
 }
 .land {
@@ -642,9 +617,6 @@ dialog p {
   .woman {
     width: 41%;
   }
-}
-body {
-  font-family: Arial, "Hiragino Sans", "Noto Sans CJK JP", sans-serif;
 }
 #about {
   background: #c41528;
@@ -718,9 +690,6 @@ details[open] summary:after {
 #retablo {
   background: #133664;
   color: #fff4df;
-}
-#goods {
-  background: #fff7ea;
 }
 #filters {
   display: flex;
@@ -812,9 +781,6 @@ details[open] summary:after {
 dialog {
   max-height: 92dvh;
 }
-#close {
-  background: white;
-}
 @media (max-width: 1050px) {
   header,
   nav {
@@ -874,12 +840,34 @@ dialog {
     max-width: 80%;
     max-height: 80%;
   }
+  #visit p {
+    margin: 5px 0 15px;
+  }
   html:lang(es) .hero {
     height: calc(505px + 56vw);
   }
 }
+@media (max-width: 380px) {
+  .hero {
+    height: calc(460px + 56vw);
+  }
+  .venue {
+    font-size: 12px;
+  }
+  .intro {
+    padding-top: 28px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .bird,
   .flor {
     animation: none;
+  }
+  .art img,
+  .trio button {
+    transition: none;
   }
 }

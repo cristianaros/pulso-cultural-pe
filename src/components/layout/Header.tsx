@@ -6,7 +6,7 @@ import { useLanguage } from "@/context/PulsoProviders";
 import { pulsoContent } from "@/data/pulsoContent";
 
 export function Header() {
-  const { hasToggled, toggleLocale, t } = useLanguage();
+  const { toggleLocale, t } = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
   const { header } = pulsoContent;
 
@@ -29,7 +29,7 @@ export function Header() {
           width={header.logo.width}
           height={header.logo.height}
           unoptimized={header.logo.unoptimized}
-          priority
+          loading="eager"
           alt="PULSO"
         />
       </a>
@@ -50,7 +50,7 @@ export function Header() {
         id="lang"
         type="button"
         onClick={toggleLocale}
-        aria-label={hasToggled ? t(header.langToggleAria) : header.langInitialAria}
+        aria-label={t(header.langToggleAria)}
       >
         <span>JP</span> / <span>ES</span>
       </button>
@@ -60,7 +60,7 @@ export function Header() {
         type="button"
         aria-controls="nav"
         aria-expanded={menuOpen}
-        aria-label={header.menuAria}
+        aria-label={t(menuOpen ? header.menuCloseAria : header.menuOpenAria)}
         onClick={() => setMenuOpen((prev) => !prev)}
       >
         {menuOpen ? "×" : "☰"}

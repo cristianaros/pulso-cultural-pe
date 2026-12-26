@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import {
   getGoodsByCategory,
@@ -9,7 +9,7 @@ import {
 } from "@/context/PulsoProviders";
 import { pulsoContent } from "@/data/pulsoContent";
 import type { GoodCategoryId, ImageAsset } from "@/types/pulso";
-import { GoodArtCard } from "@/components/ui/GoodArtCard";
+import { GOOD_IMAGE_SIZES, GoodArtCard } from "@/components/ui/GoodArtCard";
 
 const PREWARM_ASSETS: readonly ImageAsset[] = (() => {
   const seen = new Set<string>();
@@ -35,29 +35,44 @@ export function GoodsGalleryClient() {
   const [selectedCategory, setSelectedCategory] =
     useState<GoodCategoryId>("all");
   const [expandedAll, setExpandedAll] = useState(false);
+  const [shouldPrewarm, setShouldPrewarm] = useState(false);
   const filtersRef = useRef<HTMLDivElement | null>(null);
   const { goods } = pulsoContent;
 
-  const categoryList = useMemo(
-    () => getGoodsByCategory(selectedCategory),
-    [selectedCategory]
-  );
-
-  const displayedEntries = useMemo(() => {
-    const withIndices = categoryList.map((item, idxInCategory) => ({
-      item,
-      idxInCategory,
-    }));
-    if (selectedCategory === "all" && !expandedAll) {
-      return withIndices.filter(({ item }) => item.featuredInAll);
+  // Defer prewarming until the visitor scrolls near #goods so initial 4G QR load stays ~35 KB
+  useEffect(() => {
+    if (shouldPrewarm || typeof window === "undefined") return;
+    const section = document.getElementById("goods");
+    if (!section || !("IntersectionObserver" in window)) {
+      const id = window.setTimeout(() => setShouldPrewarm(true), 1200);
+      return () => window.clearTimeout(id);
     }
-    return withIndices;
-  }, [categoryList, selectedCategory, expandedAll]);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldPrewarm(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "500px 0px" }
+    );
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, [shouldPrewarm]);
+
+  const isFeaturedOnly = selectedCategory === "all" && !expandedAll;
+
+  const displayedItems = useMemo(
+    () => getGoodsByCategory(selectedCategory, isFeaturedOnly),
+    [selectedCategory, isFeaturedOnly]
+  );
 
   const handleSelectFilter = (
     categoryId: GoodCategoryId,
     buttonIndex: number
   ) => {
+    setShouldPrewarm(true);
     setSelectedCategory(categoryId);
     requestAnimationFrame(() => {
       const btn = filtersRef.current?.children[buttonIndex] as
@@ -83,12 +98,14 @@ export function GoodsGalleryClient() {
       </div>
 
       <div id="gallery">
-        {displayedEntries.map(({ item, idxInCategory }) => (
+        {displayedItems.map((item, displayedIndex) => (
           <button
             key={item.id}
             type="button"
             className="item"
-            onClick={() => openGood(selectedCategory, idxInCategory)}
+            onClick={() =>
+              openGood(selectedCategory, displayedIndex, isFeaturedOnly)
+            }
           >
             <GoodArtCard item={item} />
             <b>{t(item.name)}</b>
@@ -101,38 +118,43 @@ export function GoodsGalleryClient() {
           <button
             type="button"
             className="more-btn"
-            onClick={() => setExpandedAll((prev) => !prev)}
+            onClick={() => {
+              setShouldPrewarm(true);
+              setExpandedAll((prev) => !prev);
+            }}
           >
             {t(expandedAll ? goods.collapseAllLabel : goods.expandAllLabel)}
           </button>
         </div>
       )}
 
-      <div
-        aria-hidden="true"
-        style={{
-          position: "absolute",
-          width: 0,
-          height: 0,
-          overflow: "hidden",
-          opacity: 0,
-          pointerEvents: "none",
-        }}
-      >
-        {PREWARM_ASSETS.map((asset) => (
-          <Image
-            key={asset.src}
-            src={asset.src}
-            width={asset.width}
-            height={asset.height}
-            unoptimized={asset.unoptimized}
-            loading="eager"
-            sizes="(max-width: 760px) 44vw, 400px"
-            quality={90}
-            alt=""
-          />
-        ))}
-      </div>
+      {shouldPrewarm && (
+        <div
+          aria-hidden="true"
+          style={{
+            position: "absolute",
+            width: 0,
+            height: 0,
+            overflow: "hidden",
+            opacity: 0,
+            pointerEvents: "none",
+          }}
+        >
+          {PREWARM_ASSETS.map((asset) => (
+            <Image
+              key={asset.src}
+              src={asset.src}
+              width={asset.width}
+              height={asset.height}
+              unoptimized={asset.unoptimized}
+              loading="eager"
+              sizes={GOOD_IMAGE_SIZES}
+              quality={90}
+              alt=""
+            />
+          ))}
+        </div>
+      )}
     </>
   );
 }

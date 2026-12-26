@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
 import Image from "next/image";
 import { useLanguage, usePreviewModal } from "@/context/PulsoProviders";
 import { pulsoContent } from "@/data/pulsoContent";
@@ -8,9 +8,9 @@ import { GoodArtCard } from "@/components/ui/GoodArtCard";
 
 export function PreviewDialog() {
   const { t } = useLanguage();
-  const { modal, stepModal, closeModal, getActiveGoodList } = usePreviewModal();
+  const { modal, stepModal, toggleModalBack, closeModal, getActiveGoodList } =
+    usePreviewModal();
   const dialogRef = useRef<HTMLDialogElement | null>(null);
-  const [flippedItemKey, setFlippedItemKey] = useState<string | null>(null);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -22,17 +22,6 @@ export function PreviewDialog() {
     }
   }, [modal.open]);
 
-  useEffect(() => {
-    if (!modal.open) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
-        stepModal(e.key === "ArrowLeft" ? -1 : 1);
-      }
-    };
-    document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
-  }, [modal.open, stepModal]);
-
   const activeGoodsList = getActiveGoodList();
   const activeTicket =
     pulsoContent.special.tickets[modal.index] ?? pulsoContent.special.tickets[0];
@@ -41,13 +30,23 @@ export function PreviewDialog() {
     modal.mode === "ticket"
       ? pulsoContent.special.tickets.length
       : activeGoodsList.length;
+  const canStep = totalCount > 1;
 
-  const currentGoodKey = `${modal.category}:${modal.index}:${modal.open}`;
-  const showBack = flippedItemKey === currentGoodKey;
+  useEffect(() => {
+    if (!modal.open || !canStep) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+        stepModal(e.key === "ArrowLeft" ? -1 : 1);
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [modal.open, canStep, stepModal]);
 
   return (
     <dialog
       ref={dialogRef}
+      aria-labelledby="modal-title"
       onClose={closeModal}
       onClick={(e) => {
         const dialog = dialogRef.current;
@@ -67,7 +66,7 @@ export function PreviewDialog() {
       <button
         id="close"
         type="button"
-        aria-label={pulsoContent.dialog.closeAria}
+        aria-label={t(pulsoContent.dialog.closeAria)}
         onClick={closeModal}
       >
         ×
@@ -83,10 +82,11 @@ export function PreviewDialog() {
                 alt={t(activeTicket.name)}
                 width={activeTicket.asset.width}
                 height={activeTicket.asset.height}
+                loading="eager"
                 sizes="272px"
                 quality={90}
               />
-              <h3>
+              <h3 id="modal-title">
                 {activeTicket.numberLabel} · {t(activeTicket.name)}
               </h3>
             </>
@@ -95,27 +95,30 @@ export function PreviewDialog() {
               <>
                 <GoodArtCard
                   item={activeGood}
-                  priority
+                  eager
+                  alt={
+                    modal.showBack && activeGood.backAsset
+                      ? `${t(activeGood.name)} (${t(
+                          pulsoContent.goods.backAltSuffix
+                        )})`
+                      : t(activeGood.name)
+                  }
                   overrideAsset={
-                    showBack && activeGood.backAsset
+                    modal.showBack && activeGood.backAsset
                       ? activeGood.backAsset
                       : undefined
                   }
                 />
                 <div className="modal-head-row">
-                  <h3>{t(activeGood.name)}</h3>
+                  <h3 id="modal-title">{t(activeGood.name)}</h3>
                   {activeGood.backAsset && (
                     <button
                       type="button"
                       className="flip-btn"
-                      onClick={() =>
-                        setFlippedItemKey((prev) =>
-                          prev === currentGoodKey ? null : currentGoodKey
-                        )
-                      }
+                      onClick={toggleModalBack}
                     >
                       {t(
-                        showBack
+                        modal.showBack
                           ? pulsoContent.goods.viewFrontLabel
                           : pulsoContent.goods.viewBackLabel
                       )}
@@ -133,7 +136,8 @@ export function PreviewDialog() {
         <button
           id="prev"
           type="button"
-          aria-label={pulsoContent.dialog.prevAria}
+          disabled={!canStep}
+          aria-label={t(pulsoContent.dialog.prevAria)}
           onClick={() => stepModal(-1)}
         >
           ←
@@ -144,7 +148,8 @@ export function PreviewDialog() {
         <button
           id="next"
           type="button"
-          aria-label={pulsoContent.dialog.nextAria}
+          disabled={!canStep}
+          aria-label={t(pulsoContent.dialog.nextAria)}
           onClick={() => stepModal(1)}
         >
           →

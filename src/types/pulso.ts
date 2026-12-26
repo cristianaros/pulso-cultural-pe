@@ -64,7 +64,9 @@ export interface ModalState {
   readonly open: boolean;
   readonly mode: ModalMode;
   readonly category: GoodCategoryId;
+  readonly featuredOnly: boolean;
   readonly index: number;
+  readonly showBack: boolean;
 }
 
 export interface PulsoSiteContent {
@@ -75,9 +77,9 @@ export interface PulsoSiteContent {
   readonly header: {
     readonly logo: ImageAsset;
     readonly nav: readonly NavLinkItem[];
-    readonly langInitialAria: string;
     readonly langToggleAria: BilingualText;
-    readonly menuAria: string;
+    readonly menuOpenAria: BilingualText;
+    readonly menuCloseAria: BilingualText;
   };
   readonly hero: {
     readonly land: ImageAsset;
@@ -125,6 +127,7 @@ export interface PulsoSiteContent {
     readonly modalReferenceNote: BilingualText;
     readonly viewBackLabel: BilingualText;
     readonly viewFrontLabel: BilingualText;
+    readonly backAltSuffix: BilingualText;
     readonly expandAllLabel: BilingualText;
     readonly collapseAllLabel: BilingualText;
   };
@@ -149,11 +152,11 @@ export interface PulsoSiteContent {
   };
   readonly footer: {
     readonly copyright: string;
-    readonly topAria: string;
+    readonly topAria: BilingualText;
   };
   readonly dialog: {
-    readonly closeAria: string;
-    readonly prevAria: string;
-    readonly nextAria: string;
+    readonly closeAria: BilingualText;
+    readonly prevAria: BilingualText;
+    readonly nextAria: BilingualText;
   };
 }

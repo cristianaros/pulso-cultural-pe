@@ -2,14 +2,18 @@ import React from "react";
 import Image from "next/image";
 import type { GoodItem, ImageAsset } from "@/types/pulso";
 
+export const GOOD_IMAGE_SIZES = "(max-width: 760px) 84vw, 492px";
+
 export function GoodArtCard({
   item,
-  priority = false,
+  eager = false,
   overrideAsset,
+  alt = "",
 }: {
   readonly item: GoodItem;
-  readonly priority?: boolean;
+  readonly eager?: boolean;
   readonly overrideAsset?: ImageAsset;
+  readonly alt?: string;
 }) {
   const assetsToRender = overrideAsset ? [overrideAsset] : item.assets;
 
@@ -22,13 +26,12 @@ export function GoodArtCard({
         <Image
           key={asset.src}
           src={asset.src}
-          alt=""
+          alt={alt}
           width={asset.width}
           height={asset.height}
           unoptimized={asset.unoptimized}
-          priority={priority}
-          loading={priority ? undefined : "eager"}
-          sizes="(max-width: 760px) 44vw, 400px"
+          loading={eager ? "eager" : "lazy"}
+          sizes={GOOD_IMAGE_SIZES}
           quality={90}
         />
       ))}

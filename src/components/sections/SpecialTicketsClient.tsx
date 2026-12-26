@@ -1,10 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { usePreviewModal } from "@/context/PulsoProviders";
+import { useLanguage, usePreviewModal } from "@/context/PulsoProviders";
 import { pulsoContent } from "@/data/pulsoContent";
 
 export function SpecialTicketsClient() {
+  const { t } = useLanguage();
   const { openTicket } = usePreviewModal();
 
   return (
@@ -16,11 +17,11 @@ export function SpecialTicketsClient() {
           onClick={() => openTicket(index)}
         >
           <Image
-            alt={ticket.numberLabel}
+            alt={`${ticket.numberLabel} · ${t(ticket.name)}`}
             src={ticket.asset.src}
             width={ticket.asset.width}
             height={ticket.asset.height}
-            loading="eager"
+            loading="lazy"
             sizes="272px"
             quality={90}
           />
