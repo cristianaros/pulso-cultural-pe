@@ -89,12 +89,9 @@ export function PulsoProviders({ children }: { children: React.ReactNode }) {
           getGoodsByCategory(category, effectiveFeatured).length,
         )
       ];
-      // Pins, llaveros y stickers navegan solo dentro de su propia categoría,
-      // incluso si se abrieron desde la vista "Todo".
-      const navCategory: GoodCategoryId =
-        clicked && ["pin", "key", "stick"].includes(clicked.category)
-          ? clicked.category
-          : category;
+      // Cada producto navega solo dentro de su propia categoría,
+      // incluso si se abrió desde la vista "Todo".
+      const navCategory: GoodCategoryId = clicked ? clicked.category : category;
       const navFeatured = navCategory === "all" && effectiveFeatured;
       const list = getGoodsByCategory(navCategory, navFeatured);
       const idx = clicked ? list.findIndex((g) => g.id === clicked.id) : -1;
