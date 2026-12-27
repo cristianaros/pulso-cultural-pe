@@ -11,6 +11,7 @@ export function PreviewDialog() {
   const { modal, stepModal, toggleModalBack, closeModal, getActiveGoodList } =
     usePreviewModal();
   const dialogRef = useRef<HTMLDialogElement | null>(null);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -24,7 +25,8 @@ export function PreviewDialog() {
 
   const activeGoodsList = getActiveGoodList();
   const activeTicket =
-    pulsoContent.special.tickets[modal.index] ?? pulsoContent.special.tickets[0];
+    pulsoContent.special.tickets[modal.index] ??
+    pulsoContent.special.tickets[0];
   const activeGood = activeGoodsList[modal.index] ?? activeGoodsList[0];
   const totalCount =
     modal.mode === "ticket"
@@ -48,6 +50,21 @@ export function PreviewDialog() {
       ref={dialogRef}
       aria-labelledby="modal-title"
       onClose={closeModal}
+      onTouchStart={(e) => {
+        const touch = e.touches[0];
+        touchStart.current = { x: touch.clientX, y: touch.clientY };
+      }}
+      onTouchEnd={(e) => {
+        const start = touchStart.current;
+        touchStart.current = null;
+        if (!start || !canStep) return;
+        const touch = e.changedTouches[0];
+        const dx = touch.clientX - start.x;
+        const dy = touch.clientY - start.y;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+          stepModal(dx < 0 ? 1 : -1);
+        }
+      }}
       onClick={(e) => {
         const dialog = dialogRef.current;
         if (dialog && e.target === dialog) {
@@ -99,7 +116,7 @@ export function PreviewDialog() {
                   alt={
                     modal.showBack && activeGood.backAsset
                       ? `${t(activeGood.name)} (${t(
-                          pulsoContent.goods.backAltSuffix
+                          pulsoContent.goods.backAltSuffix,
                         )})`
                       : t(activeGood.name)
                   }
@@ -120,7 +137,7 @@ export function PreviewDialog() {
                       {t(
                         modal.showBack
                           ? pulsoContent.goods.viewFrontLabel
-                          : pulsoContent.goods.viewBackLabel
+                          : pulsoContent.goods.viewBackLabel,
                       )}
                     </button>
                   )}

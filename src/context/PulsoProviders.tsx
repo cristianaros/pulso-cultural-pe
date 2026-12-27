@@ -28,7 +28,7 @@ interface ModalContextValue {
   readonly openGood: (
     category: GoodCategoryId,
     indexInList: number,
-    featuredOnly?: boolean
+    featuredOnly?: boolean,
   ) => void;
   readonly openTicket: (index: number) => void;
   readonly stepModal: (delta: number) => void;
@@ -49,7 +49,7 @@ function wrapIndex(index: number, length: number): number {
 
 export function getGoodsByCategory(
   category: GoodCategoryId,
-  featuredOnly = false
+  featuredOnly = false,
 ): readonly GoodItem[] {
   if (category === "all") {
     return featuredOnly
@@ -83,17 +83,31 @@ export function PulsoProviders({ children }: { children: React.ReactNode }) {
   const openGood = useCallback(
     (category: GoodCategoryId, indexInList: number, featuredOnly = false) => {
       const effectiveFeatured = category === "all" && featuredOnly;
-      const list = getGoodsByCategory(category, effectiveFeatured);
+      const clicked = getGoodsByCategory(category, effectiveFeatured)[
+        wrapIndex(
+          indexInList,
+          getGoodsByCategory(category, effectiveFeatured).length,
+        )
+      ];
+      // Pins, llaveros y stickers navegan solo dentro de su propia categoría,
+      // incluso si se abrieron desde la vista "Todo".
+      const navCategory: GoodCategoryId =
+        clicked && ["pin", "key", "stick"].includes(clicked.category)
+          ? clicked.category
+          : category;
+      const navFeatured = navCategory === "all" && effectiveFeatured;
+      const list = getGoodsByCategory(navCategory, navFeatured);
+      const idx = clicked ? list.findIndex((g) => g.id === clicked.id) : -1;
       setModal({
         open: true,
         mode: "good",
-        category,
-        featuredOnly: effectiveFeatured,
-        index: wrapIndex(indexInList, list.length),
+        category: navCategory,
+        featuredOnly: navFeatured,
+        index: idx >= 0 ? idx : wrapIndex(indexInList, list.length),
         showBack: false,
       });
     },
-    []
+    [],
   );
 
   const openTicket = useCallback((index: number) => {
@@ -131,18 +145,18 @@ export function PulsoProviders({ children }: { children: React.ReactNode }) {
 
   const closeModal = useCallback(() => {
     setModal((prev) =>
-      prev.open ? { ...prev, open: false, showBack: false } : prev
+      prev.open ? { ...prev, open: false, showBack: false } : prev,
     );
   }, []);
 
   const getActiveGoodList = useCallback(
     () => getGoodsByCategory(modal.category, modal.featuredOnly),
-    [modal.category, modal.featuredOnly]
+    [modal.category, modal.featuredOnly],
   );
 
   const langValue = useMemo<LanguageContextValue>(
     () => ({ locale, toggleLocale, t }),
-    [locale, toggleLocale, t]
+    [locale, toggleLocale, t],
   );
 
   const modalValue = useMemo<ModalContextValue>(
@@ -163,7 +177,7 @@ export function PulsoProviders({ children }: { children: React.ReactNode }) {
       toggleModalBack,
       closeModal,
       getActiveGoodList,
-    ]
+    ],
   );
 
   return (
