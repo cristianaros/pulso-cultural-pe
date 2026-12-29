@@ -1,3 +1,4 @@
+import { FloatingTopButton } from "@/components/ui/FloatingTopButton";
 import type { Metadata, Viewport } from "next";
 import { pulsoContent } from "@/data/pulsoContent";
 import { PulsoProviders } from "@/context/PulsoProviders";
@@ -5,7 +6,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "https://pulso-cultural-pe.vercel.app"
+    process.env.NEXT_PUBLIC_SITE_URL || "https://pulso-cultural-pe.vercel.app",
   ),
   title: pulsoContent.meta.title,
   description: pulsoContent.meta.description,
@@ -47,7 +48,10 @@ export default function RootLayout({
   return (
     <html lang="ja" suppressHydrationWarning>
       <body id="top">
-        <PulsoProviders>{children}</PulsoProviders>
+        <PulsoProviders>
+          {children}
+          <FloatingTopButton />
+        </PulsoProviders>
       </body>
     </html>
   );
