@@ -55,7 +55,7 @@ export function GoodsGalleryClient() {
           observer.disconnect();
         }
       },
-      { rootMargin: "500px 0px" }
+      { rootMargin: "500px 0px" },
     );
     observer.observe(section);
     return () => observer.disconnect();
@@ -65,19 +65,18 @@ export function GoodsGalleryClient() {
 
   const displayedItems = useMemo(
     () => getGoodsByCategory(selectedCategory, isFeaturedOnly),
-    [selectedCategory, isFeaturedOnly]
+    [selectedCategory, isFeaturedOnly],
   );
 
   const handleSelectFilter = (
     categoryId: GoodCategoryId,
-    buttonIndex: number
+    buttonIndex: number,
   ) => {
     setShouldPrewarm(true);
     setSelectedCategory(categoryId);
     requestAnimationFrame(() => {
       const btn = filtersRef.current?.children[buttonIndex] as
-        | HTMLButtonElement
-        | undefined;
+        HTMLButtonElement | undefined;
       btn?.focus({ preventScroll: true });
     });
   };
