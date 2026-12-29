@@ -82,24 +82,17 @@ export function PulsoProviders({ children }: { children: React.ReactNode }) {
 
   const openGood = useCallback(
     (category: GoodCategoryId, indexInList: number, featuredOnly = false) => {
-      const effectiveFeatured = category === "all" && featuredOnly;
-      const clicked = getGoodsByCategory(category, effectiveFeatured)[
-        wrapIndex(
-          indexInList,
-          getGoodsByCategory(category, effectiveFeatured).length,
-        )
-      ];
-      // Cada producto navega solo dentro de su propia categoría,
-      // incluso si se abrió desde la vista "Todo".
-      const navCategory: GoodCategoryId = clicked ? clicked.category : category;
-      const navFeatured = navCategory === "all" && effectiveFeatured;
-      const list = getGoodsByCategory(navCategory, navFeatured);
+      // Desde "Todo" el visor recorre todo el catálogo (agrupado por categoría,
+      // así que de un pin se pasa al siguiente pin); desde una pestaña de
+      // categoría solo recorre esa categoría.
+      const clicked = getGoodsByCategory(category, featuredOnly)[indexInList];
+      const list = getGoodsByCategory(category, false);
       const idx = clicked ? list.findIndex((g) => g.id === clicked.id) : -1;
       setModal({
         open: true,
         mode: "good",
-        category: navCategory,
-        featuredOnly: navFeatured,
+        category,
+        featuredOnly: false,
         index: idx >= 0 ? idx : wrapIndex(indexInList, list.length),
         showBack: false,
       });

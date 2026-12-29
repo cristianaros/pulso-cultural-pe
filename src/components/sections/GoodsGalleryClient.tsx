@@ -68,6 +68,23 @@ export function GoodsGalleryClient() {
     [selectedCategory, isFeaturedOnly],
   );
 
+  const swipeStart = useRef<{ x: number; y: number } | null>(null);
+
+  const handleGallerySwipeEnd = (e: React.TouchEvent) => {
+    const start = swipeStart.current;
+    swipeStart.current = null;
+    if (!start) return;
+    const touch = e.changedTouches[0];
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    const ids = goods.categories.map((c) => c.id);
+    const next = ids.indexOf(selectedCategory) + (dx < 0 ? 1 : -1);
+    if (next < 0 || next >= ids.length) return;
+    setShouldPrewarm(true);
+    setSelectedCategory(ids[next]);
+  };
+
   const handleSelectFilter = (
     categoryId: GoodCategoryId,
     buttonIndex: number,
@@ -96,7 +113,16 @@ export function GoodsGalleryClient() {
         ))}
       </div>
 
-      <div id="gallery">
+      <div
+        id="gallery"
+        onTouchStart={(e) => {
+          swipeStart.current = {
+            x: e.touches[0].clientX,
+            y: e.touches[0].clientY,
+          };
+        }}
+        onTouchEnd={handleGallerySwipeEnd}
+      >
         {displayedItems.map((item, displayedIndex) => (
           <button
             key={item.id}
