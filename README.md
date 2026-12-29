@@ -1,4 +1,4 @@
-# PULSO | ペルー文化展 — Alessandra Kohatsu
+# PULSO | ペルー文化展
 
 Aplicación web cultural bilingüe (`JP / ES`) construida con **Next.js 16 (App Router) + TypeScript estricto**, optimizada para carga instantánea en celulares al escanear los códigos QR de la exhibición y lista para desplegar en **Vercel**.
 

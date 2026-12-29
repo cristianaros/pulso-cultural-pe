@@ -10,7 +10,6 @@ export const metadata: Metadata = {
   ),
   title: pulsoContent.meta.title,
   description: pulsoContent.meta.description,
-  authors: [{ name: pulsoContent.about.author }],
   openGraph: {
     title: pulsoContent.meta.title,
     description: pulsoContent.meta.description,

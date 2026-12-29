@@ -810,7 +810,7 @@ export const pulsoContent = {
   meta: {
     title: "PULSO | ペルー文化展",
     description:
-      "ペルーの彩り、心に響く。2027.3.5(金) — 3.7(日) 10:00 – 16:00 東京デザイン専門学校 ギャラリーAMI ｜ Alessandra Kohatsu",
+      "ペルーの彩り、心に響く。2027.3.5(金) — 3.7(日) 10:00 – 16:00 東京デザイン専門学校 ギャラリーAMI",
   },
   header: {
     logo: {
@@ -905,7 +905,6 @@ export const pulsoContent = {
       ja: "日本で故郷のペルーについて話すと、よくマチュピチュやリャマの話になります。私が伝えたいのは、その先にある日々の暮らしです。お祭りの色彩、踊りのリズム、人々の温かさを、イラストと身近な雑貨に込めました。",
       es: "Cuando hablo de mi país en Japón, solemos empezar por Machu Picchu y las llamas. Quise contar también cómo se vive en el Perú. En mis ilustraciones y objetos cotidianos reúno los colores de las fiestas, el ritmo de la danza y la calidez de la gente.",
     },
-    author: "Alessandra Kohatsu",
   },
   culture: {
     kicker: "03\u3000/\u3000CULTURE",
@@ -1247,7 +1246,7 @@ export const pulsoContent = {
     mapsCta: { ja: "Google マップで見る", es: "Ver en Google Maps" },
   },
   footer: {
-    copyright: "© 2027 PULSO · Alessandra Kohatsu ",
+    copyright: "© 2027 PULSO",
     topAria: {
       ja: "ページの先頭へ戻る",
       es: "Volver arriba",

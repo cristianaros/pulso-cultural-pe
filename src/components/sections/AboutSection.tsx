@@ -26,7 +26,6 @@ export function AboutSection() {
         <p>
           <Bilingual text={about.body} />
         </p>
-        <b>{about.author}</b>
       </div>
     </section>
   );

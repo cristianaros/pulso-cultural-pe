@@ -103,7 +103,6 @@ export interface PulsoSiteContent {
     readonly heading: BilingualText;
     readonly lead: BilingualText;
     readonly body: BilingualText;
-    readonly author: string;
   };
   readonly culture: {
     readonly kicker: string;
