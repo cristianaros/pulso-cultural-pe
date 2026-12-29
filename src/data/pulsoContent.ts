@@ -1129,16 +1129,64 @@ export const pulsoContent = {
         },
       },
       {
-        id: "tote",
+        id: "tote-logo",
         category: "tote",
         variant: "tote",
         bgColor: "#a8cec0",
-        assets: [],
+        assets: [
+          {
+            src: "/assets/totebags/tote-01-logo.webp",
+            width: 313,
+            height: 580,
+          },
+        ],
         featuredInAll: true,
-        name: { ja: "トートバッグ", es: "Bolsa de tela" },
+        name: {
+          ja: "トートバッグ · PULSOロゴ",
+          es: "Bolsa de tela · Logo PULSO",
+        },
         description: {
-          ja: "アヤクーチョのレタブロを、毎日持ち歩けるトートバッグに。",
-          es: "Un retablo de Ayacucho para llevar a diario.",
+          ja: "花とアンデスの階段文様をあしらったPULSOロゴのトートバッグ。",
+          es: "Bolsa de tela con el logo de PULSO, la flor y la greca andina.",
+        },
+      },
+      {
+        id: "tote-llama",
+        category: "tote",
+        variant: "tote",
+        bgColor: "#a8cec0",
+        assets: [
+          {
+            src: "/assets/totebags/tote-02-llama-machu-picchu.webp",
+            width: 313,
+            height: 580,
+          },
+        ],
+        name: {
+          ja: "トートバッグ · リャマとマチュピチュ",
+          es: "Bolsa de tela · Llama y Machu Picchu",
+        },
+        description: {
+          ja: "アンデスの山とマチュピチュを背にしたリャマのトートバッグ。",
+          es: "Bolsa de tela con una llama frente a los Andes y Machu Picchu.",
+        },
+      },
+      {
+        id: "tote-marinera",
+        category: "tote",
+        variant: "tote",
+        bgColor: "#a8cec0",
+        assets: [
+          {
+            src: "/assets/totebags/tote-03-marinera.webp",
+            width: 313,
+            height: 580,
+          },
+        ],
+        name: { ja: "トートバッグ · マリネラ", es: "Bolsa de tela · Marinera" },
+        description: {
+          ja: "赤いスカートを広げて踊るマリネラのトートバッグ。",
+          es: "Bolsa de tela con la marinera y su falda roja en pleno baile.",
         },
       },
       ...PIN_ITEMS,
@@ -1180,8 +1228,8 @@ export const pulsoContent = {
       es: "Reverso del sticker",
     },
     expandAllLabel: {
-      ja: "すべてのアイテムを見る（全54点） ＋",
-      es: "Ver los 54 diseños de la colección ＋",
+      ja: "すべてのアイテムを見る（全56点） ＋",
+      es: "Ver los 56 diseños de la colección ＋",
     },
     collapseAllLabel: {
       ja: "ピックアップ表示に戻す −",
