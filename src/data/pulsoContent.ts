@@ -1049,6 +1049,87 @@ export const pulsoContent = {
         },
       },
       {
+        id: "postcard-peru-marinera",
+        category: "post",
+        variant: "post",
+        bgColor: "#fac2bd",
+        assets: [
+          {
+            src: "/assets/postcards/postcard-01-peru-marinera.webp",
+            width: 568,
+            height: 840,
+          },
+        ],
+        name: {
+          ja: "ポストカード · マリネラ「PERÚ」",
+          es: "Postal · PERÚ · Marinera",
+        },
+        description: {
+          ja: "赤いスカートが波打つ、ペルーを象徴するマリネラの一枚。",
+          es: "La marinera de falda roja que resume el espíritu del Perú.",
+        },
+      },
+      {
+        id: "postcard-llama-machu-picchu",
+        category: "post",
+        variant: "post",
+        bgColor: "#fac2bd",
+        assets: [
+          {
+            src: "/assets/postcards/postcard-02-llama-machu-picchu.webp",
+            width: 568,
+            height: 840,
+          },
+        ],
+        name: {
+          ja: "ポストカード · リャマとマチュピチュ",
+          es: "Postal · Llama y Machu Picchu",
+        },
+        description: {
+          ja: "アンデスの山々を背に歩くリャマと、マチュピチュの風景。",
+          es: "Una llama paseando frente a los Andes y Machu Picchu.",
+        },
+      },
+      {
+        id: "postcard-retablo",
+        category: "post",
+        variant: "post",
+        bgColor: "#fac2bd",
+        assets: [
+          {
+            src: "/assets/postcards/postcard-04-retablo.webp",
+            width: 568,
+            height: 840,
+          },
+        ],
+        name: { ja: "ポストカード · レタブロ", es: "Postal · Retablo" },
+        description: {
+          ja: "花模様に囲まれた、アヤクーチョのレタブロの降誕の場面。",
+          es: "El retablo ayacuchano de la natividad rodeado de flores.",
+        },
+      },
+      {
+        id: "postcard-reverso",
+        category: "post",
+        variant: "post",
+        bgColor: "#fac2bd",
+        assets: [
+          {
+            src: "/assets/postcards/postcard-03-reverso.webp",
+            width: 568,
+            height: 840,
+          },
+        ],
+        name: {
+          ja: "ポストカード · ポストカード（宛名面）",
+          es: "Postal · Postal (reverso)",
+        },
+        description: {
+          ja: "PULSOのリャマと花があしらわれた、ポストカードの宛名面。",
+          es: "El reverso de la postal con la llama y las flores de PULSO.",
+        },
+      },
+      {
         id: "tote",
         category: "tote",
         variant: "tote",
@@ -1100,8 +1181,8 @@ export const pulsoContent = {
       es: "Reverso del sticker",
     },
     expandAllLabel: {
-      ja: "すべてのアイテムを見る（全50点） ＋",
-      es: "Ver los 50 diseños de la colección ＋",
+      ja: "すべてのアイテムを見る（全54点） ＋",
+      es: "Ver los 54 diseños de la colección ＋",
     },
     collapseAllLabel: {
       ja: "ピックアップ表示に戻す −",
