@@ -917,8 +917,8 @@ export const pulsoContent = {
         id: "marinera",
         asset: {
           src: "/assets/culture-marinera.webp",
-          width: 228,
-          height: 170,
+          width: 840,
+          height: 630,
         },
         alt: "Marinera",
         title: { ja: "マリネラ", es: "Marinera" },
@@ -929,7 +929,7 @@ export const pulsoContent = {
       },
       {
         id: "llama",
-        asset: { src: "/assets/culture-llama.webp", width: 228, height: 170 },
+        asset: { src: "/assets/culture-llama.webp", width: 840, height: 630 },
         alt: "Llama",
         title: { ja: "リャマ", es: "Llama" },
         description: {
@@ -939,7 +939,7 @@ export const pulsoContent = {
       },
       {
         id: "retablo",
-        asset: { src: "/assets/culture-retablo.webp", width: 228, height: 170 },
+        asset: { src: "/assets/culture-retablo.webp", width: 840, height: 630 },
         alt: "Retablo",
         title: { ja: "レタブロ", es: "Retablo" },
         description: {
