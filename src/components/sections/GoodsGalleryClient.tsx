@@ -9,7 +9,7 @@ import {
 } from "@/context/PulsoProviders";
 import { pulsoContent } from "@/data/pulsoContent";
 import type { GoodCategoryId, ImageAsset } from "@/types/pulso";
-import { GOOD_IMAGE_SIZES, GoodArtCard } from "@/components/ui/GoodArtCard";
+import { GALLERY_IMAGE_SIZES, GoodArtCard } from "@/components/ui/GoodArtCard";
 
 const PREWARM_ASSETS: readonly ImageAsset[] = (() => {
   const seen = new Set<string>();
@@ -42,6 +42,15 @@ export function GoodsGalleryClient() {
   // Defer prewarming until the visitor scrolls near #goods so initial 4G QR load stays ~35 KB
   useEffect(() => {
     if (shouldPrewarm || typeof window === "undefined") return;
+    // No precargar nada extra con ahorro de datos o conexión muy lenta.
+    const conn = (
+      navigator as Navigator & {
+        connection?: { saveData?: boolean; effectiveType?: string };
+      }
+    ).connection;
+    if (conn?.saveData || /^(slow-2g|2g)$/.test(conn?.effectiveType ?? "")) {
+      return;
+    }
     const section = document.getElementById("goods");
     if (!section || !("IntersectionObserver" in window)) {
       const id = window.setTimeout(() => setShouldPrewarm(true), 1200);
@@ -132,7 +141,7 @@ export function GoodsGalleryClient() {
               openGood(selectedCategory, displayedIndex, isFeaturedOnly)
             }
           >
-            <GoodArtCard item={item} />
+            <GoodArtCard item={item} sizes={GALLERY_IMAGE_SIZES} />
             <b>{t(item.name)}</b>
           </button>
         ))}
@@ -173,7 +182,7 @@ export function GoodsGalleryClient() {
               height={asset.height}
               unoptimized={asset.unoptimized}
               loading="eager"
-              sizes={GOOD_IMAGE_SIZES}
+              sizes={GALLERY_IMAGE_SIZES}
               quality={90}
               alt=""
             />

@@ -4,7 +4,7 @@ import React, { useEffect, useRef } from "react";
 import Image from "next/image";
 import { useLanguage, usePreviewModal } from "@/context/PulsoProviders";
 import { pulsoContent } from "@/data/pulsoContent";
-import { GoodArtCard } from "@/components/ui/GoodArtCard";
+import { GOOD_IMAGE_SIZES, GoodArtCard } from "@/components/ui/GoodArtCard";
 
 export function PreviewDialog() {
   const { t } = useLanguage();
@@ -33,6 +33,19 @@ export function PreviewDialog() {
       ? pulsoContent.special.tickets.length
       : activeGoodsList.length;
   const canStep = totalCount > 1;
+  // Precarga las imágenes vecinas para que avanzar/retroceder sea instantáneo.
+  const neighborAssets =
+    modal.open && modal.mode === "good" && canStep
+      ? [-1, 1]
+          .map(
+            (d) =>
+              activeGoodsList[
+                (modal.index + d + activeGoodsList.length) %
+                  activeGoodsList.length
+              ]?.assets[0],
+          )
+          .filter((a): a is NonNullable<typeof a> => Boolean(a))
+      : [];
 
   useEffect(() => {
     if (!modal.open || !canStep) return;
@@ -88,6 +101,24 @@ export function PreviewDialog() {
       >
         ×
       </button>
+
+      {neighborAssets.length > 0 && (
+        <div aria-hidden="true" hidden>
+          {neighborAssets.map((asset) => (
+            <Image
+              key={asset.src}
+              src={asset.src}
+              alt=""
+              width={asset.width}
+              height={asset.height}
+              unoptimized={asset.unoptimized}
+              loading="eager"
+              sizes={GOOD_IMAGE_SIZES}
+              quality={90}
+            />
+          ))}
+        </div>
+      )}
 
       <div id="detail">
         {modal.open &&

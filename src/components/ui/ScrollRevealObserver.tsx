@@ -20,7 +20,7 @@ export function ScrollRevealObserver() {
               { opacity: 0, transform: "translateY(12px)" },
               { opacity: 1, transform: "none" },
             ],
-            { duration: 450 }
+            { duration: 450 },
           );
           observer.unobserve(target);
         }

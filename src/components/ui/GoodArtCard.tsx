@@ -3,17 +3,21 @@ import Image from "next/image";
 import type { GoodItem, ImageAsset } from "@/types/pulso";
 
 export const GOOD_IMAGE_SIZES = "(max-width: 760px) 84vw, 492px";
+/** Tamaño real de las tarjetas de la galería (2 columnas en móvil, 3 en escritorio). */
+export const GALLERY_IMAGE_SIZES = "(max-width: 1000px) 46vw, 380px";
 
 export function GoodArtCard({
   item,
   eager = false,
   overrideAsset,
   alt = "",
+  sizes = GOOD_IMAGE_SIZES,
 }: {
   readonly item: GoodItem;
   readonly eager?: boolean;
   readonly overrideAsset?: ImageAsset;
   readonly alt?: string;
+  readonly sizes?: string;
 }) {
   const assetsToRender = overrideAsset ? [overrideAsset] : item.assets;
 
@@ -31,7 +35,7 @@ export function GoodArtCard({
           height={asset.height}
           unoptimized={asset.unoptimized}
           loading={eager ? "eager" : "lazy"}
-          sizes={GOOD_IMAGE_SIZES}
+          sizes={sizes}
           quality={90}
         />
       ))}

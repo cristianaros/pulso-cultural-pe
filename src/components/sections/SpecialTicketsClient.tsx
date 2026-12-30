@@ -11,11 +11,7 @@ export function SpecialTicketsClient() {
   return (
     <div className="trio">
       {pulsoContent.special.tickets.map((ticket, index) => (
-        <button
-          key={ticket.id}
-          type="button"
-          onClick={() => openTicket(index)}
-        >
+        <button key={ticket.id} type="button" onClick={() => openTicket(index)}>
           <Image
             alt={`${ticket.numberLabel} · ${t(ticket.name)}`}
             src={ticket.asset.src}
