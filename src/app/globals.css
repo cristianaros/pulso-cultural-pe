@@ -381,6 +381,92 @@ details[open] summary:after {
   background: #133664;
   color: #fff4df;
 }
+.retablo-figure {
+  width: 100%;
+  max-width: 500px;
+  margin: auto;
+}
+.retablo-stage {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 920 / 940;
+  padding: 0;
+  background: transparent;
+}
+.retablo-stage img.retablo-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  transition: opacity 450ms ease;
+}
+.retablo-closed {
+  opacity: 1;
+}
+.retablo-stage.is-open .retablo-closed {
+  opacity: 0;
+}
+.retablo-open {
+  opacity: 0;
+}
+.retablo-stage.is-open .retablo-open {
+  opacity: 1;
+}
+.retablo-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+.retablo-toggle-btn {
+  background: var(--r);
+  color: #fff;
+  border-radius: 45px;
+  padding: 11px 30px;
+  min-height: 44px;
+  font-size: 15px;
+  transition: background-color 0.2s;
+}
+.retablo-toggle-btn:hover {
+  background: #9e182b;
+}
+.retablo-zoom-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #fff4df66;
+  color: #fff4df;
+  font-size: 20px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.retablo-zoom-btn:hover {
+  background: #fff4df;
+  color: #133664;
+}
+.retablo-modal-stage {
+  background: #133664;
+  border-radius: 14px;
+  padding: 16px;
+  display: grid;
+  place-items: center;
+}
+.retablo-modal-img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 58vh;
+  object-fit: contain;
+  margin: auto;
+}
 #goods {
   background: #fff7ea;
 }
@@ -681,8 +767,13 @@ dialog::backdrop {
   width: min(96vw, 920px);
   margin: auto;
 }
+.modal-shell:not(:has(.cat-nav-desktop)) {
+  grid-template-columns: minmax(0, 520px);
+  justify-content: center;
+}
 .modal-card {
   position: relative;
+  width: 100%;
   border-radius: 20px;
   padding: 22px 24px;
   background: var(--c);
@@ -762,6 +853,7 @@ dialog small {
 .arrows span {
   font-size: 14px;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 .cat-nav {
   font-size: 15px;
@@ -1164,7 +1256,8 @@ dialog small {
   .art img,
   .ticket-inner,
   .trio,
-  .ticket-card {
+  .ticket-card,
+  .retablo-layer {
     transition: none;
   }
 }

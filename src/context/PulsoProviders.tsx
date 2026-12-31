@@ -34,6 +34,7 @@ interface ModalContextValue {
   readonly modal: ModalState;
   readonly openGood: (category: GoodCategoryId, indexInList: number) => void;
   readonly openTicket: (index: number) => void;
+  readonly openRetablo: (index: number) => void;
   readonly stepModal: (delta: number) => void;
   readonly stepModalCategory: (delta: number) => void;
   readonly canStepCategory: (delta: number) => boolean;
@@ -46,6 +47,7 @@ const LanguageContext = createContext<LanguageContextValue | null>(null);
 const ModalContext = createContext<ModalContextValue | null>(null);
 
 const TICKETS_COUNT = pulsoContent.special.tickets.length;
+const RETABLO_COUNT = pulsoContent.retablo.photos.length;
 
 export function getGoodsByCategory(
   category: GoodCategoryId,
@@ -102,12 +104,25 @@ export function PulsoProviders({ children }: { children: React.ReactNode }) {
     });
   }, []);
 
+  const openRetablo = useCallback((index: number) => {
+    setModal({
+      open: true,
+      mode: "retablo",
+      category: "all",
+      featuredOnly: false,
+      index: clampIndex(index, RETABLO_COUNT),
+      showBack: false,
+    });
+  }, []);
+
   const stepModal = useCallback((delta: number) => {
     setModal((prev) => {
       const total =
         prev.mode === "ticket"
           ? TICKETS_COUNT
-          : getGoodsByCategory(prev.category).length;
+          : prev.mode === "retablo"
+            ? RETABLO_COUNT
+            : getGoodsByCategory(prev.category).length;
       const nextIndex = stepVariantIndex(prev.index, delta, total);
       if (nextIndex === prev.index) return prev;
       return {
@@ -178,6 +193,7 @@ export function PulsoProviders({ children }: { children: React.ReactNode }) {
       modal,
       openGood,
       openTicket,
+      openRetablo,
       stepModal,
       stepModalCategory,
       canStepCategory,
@@ -189,6 +205,7 @@ export function PulsoProviders({ children }: { children: React.ReactNode }) {
       modal,
       openGood,
       openTicket,
+      openRetablo,
       stepModal,
       stepModalCategory,
       canStepCategory,

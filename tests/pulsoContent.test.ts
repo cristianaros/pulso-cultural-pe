@@ -38,12 +38,17 @@ test("section 03 Culture has intro, 3 scenes, explore CTA, and 5 details", () =>
   );
 });
 
-test("section 04 Retablo has 3 paragraphs", () => {
+test("section 04 Retablo has 3 paragraphs and 12 transparent photos", () => {
   assert.equal(
     pulsoContent.retablo.heading.es,
     "Una historia dentro de una pequeña caja",
   );
   assert.equal(pulsoContent.retablo.paragraphs.length, 3);
+  assert.equal(pulsoContent.retablo.photos.length, 12);
+  assert.equal(pulsoContent.retablo.openDoorsLabel.ja, "扉を開く");
+  assert.equal(pulsoContent.retablo.openDoorsLabel.es, "Abrir puertas");
+  assert.equal(pulsoContent.retablo.closeDoorsLabel.ja, "扉を閉じる");
+  assert.equal(pulsoContent.retablo.closeDoorsLabel.es, "Cerrar puertas");
 });
 
 test("section 05 Goods omits duplicate postcard0, omits sticker backs, and uses category-only names", () => {

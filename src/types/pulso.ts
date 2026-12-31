@@ -59,7 +59,7 @@ export interface CommemorativeTicket {
   readonly name: BilingualText;
 }
 
-export type ModalMode = "good" | "ticket";
+export type ModalMode = "good" | "ticket" | "retablo";
 
 export interface ModalState {
   readonly open: boolean;
@@ -68,6 +68,12 @@ export interface ModalState {
   readonly featuredOnly: boolean;
   readonly index: number;
   readonly showBack: boolean;
+}
+
+export interface RetabloPhoto {
+  readonly id: string;
+  readonly asset: ImageAsset;
+  readonly alt: BilingualText;
 }
 
 export interface PulsoSiteContent {
@@ -122,12 +128,17 @@ export interface PulsoSiteContent {
     readonly details: readonly CultureAccordionItem[];
   };
   readonly retablo: {
-    readonly illustration: ImageAsset;
+    readonly photos: readonly RetabloPhoto[];
     readonly caption: string;
     readonly kickerPrefix: string;
     readonly kickerLabel: BilingualText;
     readonly heading: BilingualText;
     readonly paragraphs: readonly [BilingualText, BilingualText, BilingualText];
+    readonly openDoorsLabel: BilingualText;
+    readonly closeDoorsLabel: BilingualText;
+    readonly zoomLabel: BilingualText;
+    readonly prevPhotoAria: BilingualText;
+    readonly nextPhotoAria: BilingualText;
   };
   readonly goods: {
     readonly kickerPrefix: string;

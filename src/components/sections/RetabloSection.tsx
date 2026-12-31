@@ -1,6 +1,6 @@
-import Image from "next/image";
 import { pulsoContent } from "@/data/pulsoContent";
 import { Bilingual } from "@/components/ui/Bilingual";
+import { RetabloGalleryClient } from "@/components/sections/RetabloGalleryClient";
 
 export function RetabloSection() {
   const { retablo } = pulsoContent;
@@ -8,16 +8,7 @@ export function RetabloSection() {
   return (
     <section id="retablo">
       <div className="wrap split">
-        <figure>
-          <Image
-            src={retablo.illustration.src}
-            alt="Retablo"
-            width={retablo.illustration.width}
-            height={retablo.illustration.height}
-            unoptimized={retablo.illustration.unoptimized}
-          />
-          <figcaption>{retablo.caption}</figcaption>
-        </figure>
+        <RetabloGalleryClient />
         <div>
           <div className="kicker">
             {retablo.kickerPrefix}

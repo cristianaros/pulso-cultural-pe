@@ -1031,14 +1031,148 @@ export const pulsoContent = {
     ],
   },
   retablo: {
-    illustration: {
-      src: "/assets/retablo.svg",
-      width: 958,
-      height: 810,
-      unoptimized: true,
-    },
-    caption: "AYACUCHO　/　PERÚ",
-    kickerPrefix: "04　/　",
+    photos: [
+      {
+        id: "retablo-01",
+        asset: {
+          src: "/assets/retablo/retablo-01.webp",
+          width: 920,
+          height: 940,
+        },
+        alt: {
+          ja: "レタブロ 正面（扉を閉じた状態）",
+          es: "Retablo de frente con puertas cerradas",
+        },
+      },
+      {
+        id: "retablo-02",
+        asset: {
+          src: "/assets/retablo/retablo-02.webp",
+          width: 920,
+          height: 940,
+        },
+        alt: {
+          ja: "レタブロ 正面（扉を開いた状態）",
+          es: "Retablo de frente con puertas abiertas",
+        },
+      },
+      {
+        id: "retablo-03",
+        asset: {
+          src: "/assets/retablo/retablo-03.webp",
+          width: 508,
+          height: 860,
+        },
+        alt: { ja: "レタブロ 右側面", es: "Retablo · vista derecha cerrada" },
+      },
+      {
+        id: "retablo-04",
+        asset: {
+          src: "/assets/retablo/retablo-04.webp",
+          width: 468,
+          height: 860,
+        },
+        alt: { ja: "レタブロ 左側面", es: "Retablo · vista izquierda cerrada" },
+      },
+      {
+        id: "retablo-05",
+        asset: {
+          src: "/assets/retablo/retablo-05.webp",
+          width: 631,
+          height: 860,
+        },
+        alt: {
+          ja: "レタブロ 左斜め（開いた状態）",
+          es: "Retablo · ángulo izquierdo abierto",
+        },
+      },
+      {
+        id: "retablo-06",
+        asset: {
+          src: "/assets/retablo/retablo-06.webp",
+          width: 682,
+          height: 860,
+        },
+        alt: {
+          ja: "レタブロ 右斜め（開いた状態）",
+          es: "Retablo · ángulo derecho abierto",
+        },
+      },
+      {
+        id: "retablo-07",
+        asset: {
+          src: "/assets/retablo/retablo-07.webp",
+          width: 539,
+          height: 860,
+        },
+        alt: {
+          ja: "レタブロ 背面 PULSOロゴ",
+          es: "Retablo · parte posterior con logo PULSO",
+        },
+      },
+      {
+        id: "retablo-08",
+        asset: {
+          src: "/assets/retablo/retablo-08.webp",
+          width: 494,
+          height: 860,
+        },
+        alt: {
+          ja: "レタブロ 背面斜め上",
+          es: "Retablo · vista posterior superior",
+        },
+      },
+      {
+        id: "retablo-09",
+        asset: {
+          src: "/assets/retablo/retablo-09.webp",
+          width: 514,
+          height: 860,
+        },
+        alt: {
+          ja: "レタブロ 背面左斜め",
+          es: "Retablo · vista posterior lateral",
+        },
+      },
+      {
+        id: "retablo-10",
+        asset: {
+          src: "/assets/retablo/retablo-10.webp",
+          width: 700,
+          height: 815,
+        },
+        alt: {
+          ja: "レタブロ 背面（両扉を開いた状態）",
+          es: "Retablo · parte posterior con puertas abiertas",
+        },
+      },
+      {
+        id: "retablo-11",
+        asset: {
+          src: "/assets/retablo/retablo-11.webp",
+          width: 762,
+          height: 860,
+        },
+        alt: {
+          ja: "レタブロ 背面左扉",
+          es: "Retablo · parte posterior con puerta izquierda abierta",
+        },
+      },
+      {
+        id: "retablo-12",
+        asset: {
+          src: "/assets/retablo/retablo-12.webp",
+          width: 740,
+          height: 848,
+        },
+        alt: {
+          ja: "レタブロ 背面右扉",
+          es: "Retablo · parte posterior con puerta derecha abierta",
+        },
+      },
+    ],
+    caption: "AYACUCHO\u3000/\u3000PERÚ",
+    kickerPrefix: "04\u3000/\u3000",
     kickerLabel: { ja: "レタブロ", es: "Retablo" },
     heading: {
       ja: "小さな箱の中の物語",
@@ -1058,6 +1192,11 @@ export const pulsoContent = {
         es: "Tras las puertas florales aparece el nacimiento de Jesús bajo una estrella. Superpuse ilustraciones para dar profundidad a este pequeño mundo.",
       },
     ],
+    openDoorsLabel: { ja: "扉を開く", es: "Abrir puertas" },
+    closeDoorsLabel: { ja: "扉を閉じる", es: "Cerrar puertas" },
+    zoomLabel: { ja: "写真を拡大する", es: "Ampliar foto" },
+    prevPhotoAria: { ja: "前の写真", es: "Foto anterior" },
+    nextPhotoAria: { ja: "次の写真", es: "Foto siguiente" },
   },
   goods: {
     kickerPrefix: "05　/　",
