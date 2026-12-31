@@ -16,16 +16,20 @@ export function AboutSection() {
           unoptimized={about.flower.unoptimized}
           alt=""
         />
-        <div className="kicker">{about.kicker}</div>
+        <div className="kicker">
+          {about.kickerPrefix}
+          <Bilingual text={about.kickerLabel} />
+        </div>
         <h2>
           <Bilingual text={about.heading} />
         </h2>
-        <p>
-          <Bilingual text={about.lead} />
-        </p>
-        <p>
-          <Bilingual text={about.body} />
-        </p>
+        <div className="about-copy">
+          {about.paragraphs.map((paragraph, idx) => (
+            <p key={idx}>
+              <Bilingual text={paragraph} />
+            </p>
+          ))}
+        </div>
       </div>
     </section>
   );

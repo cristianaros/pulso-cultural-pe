@@ -5,9 +5,19 @@ import Image from "next/image";
 import { useLanguage } from "@/context/PulsoProviders";
 import { pulsoContent } from "@/data/pulsoContent";
 
+const SECTION_IDS = [
+  "about",
+  "culture",
+  "retablo",
+  "goods",
+  "special",
+  "visit",
+];
+
 export function Header() {
   const { toggleLocale, t } = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeHref, setActiveHref] = useState<string | null>(null);
   const { header } = pulsoContent;
 
   useEffect(() => {
@@ -21,9 +31,38 @@ export function Header() {
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [menuOpen]);
 
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const updateActive = () => {
+      if (window.scrollY < 160) {
+        setActiveHref(null);
+        return;
+      }
+      const headerHeight = window.innerWidth <= 760 ? 64 : 84;
+      let current: string | null = null;
+      for (const id of SECTION_IDS) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const top = el.getBoundingClientRect().top;
+        if (top <= headerHeight + 80) {
+          current = `#${id}`;
+        }
+      }
+      setActiveHref(current);
+    };
+
+    updateActive();
+    window.addEventListener("scroll", updateActive, { passive: true });
+    window.addEventListener("resize", updateActive, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", updateActive);
+      window.removeEventListener("resize", updateActive);
+    };
+  }, []);
+
   return (
     <header>
-      <a href="#top" aria-label="PULSO">
+      <a href="#top" aria-label={t(header.logoAria)}>
         <Image
           src={header.logo.src}
           width={header.logo.width}
@@ -39,11 +78,22 @@ export function Header() {
         className={menuOpen ? "open" : undefined}
         onClick={() => setMenuOpen(false)}
       >
-        {header.nav.map((link) => (
-          <a key={link.href} href={link.href}>
-            <span>{t(link.label)}</span>
-          </a>
-        ))}
+        {header.nav.map((link) => {
+          const isActive = activeHref === link.href;
+          return (
+            <a
+              key={link.href}
+              href={link.href}
+              className={isActive ? "active" : undefined}
+              aria-current={isActive ? "location" : undefined}
+            >
+              <span className="nav-num" aria-hidden="true">
+                {link.number}
+              </span>
+              <span>{t(link.label)}</span>
+            </a>
+          );
+        })}
       </nav>
 
       <button

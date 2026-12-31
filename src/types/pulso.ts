@@ -13,6 +13,7 @@ export interface ImageAsset {
 }
 
 export interface NavLinkItem {
+  readonly number: `0${2 | 3 | 4 | 5 | 6 | 7}`;
   readonly href: `#${string}`;
   readonly label: BilingualText;
 }
@@ -53,7 +54,7 @@ export interface GoodItem {
 
 export interface CommemorativeTicket {
   readonly id: string;
-  readonly numberLabel: `No. 00${1 | 2 | 3}`;
+  readonly numberLabel: `0${1 | 2 | 3} / 03`;
   readonly asset: ImageAsset;
   readonly name: BilingualText;
 }
@@ -76,6 +77,7 @@ export interface PulsoSiteContent {
   };
   readonly header: {
     readonly logo: ImageAsset;
+    readonly logoAria: BilingualText;
     readonly nav: readonly NavLinkItem[];
     readonly langToggleAria: BilingualText;
     readonly menuOpenAria: BilingualText;
@@ -92,6 +94,7 @@ export interface PulsoSiteContent {
     readonly dayStart: BilingualText;
     readonly dateEnd: string;
     readonly dayEnd: BilingualText;
+    readonly dateTextEs: string;
     readonly hours: string;
     readonly admission: BilingualText;
     readonly venue: BilingualText;
@@ -99,26 +102,36 @@ export interface PulsoSiteContent {
   };
   readonly about: {
     readonly flower: ImageAsset;
-    readonly kicker: string;
+    readonly kickerPrefix: string;
+    readonly kickerLabel: BilingualText;
     readonly heading: BilingualText;
-    readonly lead: BilingualText;
-    readonly body: BilingualText;
+    readonly paragraphs: readonly [
+      BilingualText,
+      BilingualText,
+      BilingualText,
+      BilingualText,
+    ];
   };
   readonly culture: {
-    readonly kicker: string;
+    readonly kickerPrefix: string;
+    readonly kickerLabel: BilingualText;
     readonly heading: BilingualText;
+    readonly intro: BilingualText;
     readonly scenes: readonly CultureSceneItem[];
+    readonly exploreRetabloCta: BilingualText;
     readonly details: readonly CultureAccordionItem[];
   };
   readonly retablo: {
     readonly illustration: ImageAsset;
     readonly caption: string;
-    readonly kicker: string;
+    readonly kickerPrefix: string;
+    readonly kickerLabel: BilingualText;
     readonly heading: BilingualText;
-    readonly paragraphs: readonly [BilingualText, BilingualText];
+    readonly paragraphs: readonly [BilingualText, BilingualText, BilingualText];
   };
   readonly goods: {
-    readonly kicker: string;
+    readonly kickerPrefix: string;
+    readonly kickerLabel: BilingualText;
     readonly heading: BilingualText;
     readonly categories: readonly GoodFilterCategory[];
     readonly items: readonly GoodItem[];
@@ -127,35 +140,47 @@ export interface PulsoSiteContent {
     readonly viewBackLabel: BilingualText;
     readonly viewFrontLabel: BilingualText;
     readonly backAltSuffix: BilingualText;
-    readonly expandAllLabel: BilingualText;
-    readonly collapseAllLabel: BilingualText;
   };
   readonly special: {
-    readonly kicker: string;
+    readonly kickerPrefix: string;
+    readonly kickerLabel: BilingualText;
     readonly heading: BilingualText;
     readonly description: BilingualText;
-    readonly tapPrompt: BilingualText;
+    readonly desktopHint: BilingualText;
+    readonly mobileHint: BilingualText;
+    readonly sideFront: BilingualText;
+    readonly sideBack: BilingualText;
+    readonly backKicker: string;
+    readonly backBody: BilingualText;
+    readonly backThanks: BilingualText;
+    readonly prevAria: BilingualText;
+    readonly nextAria: BilingualText;
     readonly tickets: readonly CommemorativeTicket[];
   };
   readonly visit: {
-    readonly kicker: string;
+    readonly kickerPrefix: string;
+    readonly kickerLabel: BilingualText;
     readonly heading: BilingualText;
-    readonly dateRange: string;
+    readonly dateRange: BilingualText;
     readonly hours: string;
     readonly admission: BilingualText;
     readonly school: BilingualText;
     readonly gallery: BilingualText;
-    readonly addressAndAccess: BilingualText;
+    readonly address: BilingualText;
+    readonly access: BilingualText;
     readonly mapsUrl: string;
     readonly mapsCta: BilingualText;
   };
   readonly footer: {
     readonly copyright: string;
-    readonly topAria: BilingualText;
   };
   readonly dialog: {
     readonly closeAria: BilingualText;
-    readonly prevAria: BilingualText;
-    readonly nextAria: BilingualText;
+    readonly prevImageAria: BilingualText;
+    readonly nextImageAria: BilingualText;
+    readonly prevCategoryLabel: BilingualText;
+    readonly nextCategoryLabel: BilingualText;
+    readonly prevCategoryAria: BilingualText;
+    readonly nextCategoryAria: BilingualText;
   };
 }

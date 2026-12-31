@@ -8,13 +8,18 @@ export function VisitSection() {
     <section id="visit">
       <div className="wrap split">
         <div>
-          <div className="kicker">{visit.kicker}</div>
+          <div className="kicker">
+            {visit.kickerPrefix}
+            <Bilingual text={visit.kickerLabel} />
+          </div>
           <h2>
             <Bilingual text={visit.heading} />
           </h2>
-          <div className="date">{visit.dateRange}</div>
+          <div className="date">
+            <Bilingual text={visit.dateRange} />
+          </div>
           <p>
-            {`${visit.hours}\u3000 /\u3000`}
+            {`${visit.hours}\u3000/\u3000`}
             <span>
               <Bilingual text={visit.admission} />
             </span>
@@ -25,14 +30,15 @@ export function VisitSection() {
           <h3>
             <Bilingual text={visit.school} />
           </h3>
-          <p>
+          <p className="visit-meta">
             <Bilingual text={visit.gallery} />
-          </p>
-          <p>
-            <Bilingual text={visit.addressAndAccess} />
+            <br />
+            <Bilingual text={visit.address} />
+            <br />
+            <Bilingual text={visit.access} />
           </p>
           <a
-            className="cta"
+            className="cta visit-maps"
             href={visit.mapsUrl}
             target="_blank"
             rel="noopener noreferrer"

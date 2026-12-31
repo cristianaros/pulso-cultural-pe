@@ -8,7 +8,8 @@ import {
   usePreviewModal,
 } from "@/context/PulsoProviders";
 import { pulsoContent } from "@/data/pulsoContent";
-import type { GoodCategoryId, ImageAsset } from "@/types/pulso";
+import { getCategoryOrder, stepVariantIndex } from "@/lib/goodsNavigation";
+import type { GoodCategoryId, GoodVariant, ImageAsset } from "@/types/pulso";
 import { GALLERY_IMAGE_SIZES, GoodArtCard } from "@/components/ui/GoodArtCard";
 
 const PREWARM_ASSETS: readonly ImageAsset[] = (() => {
@@ -21,28 +22,34 @@ const PREWARM_ASSETS: readonly ImageAsset[] = (() => {
         unique.push(asset);
       }
     }
-    if (item.backAsset && !seen.has(item.backAsset.src)) {
-      seen.add(item.backAsset.src);
-      unique.push(item.backAsset);
-    }
   }
   return unique;
 })();
+
+const INITIAL_VARIANT_INDICES: Record<GoodVariant, number> = {
+  post: 0,
+  tote: 0,
+  pin: 0,
+  key: 0,
+  stick: 0,
+  bag: 0,
+};
 
 export function GoodsGalleryClient() {
   const { t } = useLanguage();
   const { openGood } = usePreviewModal();
   const [selectedCategory, setSelectedCategory] =
     useState<GoodCategoryId>("all");
-  const [expandedAll, setExpandedAll] = useState(false);
+  const [variantIndices, setVariantIndices] = useState<
+    Record<GoodVariant, number>
+  >(INITIAL_VARIANT_INDICES);
   const [shouldPrewarm, setShouldPrewarm] = useState(false);
   const filtersRef = useRef<HTMLDivElement | null>(null);
+  const swipeStart = useRef<{ x: number; y: number } | null>(null);
   const { goods } = pulsoContent;
 
-  // Defer prewarming until the visitor scrolls near #goods so initial 4G QR load stays ~35 KB
   useEffect(() => {
     if (shouldPrewarm || typeof window === "undefined") return;
-    // No precargar nada extra con ahorro de datos o conexión muy lenta.
     const conn = (
       navigator as Navigator & {
         connection?: { saveData?: boolean; effectiveType?: string };
@@ -51,6 +58,7 @@ export function GoodsGalleryClient() {
     if (conn?.saveData || /^(slow-2g|2g)$/.test(conn?.effectiveType ?? "")) {
       return;
     }
+
     const section = document.getElementById("goods");
     if (!section || !("IntersectionObserver" in window)) {
       const id = window.setTimeout(() => setShouldPrewarm(true), 1200);
@@ -70,14 +78,32 @@ export function GoodsGalleryClient() {
     return () => observer.disconnect();
   }, [shouldPrewarm]);
 
-  const isFeaturedOnly = selectedCategory === "all" && !expandedAll;
-
-  const displayedItems = useMemo(
-    () => getGoodsByCategory(selectedCategory, isFeaturedOnly),
-    [selectedCategory, isFeaturedOnly],
+  const categoryOrder = useMemo(
+    () => getCategoryOrder(goods.categories),
+    [goods.categories],
   );
 
-  const swipeStart = useRef<{ x: number; y: number } | null>(null);
+  const groupedByCategory = useMemo(() => {
+    const map = new Map<GoodVariant, ReturnType<typeof getGoodsByCategory>>();
+    for (const cat of categoryOrder) {
+      map.set(cat, getGoodsByCategory(cat));
+    }
+    return map;
+  }, [categoryOrder]);
+
+  const filteredItems = useMemo(
+    () =>
+      selectedCategory === "all" ? [] : getGoodsByCategory(selectedCategory),
+    [selectedCategory],
+  );
+
+  const stepCardVariant = (cat: GoodVariant, delta: number, count: number) => {
+    setShouldPrewarm(true);
+    setVariantIndices((prev) => ({
+      ...prev,
+      [cat]: stepVariantIndex(prev[cat], delta, count),
+    }));
+  };
 
   const handleGallerySwipeEnd = (e: React.TouchEvent) => {
     const start = swipeStart.current;
@@ -132,35 +158,79 @@ export function GoodsGalleryClient() {
         }}
         onTouchEnd={handleGallerySwipeEnd}
       >
-        {displayedItems.map((item, displayedIndex) => (
-          <button
-            key={item.id}
-            type="button"
-            className="item"
-            onClick={() =>
-              openGood(selectedCategory, displayedIndex, isFeaturedOnly)
-            }
-          >
-            <GoodArtCard item={item} sizes={GALLERY_IMAGE_SIZES} />
-            <b>{t(item.name)}</b>
-          </button>
-        ))}
-      </div>
+        {selectedCategory === "all"
+          ? categoryOrder.map((cat) => {
+              const list = groupedByCategory.get(cat) ?? [];
+              const activeIdx = Math.min(
+                variantIndices[cat] ?? 0,
+                Math.max(0, list.length - 1),
+              );
+              const activeItem = list[activeIdx];
+              if (!activeItem) return null;
+              const categoryMeta = goods.categories.find((c) => c.id === cat);
+              const titleText = categoryMeta
+                ? t(categoryMeta.label)
+                : t(activeItem.name);
+              const count = list.length;
 
-      {selectedCategory === "all" && (
-        <div className="more-wrap">
-          <button
-            type="button"
-            className="more-btn"
-            onClick={() => {
-              setShouldPrewarm(true);
-              setExpandedAll((prev) => !prev);
-            }}
-          >
-            {t(expandedAll ? goods.collapseAllLabel : goods.expandAllLabel)}
-          </button>
-        </div>
-      )}
+              return (
+                <article key={cat} className="item item-card">
+                  <button
+                    type="button"
+                    className="item-trigger"
+                    onClick={() => openGood(cat, activeIdx)}
+                  >
+                    <GoodArtCard
+                      item={activeItem}
+                      sizes={GALLERY_IMAGE_SIZES}
+                    />
+                    <b>{titleText}</b>
+                  </button>
+
+                  <div className="card-step">
+                    {count > 1 ? (
+                      <>
+                        <button
+                          type="button"
+                          className="step-btn"
+                          disabled={activeIdx === 0}
+                          aria-label={`${titleText}: ${t(pulsoContent.dialog.prevImageAria)}`}
+                          onClick={() => stepCardVariant(cat, -1, count)}
+                        >
+                          ‹
+                        </button>
+                        <span className="card-num">
+                          {String(activeIdx + 1).padStart(2, "0")}
+                        </span>
+                        <button
+                          type="button"
+                          className="step-btn"
+                          disabled={activeIdx >= count - 1}
+                          aria-label={`${titleText}: ${t(pulsoContent.dialog.nextImageAria)}`}
+                          onClick={() => stepCardVariant(cat, 1, count)}
+                        >
+                          ›
+                        </button>
+                      </>
+                    ) : (
+                      <span className="card-num">01</span>
+                    )}
+                  </div>
+                </article>
+              );
+            })
+          : filteredItems.map((item, displayedIndex) => (
+              <button
+                key={item.id}
+                type="button"
+                className="item"
+                onClick={() => openGood(selectedCategory, displayedIndex)}
+              >
+                <GoodArtCard item={item} sizes={GALLERY_IMAGE_SIZES} />
+                <b>{t(item.name)}</b>
+              </button>
+            ))}
+      </div>
 
       {shouldPrewarm && (
         <div

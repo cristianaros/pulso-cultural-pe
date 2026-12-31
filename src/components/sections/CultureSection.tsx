@@ -7,10 +7,16 @@ export function CultureSection() {
 
   return (
     <section id="culture" className="wrap">
-      <div className="kicker">{culture.kicker}</div>
+      <div className="kicker">
+        {culture.kickerPrefix}
+        <Bilingual text={culture.kickerLabel} />
+      </div>
       <h2>
         <Bilingual text={culture.heading} />
       </h2>
+      <p className="culture-intro">
+        <Bilingual text={culture.intro} />
+      </p>
 
       <div className="scenes">
         {culture.scenes.map((scene) => (
@@ -32,6 +38,13 @@ export function CultureSection() {
           </article>
         ))}
       </div>
+
+      <p className="culture-more">
+        <a href="#retablo">
+          <Bilingual text={culture.exploreRetabloCta} />
+          {"\u3000↓"}
+        </a>
+      </p>
 
       {culture.details.map((detail) => (
         <details key={detail.id}>

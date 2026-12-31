@@ -5,11 +5,14 @@ import type {
   PulsoSiteContent,
 } from "@/types/pulso";
 
-const STICKER_BACK_ASSET: ImageAsset = {
-  src: "/assets/stickers/sticker-back.webp",
-  width: 760,
-  height: 692,
-};
+const CATEGORY_NAMES = {
+  post: { ja: "ポストカード", es: "Postales" },
+  tote: { ja: "トートバッグ", es: "Bolsas de tela" },
+  pin: { ja: "缶バッジ", es: "Pines" },
+  key: { ja: "アクリルキーホルダー", es: "Llaveros acrílicos" },
+  stick: { ja: "ステッカー", es: "Stickers" },
+  bag: { ja: "紙袋", es: "Bolsas de papel" },
+} as const satisfies Record<GoodItem["category"], BilingualText>;
 
 interface MotifDefinition {
   readonly slug: string;
@@ -227,7 +230,7 @@ const PIN_ITEMS: readonly GoodItem[] = [
     variant: "pin",
     bgColor: "#f1e3cf",
     assets: [{ src: "/assets/pins/pin-01-logo.webp", width: 757, height: 760 }],
-    name: { ja: "缶バッジ · PULSOロゴ", es: "Pin · Logo PULSO" },
+    name: CATEGORY_NAMES.pin,
     description: {
       ja: "PULSOの世界観を一つの丸い缶バッジに。胸元やバッグにペルーの彩りを添えます。",
       es: "El universo de PULSO en un pin circular para llevar color peruano en la ropa o mochila.",
@@ -239,7 +242,7 @@ const PIN_ITEMS: readonly GoodItem[] = [
     variant: "pin",
     bgColor: "#f4c9c4",
     assets: [{ src: "/assets/pins/pin-02-mapa.webp", width: 760, height: 757 }],
-    name: { ja: "缶バッジ · ペルー地図", es: "Pin · Mapa del Perú" },
+    name: CATEGORY_NAMES.pin,
     description: {
       ja: "PULSOの世界観を一つの丸い缶バッジに。胸元やバッグにペルーの彩りを添えます。",
       es: "El universo de PULSO en un pin circular para llevar color peruano en la ropa o mochila.",
@@ -253,7 +256,7 @@ const PIN_ITEMS: readonly GoodItem[] = [
     assets: [
       { src: "/assets/pins/pin-03-ceviche.webp", width: 757, height: 760 },
     ],
-    name: { ja: "缶バッジ · セビーチェ", es: "Pin · Ceviche" },
+    name: CATEGORY_NAMES.pin,
     description: {
       ja: "PULSOの世界観を一つの丸い缶バッジに。胸元やバッグにペルーの彩りを添えます。",
       es: "El universo de PULSO en un pin circular para llevar color peruano en la ropa o mochila.",
@@ -267,7 +270,7 @@ const PIN_ITEMS: readonly GoodItem[] = [
     assets: [
       { src: "/assets/pins/pin-04-retablo.webp", width: 757, height: 760 },
     ],
-    name: { ja: "缶バッジ · レタブロ", es: "Pin · Retablo" },
+    name: CATEGORY_NAMES.pin,
     description: {
       ja: "PULSOの世界観を一つの丸い缶バッジに。胸元やバッグにペルーの彩りを添えます。",
       es: "El universo de PULSO en un pin circular para llevar color peruano en la ropa o mochila.",
@@ -281,7 +284,7 @@ const PIN_ITEMS: readonly GoodItem[] = [
     assets: [
       { src: "/assets/pins/pin-05-llama.webp", width: 757, height: 760 },
     ],
-    name: { ja: "缶バッジ · リャマ", es: "Pin · Llama" },
+    name: CATEGORY_NAMES.pin,
     description: {
       ja: "PULSOの世界観を一つの丸い缶バッジに。胸元やバッグにペルーの彩りを添えます。",
       es: "El universo de PULSO en un pin circular para llevar color peruano en la ropa o mochila.",
@@ -295,7 +298,7 @@ const PIN_ITEMS: readonly GoodItem[] = [
     assets: [
       { src: "/assets/pins/pin-06-machu-picchu.webp", width: 757, height: 760 },
     ],
-    name: { ja: "缶バッジ · マチュピチュ", es: "Pin · Machu Picchu" },
+    name: CATEGORY_NAMES.pin,
     description: {
       ja: "PULSOの世界観を一つの丸い缶バッジに。胸元やバッグにペルーの彩りを添えます。",
       es: "El universo de PULSO en un pin circular para llevar color peruano en la ropa o mochila.",
@@ -309,7 +312,7 @@ const PIN_ITEMS: readonly GoodItem[] = [
     assets: [
       { src: "/assets/pins/pin-07-marinera.webp", width: 760, height: 752 },
     ],
-    name: { ja: "缶バッジ · マリネラ", es: "Pin · Marinera" },
+    name: CATEGORY_NAMES.pin,
     description: {
       ja: "PULSOの世界観を一つの丸い缶バッジに。胸元やバッグにペルーの彩りを添えます。",
       es: "El universo de PULSO en un pin circular para llevar color peruano en la ropa o mochila.",
@@ -322,7 +325,7 @@ const PIN_ITEMS: readonly GoodItem[] = [
     bgColor: "#f1e3cf",
     assets: [{ src: "/assets/pins/pin-08-flor.webp", width: 760, height: 760 }],
     featuredInAll: true,
-    name: { ja: "缶バッジ · アンデスの花", es: "Pin · Flor Andina" },
+    name: CATEGORY_NAMES.pin,
     description: {
       ja: "PULSOの世界観を一つの丸い缶バッジに。胸元やバッグにペルーの彩りを添えます。",
       es: "El universo de PULSO en un pin circular para llevar color peruano en la ropa o mochila.",
@@ -336,7 +339,7 @@ const PIN_ITEMS: readonly GoodItem[] = [
     assets: [
       { src: "/assets/pins/pin-09-torito.webp", width: 757, height: 760 },
     ],
-    name: { ja: "缶バッジ · プカラの牛", es: "Pin · Torito de Pucará" },
+    name: CATEGORY_NAMES.pin,
     description: {
       ja: "PULSOの世界観を一つの丸い缶バッジに。胸元やバッグにペルーの彩りを添えます。",
       es: "El universo de PULSO en un pin circular para llevar color peruano en la ropa o mochila.",
@@ -353,7 +356,7 @@ const KEYCHAIN_ITEMS: readonly GoodItem[] = [
     assets: [
       { src: "/assets/keychains/key-01-mapa.webp", width: 406, height: 746 },
     ],
-    name: { ja: "キーホルダー · ペルー地図", es: "Llavero · Mapa del Perú" },
+    name: CATEGORY_NAMES.key,
     description: {
       ja: "鍵やポーチに付けて毎日持ち歩ける、ダイカットのアクリルキーホルダー。",
       es: "Llavero acrílico troquelado para acompañar tus llaves, mochila o bolso a diario.",
@@ -367,7 +370,7 @@ const KEYCHAIN_ITEMS: readonly GoodItem[] = [
     assets: [
       { src: "/assets/keychains/key-02-ceviche.webp", width: 476, height: 668 },
     ],
-    name: { ja: "キーホルダー · セビーチェ", es: "Llavero · Ceviche" },
+    name: CATEGORY_NAMES.key,
     description: {
       ja: "鍵やポーチに付けて毎日持ち歩ける、ダイカットのアクリルキーホルダー。",
       es: "Llavero acrílico troquelado para acompañar tus llaves, mochila o bolso a diario.",
@@ -381,7 +384,7 @@ const KEYCHAIN_ITEMS: readonly GoodItem[] = [
     assets: [
       { src: "/assets/keychains/key-03-chullo.webp", width: 422, height: 740 },
     ],
-    name: { ja: "キーホルダー · チューヨ", es: "Llavero · Chullo" },
+    name: CATEGORY_NAMES.key,
     description: {
       ja: "鍵やポーチに付けて毎日持ち歩ける、ダイカットのアクリルキーホルダー。",
       es: "Llavero acrílico troquelado para acompañar tus llaves, mochila o bolso a diario.",
@@ -399,7 +402,7 @@ const KEYCHAIN_ITEMS: readonly GoodItem[] = [
         height: 643,
       },
     ],
-    name: { ja: "キーホルダー · マリネラ", es: "Llavero · Marinera" },
+    name: CATEGORY_NAMES.key,
     description: {
       ja: "鍵やポーチに付けて毎日持ち歩ける、ダイカットのアクリルキーホルダー。",
       es: "Llavero acrílico troquelado para acompañar tus llaves, mochila o bolso a diario.",
@@ -413,7 +416,7 @@ const KEYCHAIN_ITEMS: readonly GoodItem[] = [
     assets: [
       { src: "/assets/keychains/key-05-torito.webp", width: 513, height: 601 },
     ],
-    name: { ja: "キーホルダー · プカラの牛", es: "Llavero · Torito de Pucará" },
+    name: CATEGORY_NAMES.key,
     description: {
       ja: "鍵やポーチに付けて毎日持ち歩ける、ダイカットのアクリルキーホルダー。",
       es: "Llavero acrílico troquelado para acompañar tus llaves, mochila o bolso a diario.",
@@ -427,7 +430,7 @@ const KEYCHAIN_ITEMS: readonly GoodItem[] = [
     assets: [
       { src: "/assets/keychains/key-06-logo.webp", width: 492, height: 676 },
     ],
-    name: { ja: "キーホルダー · PULSOロゴ", es: "Llavero · Logo PULSO" },
+    name: CATEGORY_NAMES.key,
     description: {
       ja: "鍵やポーチに付けて毎日持ち歩ける、ダイカットのアクリルキーホルダー。",
       es: "Llavero acrílico troquelado para acompañar tus llaves, mochila o bolso a diario.",
@@ -445,7 +448,7 @@ const KEYCHAIN_ITEMS: readonly GoodItem[] = [
         height: 680,
       },
     ],
-    name: { ja: "キーホルダー · リャマと山", es: "Llavero · Llama y montaña" },
+    name: CATEGORY_NAMES.key,
     description: {
       ja: "鍵やポーチに付けて毎日持ち歩ける、ダイカットのアクリルキーホルダー。",
       es: "Llavero acrílico troquelado para acompañar tus llaves, mochila o bolso a diario.",
@@ -459,7 +462,7 @@ const KEYCHAIN_ITEMS: readonly GoodItem[] = [
     assets: [
       { src: "/assets/keychains/key-08-retablo.webp", width: 476, height: 701 },
     ],
-    name: { ja: "キーホルダー · レタブロ", es: "Llavero · Retablo" },
+    name: CATEGORY_NAMES.key,
     description: {
       ja: "鍵やポーチに付けて毎日持ち歩ける、ダイカットのアクリルキーホルダー。",
       es: "Llavero acrílico troquelado para acompañar tus llaves, mochila o bolso a diario.",
@@ -474,7 +477,7 @@ const KEYCHAIN_ITEMS: readonly GoodItem[] = [
       { src: "/assets/keychains/key-09-llama.webp", width: 473, height: 651 },
     ],
     featuredInAll: true,
-    name: { ja: "キーホルダー · リャマ", es: "Llavero · Llama" },
+    name: CATEGORY_NAMES.key,
     description: {
       ja: "鍵やポーチに付けて毎日持ち歩ける、ダイカットのアクリルキーホルダー。",
       es: "Llavero acrílico troquelado para acompañar tus llaves, mochila o bolso a diario.",
@@ -488,10 +491,7 @@ const KEYCHAIN_ITEMS: readonly GoodItem[] = [
     assets: [
       { src: "/assets/keychains/key-10-emblema.webp", width: 504, height: 660 },
     ],
-    name: {
-      ja: "キーホルダー · 展覧会エンブレム",
-      es: "Llavero · Emblema Harajuku",
-    },
+    name: CATEGORY_NAMES.key,
     description: {
       ja: "鍵やポーチに付けて毎日持ち歩ける、ダイカットのアクリルキーホルダー。",
       es: "Llavero acrílico troquelado para acompañar tus llaves, mochila o bolso a diario.",
@@ -505,7 +505,7 @@ const KEYCHAIN_ITEMS: readonly GoodItem[] = [
     assets: [
       { src: "/assets/keychains/key-11-flor.webp", width: 476, height: 689 },
     ],
-    name: { ja: "キーホルダー · アンデスの花", es: "Llavero · Flor Andina" },
+    name: CATEGORY_NAMES.key,
     description: {
       ja: "鍵やポーチに付けて毎日持ち歩ける、ダイカットのアクリルキーホルダー。",
       es: "Llavero acrílico troquelado para acompañar tus llaves, mochila o bolso a diario.",
@@ -523,7 +523,7 @@ const KEYCHAIN_ITEMS: readonly GoodItem[] = [
         height: 590,
       },
     ],
-    name: { ja: "キーホルダー · マチュピチュ", es: "Llavero · Machu Picchu" },
+    name: CATEGORY_NAMES.key,
     description: {
       ja: "鍵やポーチに付けて毎日持ち歩ける、ダイカットのアクリルキーホルダー。",
       es: "Llavero acrílico troquelado para acompañar tus llaves, mochila o bolso a diario.",
@@ -537,7 +537,7 @@ const KEYCHAIN_ITEMS: readonly GoodItem[] = [
     assets: [
       { src: "/assets/keychains/key-13-zampona.webp", width: 463, height: 688 },
     ],
-    name: { ja: "キーホルダー · サンポーニャ", es: "Llavero · Zampoña" },
+    name: CATEGORY_NAMES.key,
     description: {
       ja: "鍵やポーチに付けて毎日持ち歩ける、ダイカットのアクリルキーホルダー。",
       es: "Llavero acrílico troquelado para acompañar tus llaves, mochila o bolso a diario.",
@@ -555,7 +555,7 @@ const KEYCHAIN_ITEMS: readonly GoodItem[] = [
         height: 701,
       },
     ],
-    name: { ja: "キーホルダー · PULSOレタブロ", es: "Llavero · Retablo PULSO" },
+    name: CATEGORY_NAMES.key,
     description: {
       ja: "鍵やポーチに付けて毎日持ち歩ける、ダイカットのアクリルキーホルダー。",
       es: "Llavero acrílico troquelado para acompañar tus llaves, mochila o bolso a diario.",
@@ -576,10 +576,7 @@ const NEW_STICKER_ITEMS: readonly GoodItem[] = [
         height: 450,
       },
     ],
-    name: {
-      ja: "ステッカー · 展覧会エンブレム",
-      es: "Sticker · Emblema Harajuku",
-    },
+    name: CATEGORY_NAMES.stick,
     description: {
       ja: "ノートやスマートフォンに貼って楽しめるダイカットステッカー。",
       es: "Sticker troquelado para personalizar libretas, laptop o celular.",
@@ -597,7 +594,7 @@ const NEW_STICKER_ITEMS: readonly GoodItem[] = [
         height: 531,
       },
     ],
-    name: { ja: "ステッカー · マリネラ", es: "Sticker · Marinera" },
+    name: CATEGORY_NAMES.stick,
     description: {
       ja: "ノートやスマートフォンに貼って楽しめるダイカットステッカー。",
       es: "Sticker troquelado para personalizar libretas, laptop o celular.",
@@ -615,7 +612,7 @@ const NEW_STICKER_ITEMS: readonly GoodItem[] = [
         height: 555,
       },
     ],
-    name: { ja: "ステッカー · PULSOパターン", es: "Sticker · Patrón PULSO" },
+    name: CATEGORY_NAMES.stick,
     description: {
       ja: "ノートやスマートフォンに貼って楽しめるダイカットステッカー。",
       es: "Sticker troquelado para personalizar libretas, laptop o celular.",
@@ -633,10 +630,7 @@ const NEW_STICKER_ITEMS: readonly GoodItem[] = [
         height: 449,
       },
     ],
-    name: {
-      ja: "ステッカー · PULSOロゴ（立体）",
-      es: "Sticker · Logo PULSO (relieve)",
-    },
+    name: CATEGORY_NAMES.stick,
     description: {
       ja: "ノートやスマートフォンに貼って楽しめるダイカットステッカー。",
       es: "Sticker troquelado para personalizar libretas, laptop o celular.",
@@ -654,7 +648,7 @@ const NEW_STICKER_ITEMS: readonly GoodItem[] = [
         height: 465,
       },
     ],
-    name: { ja: "ステッカー · アンデスの花", es: "Sticker · Flor Andina" },
+    name: CATEGORY_NAMES.stick,
     description: {
       ja: "ノートやスマートフォンに貼って楽しめるダイカットステッカー。",
       es: "Sticker troquelado para personalizar libretas, laptop o celular.",
@@ -672,7 +666,7 @@ const NEW_STICKER_ITEMS: readonly GoodItem[] = [
         height: 581,
       },
     ],
-    name: { ja: "ステッカー · プカラの牛", es: "Sticker · Torito de Pucará" },
+    name: CATEGORY_NAMES.stick,
     description: {
       ja: "ノートやスマートフォンに貼って楽しめるダイカットステッカー。",
       es: "Sticker troquelado para personalizar libretas, laptop o celular.",
@@ -690,7 +684,7 @@ const NEW_STICKER_ITEMS: readonly GoodItem[] = [
         height: 539,
       },
     ],
-    name: { ja: "ステッカー · アンデス文様", es: "Sticker · Greca Andina" },
+    name: CATEGORY_NAMES.stick,
     description: {
       ja: "ノートやスマートフォンに貼って楽しめるダイカットステッカー。",
       es: "Sticker troquelado para personalizar libretas, laptop o celular.",
@@ -708,7 +702,7 @@ const NEW_STICKER_ITEMS: readonly GoodItem[] = [
         height: 617,
       },
     ],
-    name: { ja: "ステッカー · チューヨ", es: "Sticker · Chullo" },
+    name: CATEGORY_NAMES.stick,
     description: {
       ja: "ノートやスマートフォンに貼って楽しめるダイカットステッカー。",
       es: "Sticker troquelado para personalizar libretas, laptop o celular.",
@@ -726,7 +720,7 @@ const NEW_STICKER_ITEMS: readonly GoodItem[] = [
         height: 653,
       },
     ],
-    name: { ja: "ステッカー · ペルー地図", es: "Sticker · Mapa del Perú" },
+    name: CATEGORY_NAMES.stick,
     description: {
       ja: "ノートやスマートフォンに貼って楽しめるダイカットステッカー。",
       es: "Sticker troquelado para personalizar libretas, laptop o celular.",
@@ -744,7 +738,7 @@ const NEW_STICKER_ITEMS: readonly GoodItem[] = [
         height: 553,
       },
     ],
-    name: { ja: "ステッカー · セビーチェ", es: "Sticker · Ceviche" },
+    name: CATEGORY_NAMES.stick,
     description: {
       ja: "ノートやスマートフォンに貼って楽しめるダイカットステッカー。",
       es: "Sticker troquelado para personalizar libretas, laptop o celular.",
@@ -762,7 +756,7 @@ const NEW_STICKER_ITEMS: readonly GoodItem[] = [
         height: 529,
       },
     ],
-    name: { ja: "ステッカー · マチュピチュ", es: "Sticker · Machu Picchu" },
+    name: CATEGORY_NAMES.stick,
     description: {
       ja: "ノートやスマートフォンに貼って楽しめるダイカットステッカー。",
       es: "Sticker troquelado para personalizar libretas, laptop o celular.",
@@ -780,7 +774,7 @@ const NEW_STICKER_ITEMS: readonly GoodItem[] = [
         height: 681,
       },
     ],
-    name: { ja: "ステッカー · リャマ", es: "Sticker · Llama" },
+    name: CATEGORY_NAMES.stick,
     description: {
       ja: "ノートやスマートフォンに貼って楽しめるダイカットステッカー。",
       es: "Sticker troquelado para personalizar libretas, laptop o celular.",
@@ -794,12 +788,8 @@ const GENERATED_STICKER_ITEMS: readonly GoodItem[] = PULSO_MOTIFS.map((m) => ({
   variant: "stick",
   bgColor: m.stickerBg,
   assets: [m.asset],
-  backAsset: STICKER_BACK_ASSET,
   featuredInAll: m.slug === "01-pulso",
-  name: {
-    ja: `ステッカー · ${m.motifName.ja}`,
-    es: `Sticker · ${m.motifName.es}`,
-  },
+  name: CATEGORY_NAMES.stick,
   description: {
     ja: `${m.motifStory.ja} ノートやスマートフォンに貼って楽しめるダイカットステッカー。`,
     es: `${m.motifStory.es} Versión en sticker troquelado para personalizar libretas, laptop o celular.`,
@@ -819,13 +809,41 @@ export const pulsoContent = {
       height: 365,
       unoptimized: true,
     },
+    logoAria: {
+      ja: "PULSO 01 ホームへ戻る",
+      es: "PULSO 01 Volver al inicio",
+    },
     nav: [
-      { href: "#about", label: { ja: "PULSOとは", es: "PULSO" } },
-      { href: "#culture", label: { ja: "文化", es: "Cultura" } },
-      { href: "#retablo", label: { ja: "レタブロ", es: "Retablo" } },
-      { href: "#goods", label: { ja: "グッズ", es: "Colección" } },
-      { href: "#special", label: { ja: "記念券", es: "Tickets" } },
-      { href: "#visit", label: { ja: "開催情報", es: "Visita" } },
+      {
+        number: "02",
+        href: "#about",
+        label: { ja: "PULSOとは", es: "Sobre PULSO" },
+      },
+      {
+        number: "03",
+        href: "#culture",
+        label: { ja: "ペルーの文化", es: "Cultura peruana" },
+      },
+      {
+        number: "04",
+        href: "#retablo",
+        label: { ja: "レタブロ", es: "Retablo" },
+      },
+      {
+        number: "05",
+        href: "#goods",
+        label: { ja: "オリジナルグッズ", es: "Productos originales" },
+      },
+      {
+        number: "06",
+        href: "#special",
+        label: { ja: "記念チケット", es: "Tickets conmemorativos" },
+      },
+      {
+        number: "07",
+        href: "#visit",
+        label: { ja: "開催情報", es: "Exposición" },
+      },
     ],
     langToggleAria: {
       ja: "スペイン語に切り替える",
@@ -871,16 +889,17 @@ export const pulsoContent = {
     },
     event: {
       ja: "ペルー文化展",
-      es: "EXPOSICIÓN DE CULTURA PERUANA",
+      es: "Exposición de cultura peruana",
     },
     dateStart: "2027.3.5",
     dayStart: { ja: "金", es: "VIE" },
     dateEnd: "3.7",
     dayEnd: { ja: "日", es: "DOM" },
+    dateTextEs: "5–7 de marzo de 2027",
     hours: "10:00 – 16:00",
     admission: { ja: "入場無料", es: "Entrada libre" },
     venue: {
-      ja: "東京デザイン専門学校 ギャラリーAMI",
+      ja: "東京デザイン専門学校　ギャラリーAMI",
       es: "Tokyo Design Academy · Galería AMI",
     },
     cta: { ja: "会場へのアクセス", es: "Cómo llegar" },
@@ -892,25 +911,41 @@ export const pulsoContent = {
       height: 122,
       unoptimized: true,
     },
-    kicker: "02\u3000/\u3000ABOUT",
+    kickerPrefix: "02　/　",
+    kickerLabel: { ja: "PULSOとは", es: "Sobre PULSO" },
     heading: {
-      ja: "伝統を、もっと身近に。",
-      es: "La tradición, más cerca.",
+      ja: "ペルーの文化を、もっと身近に。",
+      es: "La cultura peruana, más cerca de ti.",
     },
-    lead: {
-      ja: "「PULSO」はスペイン語で「鼓動」を意味します。",
-      es: "PULSO significa «latido» en español.",
-    },
-    body: {
-      ja: "日本で故郷のペルーについて話すと、よくマチュピチュやリャマの話になります。私が伝えたいのは、その先にある日々の暮らしです。お祭りの色彩、踊りのリズム、人々の温かさを、イラストと身近な雑貨に込めました。",
-      es: "Cuando hablo de mi país en Japón, solemos empezar por Machu Picchu y las llamas. Quise contar también cómo se vive en el Perú. En mis ilustraciones y objetos cotidianos reúno los colores de las fiestas, el ritmo de la danza y la calidez de la gente.",
-    },
+    paragraphs: [
+      {
+        ja: "「PULSO」はスペイン語で「脈拍」や「鼓動」を意味します。",
+        es: "PULSO significa pulso o latido en español.",
+      },
+      {
+        ja: "日本で暮らす中で、故郷であるペルーの文化や魅力を、もっと多くの人に知ってもらいたいと思うようになりました。",
+        es: "Desde que vivo en Japón, quiero compartir con más personas la cultura y el encanto de mi país, Perú.",
+      },
+      {
+        ja: "伝統工芸品「レタブロ」をはじめ、ペルーの自然や踊り、暮らしの中に息づく色彩やモチーフを、イラストやグラフィックデザインを通して表現しました。",
+        es: "A través de la ilustración y el diseño gráfico, reinterpreté los colores y motivos de la naturaleza, las danzas y la vida cotidiana del Perú, con especial atención al retablo tradicional.",
+      },
+      {
+        ja: "この展示を通して、ペルーの文化を少しでも身近に感じていただけたらうれしいです。",
+        es: "Espero que esta exposición te acerque un poco más a la cultura peruana.",
+      },
+    ],
   },
   culture: {
-    kicker: "03\u3000/\u3000CULTURE",
+    kickerPrefix: "03　/　",
+    kickerLabel: { ja: "ペルーの文化", es: "Cultura peruana" },
     heading: {
       ja: "絵でめぐるペルー",
       es: "Un recorrido ilustrado por el Perú",
+    },
+    intro: {
+      ja: "ペルーの自然や伝統、暮らしの中から、今回のデザインのモチーフとなったものをご紹介します。",
+      es: "Descubre los elementos de la naturaleza, las tradiciones y la vida cotidiana que inspiraron estos diseños.",
     },
     scenes: [
       {
@@ -923,8 +958,8 @@ export const pulsoContent = {
         alt: "Marinera",
         title: { ja: "マリネラ", es: "Marinera" },
         description: {
-          ja: "白いハンカチを手に、二人が近づいたり離れたり。視線と足どりで気持ちを伝える踊りです。",
-          es: "Con pañuelos blancos, dos bailarines se acercan y se alejan. Sus miradas y sus pasos cuentan una historia de cortejo.",
+          ja: "白いハンカチを手に、二人が視線やステップを交わしながら恋の駆け引きを表現するペルーの伝統舞踊です。",
+          es: "Danza peruana en la que la pareja expresa el cortejo con miradas, pasos y pañuelos blancos.",
         },
       },
       {
@@ -933,8 +968,8 @@ export const pulsoContent = {
         alt: "Llama",
         title: { ja: "リャマ", es: "Llama" },
         description: {
-          ja: "アンデスの高地で、古くから人々と暮らし、山道で荷物を運んできた動物です。",
-          es: "Compañera de las comunidades andinas, la llama ha transportado cargas por los caminos de montaña durante generaciones.",
+          ja: "アンデスの高地に暮らす動物。古くから荷物を運ぶなど、人々の暮らしを支えてきました。",
+          es: "Animal de los Andes que desde tiempos antiguos acompaña a las comunidades en el transporte de carga.",
         },
       },
       {
@@ -943,50 +978,54 @@ export const pulsoContent = {
         alt: "Retablo",
         title: { ja: "レタブロ", es: "Retablo" },
         description: {
-          ja: "扉の向こうに広がる、小さな人形たちの世界。私がこの展覧会の中心に選んだ工芸品です。",
-          es: "Tras las puertas de una caja se abre un mundo en miniatura. Elegí esta artesanía como pieza central de la exposición.",
+          ja: "色鮮やかな扉の奥に、人々の暮らしや祭り、信仰の風景が広がるペルーの伝統工芸品です。",
+          es: "Artesanía peruana que tras sus coloridas puertas representa la vida cotidiana, las fiestas y las creencias.",
         },
       },
     ],
+    exploreRetabloCta: {
+      ja: "レタブロについてもっと見る",
+      es: "Descubrir el retablo",
+    },
     details: [
       {
         id: "machu-picchu",
         title: { ja: "マチュピチュ", es: "Machu Picchu" },
         description: {
-          ja: "アンデスの山々に囲まれたインカの遺跡。斜面に沿って石造りの建物や段々畑が連なります。",
-          es: "En esta ciudad inca, las construcciones de piedra y los andenes siguen las pendientes de la montaña.",
+          ja: "アンデスの山々に囲まれたインカの遺跡です。",
+          es: "Sitio arqueológico inca rodeado de montañas andinas.",
         },
       },
       {
         id: "torito-pucara",
         title: { ja: "プカラの牛", es: "Torito de Pucará" },
         description: {
-          ja: "家族の幸せや家の守りを願い、屋根に飾られる陶器の牛です。",
-          es: "Estas figuras de cerámica se colocan en los tejados como símbolo de protección y prosperidad.",
+          ja: "家族の幸せを願い、家の屋根に飾られる陶器の牛です。",
+          es: "Figura de cerámica que se coloca en los techos para desear bienestar a la familia.",
         },
       },
       {
         id: "chullo",
         title: { ja: "チューヨ", es: "Chullo" },
         description: {
-          ja: "耳まで覆うアンデスのニット帽。色の組み合わせや編み模様に個性が表れます。",
-          es: "Gorro andino con orejeras. En su tejido destacan los dibujos y las combinaciones de colores.",
+          ja: "耳まで暖かく包む、アンデスの伝統的なニット帽です。",
+          es: "Gorro tejido tradicional andino que protege también las orejas.",
         },
       },
       {
         id: "zampona",
         title: { ja: "サンポーニャ", es: "Zampoña" },
         description: {
-          ja: "長さの違う管を並べたアンデスの楽器。管の長さによって音の高さが変わります。",
-          es: "Instrumento andino formado por hileras de tubos de distintas longitudes. Cada tubo produce una nota.",
+          ja: "長さの異なる管を並べたアンデスの吹奏楽器です。",
+          es: "Instrumento de viento andino hecho con tubos de distinta longitud.",
         },
       },
       {
         id: "ceviche",
         title: { ja: "セビーチェ", es: "Ceviche" },
         description: {
-          ja: "魚をライムの果汁で和え、唐辛子や赤玉ねぎを添える、ペルーを代表する料理です。",
-          es: "Un plato emblemático del Perú. Una de sus preparaciones combina pescado, limón, ají y cebolla roja.",
+          ja: "魚介をライムの果汁などでマリネしたペルー料理です。",
+          es: "Plato peruano de pescado o mariscos marinados con jugo de limón y otros ingredientes.",
         },
       },
     ],
@@ -998,55 +1037,45 @@ export const pulsoContent = {
       height: 810,
       unoptimized: true,
     },
-    caption: "AYACUCHO\u3000/\u3000PERÚ",
-    kicker: "04\u3000/\u3000RETABLO",
+    caption: "AYACUCHO　/　PERÚ",
+    kickerPrefix: "04　/　",
+    kickerLabel: { ja: "レタブロ", es: "Retablo" },
     heading: {
       ja: "小さな箱の中の物語",
-      es: "Historias dentro de una caja",
+      es: "Una historia dentro de una pequeña caja",
     },
     paragraphs: [
       {
-        ja: "ペルーのアヤクーチョ地方に伝わるレタブロは、木箱の中に暮らしや祭り、信仰を立体的に表現する工芸品です。",
-        es: "El retablo ayacuchano representa escenas de la vida cotidiana, las fiestas y la fe dentro de una caja de madera.",
+        ja: "ペルーのアヤクーチョ地方に伝わる「レタブロ」は、木箱の中に人々の暮らしや祭り、信仰などを立体的に表現する伝統工芸品です。",
+        es: "El retablo es una artesanía tradicional de Ayacucho que representa en una caja de madera escenas de la vida cotidiana, las fiestas y la fe.",
       },
       {
-        ja: "小さな空間にいくつもの物語が広がるところに惹かれました。このイラストに描いたのは、星に照らされたキリスト降誕の場面です。",
-        es: "Me fascinó cuántas historias caben en tan poco espacio. Para esta ilustración elegí un nacimiento iluminado por una estrella.",
+        ja: "アヤクーチョのレタブロに着想を得て、PULSOの色やモチーフを取り入れた作品を制作しました。",
+        es: "Me inspiré en el retablo ayacuchano para crear una pieza con los colores y motivos de PULSO.",
+      },
+      {
+        ja: "花のモチーフで彩られた扉を開くと、星に照らされたキリスト降誕の場面が広がります。イラストを重ねることで、奥行きのある小さな世界を表現しました。",
+        es: "Tras las puertas florales aparece el nacimiento de Jesús bajo una estrella. Superpuse ilustraciones para dar profundidad a este pequeño mundo.",
       },
     ],
   },
   goods: {
-    kicker: "05\u3000/\u3000GOODS",
+    kickerPrefix: "05　/　",
+    kickerLabel: { ja: "オリジナルグッズ", es: "Productos originales" },
     heading: {
       ja: "日常に、ペルーの彩りを。",
       es: "Los colores del Perú en tu día a día",
     },
     categories: [
-      { id: "all", label: { ja: "すべて", es: "Todo" } },
-      { id: "post", label: { ja: "ポストカード", es: "Postal" } },
-      { id: "tote", label: { ja: "トートバッグ", es: "Bolsa de tela" } },
-      { id: "pin", label: { ja: "缶バッジ", es: "Pins" } },
-      {
-        id: "key",
-        label: { ja: "アクリルキーホルダー", es: "Llaveros acrílicos" },
-      },
-      { id: "stick", label: { ja: "ステッカー", es: "Stickers" } },
-      { id: "bag", label: { ja: "紙袋", es: "Bolsas de papel" } },
+      { id: "all", label: { ja: "すべて", es: "Todos" } },
+      { id: "post", label: CATEGORY_NAMES.post },
+      { id: "tote", label: CATEGORY_NAMES.tote },
+      { id: "pin", label: CATEGORY_NAMES.pin },
+      { id: "key", label: CATEGORY_NAMES.key },
+      { id: "stick", label: CATEGORY_NAMES.stick },
+      { id: "bag", label: CATEGORY_NAMES.bag },
     ],
     items: [
-      {
-        id: "postcard",
-        category: "post",
-        variant: "post",
-        bgColor: "#fac2bd",
-        assets: [{ src: "/assets/postcard0.webp", width: 567, height: 840 }],
-        featuredInAll: true,
-        name: { ja: "ポストカード", es: "Postal" },
-        description: {
-          ja: "マリネラの白いハンカチと、波のように広がる赤いスカート。踊りの一瞬を一枚に。",
-          es: "Una postal captura el vuelo de la falda roja y el pañuelo blanco de la marinera.",
-        },
-      },
       {
         id: "postcard-peru-marinera",
         category: "post",
@@ -1059,10 +1088,8 @@ export const pulsoContent = {
             height: 840,
           },
         ],
-        name: {
-          ja: "ポストカード · マリネラ「PERÚ」",
-          es: "Postal · PERÚ · Marinera",
-        },
+        featuredInAll: true,
+        name: CATEGORY_NAMES.post,
         description: {
           ja: "赤いスカートが波打つ、ペルーを象徴するマリネラの一枚。",
           es: "La marinera de falda roja que resume el espíritu del Perú.",
@@ -1080,10 +1107,7 @@ export const pulsoContent = {
             height: 840,
           },
         ],
-        name: {
-          ja: "ポストカード · リャマとマチュピチュ",
-          es: "Postal · Llama y Machu Picchu",
-        },
+        name: CATEGORY_NAMES.post,
         description: {
           ja: "アンデスの山々を背に歩くリャマと、マチュピチュの風景。",
           es: "Una llama paseando frente a los Andes y Machu Picchu.",
@@ -1101,7 +1125,7 @@ export const pulsoContent = {
             height: 840,
           },
         ],
-        name: { ja: "ポストカード · レタブロ", es: "Postal · Retablo" },
+        name: CATEGORY_NAMES.post,
         description: {
           ja: "花模様に囲まれた、アヤクーチョのレタブロの降誕の場面。",
           es: "El retablo ayacuchano de la natividad rodeado de flores.",
@@ -1115,17 +1139,14 @@ export const pulsoContent = {
         assets: [
           {
             src: "/assets/postcards/postcard-03-reverso.webp",
-            width: 568,
+            width: 567,
             height: 840,
           },
         ],
-        name: {
-          ja: "ポストカード · ポストカード（宛名面）",
-          es: "Postal · Postal (reverso)",
-        },
+        name: CATEGORY_NAMES.post,
         description: {
-          ja: "PULSOのリャマと花があしらわれた、ポストカードの宛名面。",
-          es: "El reverso de la postal con la llama y las flores de PULSO.",
+          ja: "裏面（全種共通）",
+          es: "Reverso común a todos los diseños",
         },
       },
       {
@@ -1141,10 +1162,7 @@ export const pulsoContent = {
           },
         ],
         featuredInAll: true,
-        name: {
-          ja: "トートバッグ · PULSOロゴ",
-          es: "Bolsa de tela · Logo PULSO",
-        },
+        name: CATEGORY_NAMES.tote,
         description: {
           ja: "花とアンデスの階段文様をあしらったPULSOロゴのトートバッグ。",
           es: "Bolsa de tela con el logo de PULSO, la flor y la greca andina.",
@@ -1162,10 +1180,7 @@ export const pulsoContent = {
             height: 580,
           },
         ],
-        name: {
-          ja: "トートバッグ · リャマとマチュピチュ",
-          es: "Bolsa de tela · Llama y Machu Picchu",
-        },
+        name: CATEGORY_NAMES.tote,
         description: {
           ja: "アンデスの山とマチュピチュを背にしたリャマのトートバッグ。",
           es: "Bolsa de tela con una llama frente a los Andes y Machu Picchu.",
@@ -1183,7 +1198,7 @@ export const pulsoContent = {
             height: 580,
           },
         ],
-        name: { ja: "トートバッグ · マリネラ", es: "Bolsa de tela · Marinera" },
+        name: CATEGORY_NAMES.tote,
         description: {
           ja: "赤いスカートを広げて踊るマリネラのトートバッグ。",
           es: "Bolsa de tela con la marinera y su falda roja en pleno baile.",
@@ -1200,7 +1215,7 @@ export const pulsoContent = {
         bgColor: "#f3e3cc",
         assets: [{ src: "/assets/bolsas.webp", width: 1200, height: 800 }],
         featuredInAll: true,
-        name: { ja: "紙袋", es: "Bolsas de papel" },
+        name: CATEGORY_NAMES.bag,
         description: {
           ja: "２枚を並べると、アンデスの女性とハチドリが向かい合います。",
           es: "Al poner las bolsas juntas, la mujer andina y el colibrí quedan frente a frente.",
@@ -1217,7 +1232,7 @@ export const pulsoContent = {
     },
     viewBackLabel: {
       ja: "裏面デザインを見る",
-      es: "Ver reverso del sticker",
+      es: "Ver reverso",
     },
     viewFrontLabel: {
       ja: "表面デザインに戻る",
@@ -1225,84 +1240,102 @@ export const pulsoContent = {
     },
     backAltSuffix: {
       ja: "裏面デザイン",
-      es: "Reverso del sticker",
-    },
-    expandAllLabel: {
-      ja: "すべてのアイテムを見る（全56点） ＋",
-      es: "Ver los 56 diseños de la colección ＋",
-    },
-    collapseAllLabel: {
-      ja: "ピックアップ表示に戻す −",
-      es: "Mostrar vista resumida −",
+      es: "Reverso",
     },
   },
   special: {
-    kicker: "06\u3000/\u3000SPECIAL",
+    kickerPrefix: "06　/　",
+    kickerLabel: { ja: "記念チケット", es: "Tickets conmemorativos" },
     heading: {
       ja: "来場記念チケット",
-      es: "Un recuerdo de tu visita",
+      es: "Tickets conmemorativos",
     },
     description: {
-      ja: "ご来場の記念に、全3種類のうち1枚をお一人様につきランダムでお渡しします。絵柄はお選びいただけません。非売品です。",
-      es: "Cada visitante recibirá al azar uno de los tres tickets de recuerdo. No se puede elegir el diseño. Los tickets no están a la venta.",
+      ja: "レタブロ、マリネラ、リャマをモチーフに、3種類の記念チケットをデザインしました。ペルーの文化や魅力を、一枚のチケットに込めています。",
+      es: "Diseñé tres tickets inspirados en el retablo, la marinera y la llama. Cada uno reúne en una pequeña pieza gráfica parte del encanto del Perú.",
     },
-    tapPrompt: {
-      ja: "チケットをタップして拡大",
-      es: "Toca un ticket para ampliarlo",
+    desktopHint: {
+      ja: "カーソルを合わせると裏面が見られます",
+      es: "Pasa el cursor para ver el reverso",
     },
+    mobileHint: {
+      ja: "タップで裏面を見る・スワイプで絵柄を切り替える",
+      es: "Toca para girar · Desliza para cambiar",
+    },
+    sideFront: { ja: "表面", es: "Frente" },
+    sideBack: { ja: "裏面", es: "Reverso" },
+    backKicker: "PULSOとは？",
+    backBody: {
+      ja: "「PULSO」はスペイン語で「鼓動」を意味します。ペルーの文化や人々の温かさを、デザインを通じて日本に届けるプロジェクトです。",
+      es: "PULSO significa «latido» en español. Un proyecto que acerca a Japón la cultura peruana y la calidez de su gente a través del diseño.",
+    },
+    backThanks: {
+      ja: "ご来場ありがとうございました。",
+      es: "Muchas gracias por tu visita.",
+    },
+    prevAria: { ja: "前のチケット", es: "Ticket anterior" },
+    nextAria: { ja: "次のチケット", es: "Siguiente ticket" },
     tickets: [
       {
         id: "ticket-01",
-        numberLabel: "No. 001",
+        numberLabel: "01 / 03",
         asset: { src: "/assets/ticket0.webp", width: 272, height: 563 },
         name: { ja: "レタブロ", es: "Retablo" },
       },
       {
         id: "ticket-02",
-        numberLabel: "No. 002",
+        numberLabel: "02 / 03",
         asset: { src: "/assets/ticket1.webp", width: 272, height: 563 },
         name: { ja: "マリネラ", es: "Marinera" },
       },
       {
         id: "ticket-03",
-        numberLabel: "No. 003",
+        numberLabel: "03 / 03",
         asset: { src: "/assets/ticket2.webp", width: 272, height: 563 },
         name: { ja: "リャマ", es: "Llama" },
       },
     ],
   },
   visit: {
-    kicker: "07\u3000/\u3000EXHIBITION",
+    kickerPrefix: "07　/　",
+    kickerLabel: { ja: "開催情報", es: "Exposición" },
     heading: {
       ja: "開催情報",
-      es: "Visita la exposición",
+      es: "Exposición",
     },
-    dateRange: "2027.3.5 — 3.7",
+    dateRange: {
+      ja: "2027.3.5（金）— 3.7（日）",
+      es: "5–7 de marzo de 2027",
+    },
     hours: "10:00 – 16:00",
     admission: { ja: "入場無料", es: "Entrada libre" },
     school: { ja: "東京デザイン専門学校", es: "Tokyo Design Academy" },
     gallery: {
-      ja: "1号館 1階\u3000ギャラリー アミ",
-      es: "Galería AMI · Edificio 1, planta baja",
+      ja: "1号館 1階　ギャラリーAMI",
+      es: "Edificio 1 · Planta baja · Galería AMI",
     },
-    addressAndAccess: {
-      ja: "東京都渋谷区千駄ヶ谷3-62-8\u3000／\u3000JR原宿駅 竹下口から徒歩3分",
-      es: "3-62-8 Sendagaya, Shibuya, Tokio. A 3 min a pie de JR Harajuku, salida Takeshita.",
+    address: {
+      ja: "〒151-0051 東京都渋谷区千駄ヶ谷3-62-8",
+      es: "3-62-8 Sendagaya, Shibuya, Tokio 151-0051",
+    },
+    access: {
+      ja: "JR原宿駅 竹下口から徒歩3分",
+      es: "3 min a pie desde la salida Takeshita de la estación JR Harajuku",
     },
     mapsUrl:
       "https://www.google.com/maps/search/?api=1&query=東京都渋谷区千駄ヶ谷3-62-8+東京デザイン専門学校",
-    mapsCta: { ja: "Google マップで見る", es: "Ver en Google Maps" },
+    mapsCta: { ja: "Googleマップで開く", es: "Abrir en Google Maps" },
   },
   footer: {
     copyright: "© 2027 PULSO",
-    topAria: {
-      ja: "ページの先頭へ戻る",
-      es: "Volver arriba",
-    },
   },
   dialog: {
     closeAria: { ja: "閉じる", es: "Cerrar" },
-    prevAria: { ja: "前へ", es: "Anterior" },
-    nextAria: { ja: "次へ", es: "Siguiente" },
+    prevImageAria: { ja: "前の画像", es: "Imagen anterior" },
+    nextImageAria: { ja: "次の画像", es: "Imagen siguiente" },
+    prevCategoryLabel: { ja: "前のグッズ", es: "Anterior" },
+    nextCategoryLabel: { ja: "次のグッズ", es: "Siguiente" },
+    prevCategoryAria: { ja: "前のグッズ", es: "Categoría anterior" },
+    nextCategoryAria: { ja: "次のグッズ", es: "Siguiente categoría" },
   },
 } satisfies PulsoSiteContent;

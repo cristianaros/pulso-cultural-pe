@@ -8,7 +8,10 @@ export function GoodsSection() {
   return (
     <section id="goods">
       <div className="wrap">
-        <div className="kicker">{goods.kicker}</div>
+        <div className="kicker">
+          {goods.kickerPrefix}
+          <Bilingual text={goods.kickerLabel} />
+        </div>
         <h2>
           <Bilingual text={goods.heading} />
         </h2>

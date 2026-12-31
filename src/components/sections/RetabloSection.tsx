@@ -19,7 +19,10 @@ export function RetabloSection() {
           <figcaption>{retablo.caption}</figcaption>
         </figure>
         <div>
-          <div className="kicker">{retablo.kicker}</div>
+          <div className="kicker">
+            {retablo.kickerPrefix}
+            <Bilingual text={retablo.kickerLabel} />
+          </div>
           <h2>
             <Bilingual text={retablo.heading} />
           </h2>

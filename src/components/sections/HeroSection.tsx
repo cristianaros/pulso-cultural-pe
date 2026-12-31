@@ -58,14 +58,11 @@ export function HeroSection() {
           </div>
 
           <div className="date">
-            {hero.dateStart}{" "}
-            <small>
-              <Bilingual text={hero.dayStart} />
-            </small>{" "}
-            — {hero.dateEnd}{" "}
-            <small>
-              <Bilingual text={hero.dayEnd} />
-            </small>
+            <span className="only-ja">
+              {hero.dateStart} <small>{hero.dayStart.ja}</small> —{" "}
+              {hero.dateEnd} <small>{hero.dayEnd.ja}</small>
+            </span>
+            <span className="only-es date-es">{hero.dateTextEs}</span>
           </div>
 
           <div className="venue">

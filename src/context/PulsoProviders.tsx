@@ -8,14 +8,21 @@ import React, {
   useMemo,
   useState,
 } from "react";
+import { pulsoContent } from "@/data/pulsoContent";
+import {
+  clampIndex,
+  getGoodsForCategory,
+  stepCategoryId,
+  stepVariantIndex,
+} from "@/lib/goodsNavigation";
 import type {
   BilingualText,
   GoodCategoryId,
   GoodItem,
+  GoodVariant,
   Locale,
   ModalState,
 } from "@/types/pulso";
-import { pulsoContent } from "@/data/pulsoContent";
 
 interface LanguageContextValue {
   readonly locale: Locale;
@@ -25,13 +32,11 @@ interface LanguageContextValue {
 
 interface ModalContextValue {
   readonly modal: ModalState;
-  readonly openGood: (
-    category: GoodCategoryId,
-    indexInList: number,
-    featuredOnly?: boolean,
-  ) => void;
+  readonly openGood: (category: GoodCategoryId, indexInList: number) => void;
   readonly openTicket: (index: number) => void;
   readonly stepModal: (delta: number) => void;
+  readonly stepModalCategory: (delta: number) => void;
+  readonly canStepCategory: (delta: number) => boolean;
   readonly toggleModalBack: () => void;
   readonly closeModal: () => void;
   readonly getActiveGoodList: () => readonly GoodItem[];
@@ -42,21 +47,10 @@ const ModalContext = createContext<ModalContextValue | null>(null);
 
 const TICKETS_COUNT = pulsoContent.special.tickets.length;
 
-function wrapIndex(index: number, length: number): number {
-  if (length <= 0) return 0;
-  return ((index % length) + length) % length;
-}
-
 export function getGoodsByCategory(
   category: GoodCategoryId,
-  featuredOnly = false,
 ): readonly GoodItem[] {
-  if (category === "all") {
-    return featuredOnly
-      ? pulsoContent.goods.items.filter((item) => item.featuredInAll)
-      : pulsoContent.goods.items;
-  }
-  return pulsoContent.goods.items.filter((item) => item.category === category);
+  return getGoodsForCategory(pulsoContent.goods.items, category);
 }
 
 export function PulsoProviders({ children }: { children: React.ReactNode }) {
@@ -64,8 +58,8 @@ export function PulsoProviders({ children }: { children: React.ReactNode }) {
   const [modal, setModal] = useState<ModalState>({
     open: false,
     mode: "good",
-    category: "all",
-    featuredOnly: true,
+    category: "post",
+    featuredOnly: false,
     index: 0,
     showBack: false,
   });
@@ -81,19 +75,16 @@ export function PulsoProviders({ children }: { children: React.ReactNode }) {
   const t = useCallback((text: BilingualText) => text[locale], [locale]);
 
   const openGood = useCallback(
-    (category: GoodCategoryId, indexInList: number, featuredOnly = false) => {
-      // Desde "Todo" el visor recorre todo el catálogo (agrupado por categoría,
-      // así que de un pin se pasa al siguiente pin); desde una pestaña de
-      // categoría solo recorre esa categoría.
-      const clicked = getGoodsByCategory(category, featuredOnly)[indexInList];
-      const list = getGoodsByCategory(category, false);
-      const idx = clicked ? list.findIndex((g) => g.id === clicked.id) : -1;
+    (category: GoodCategoryId, indexInList: number) => {
+      const targetCategory: GoodCategoryId =
+        category === "all" ? "post" : category;
+      const list = getGoodsByCategory(targetCategory);
       setModal({
         open: true,
         mode: "good",
-        category,
+        category: targetCategory,
         featuredOnly: false,
-        index: idx >= 0 ? idx : wrapIndex(indexInList, list.length),
+        index: clampIndex(indexInList, list.length),
         showBack: false,
       });
     },
@@ -106,7 +97,7 @@ export function PulsoProviders({ children }: { children: React.ReactNode }) {
       mode: "ticket",
       category: "all",
       featuredOnly: false,
-      index: wrapIndex(index, TICKETS_COUNT),
+      index: clampIndex(index, TICKETS_COUNT),
       showBack: false,
     });
   }, []);
@@ -116,15 +107,48 @@ export function PulsoProviders({ children }: { children: React.ReactNode }) {
       const total =
         prev.mode === "ticket"
           ? TICKETS_COUNT
-          : getGoodsByCategory(prev.category, prev.featuredOnly).length;
-      if (total <= 1) return prev;
+          : getGoodsByCategory(prev.category).length;
+      const nextIndex = stepVariantIndex(prev.index, delta, total);
+      if (nextIndex === prev.index) return prev;
       return {
         ...prev,
-        index: wrapIndex(prev.index + delta, total),
+        index: nextIndex,
         showBack: false,
       };
     });
   }, []);
+
+  const stepModalCategory = useCallback((delta: number) => {
+    setModal((prev) => {
+      if (prev.mode !== "good" || prev.category === "all") return prev;
+      const nextCategory = stepCategoryId(
+        pulsoContent.goods.categories,
+        prev.category as GoodVariant,
+        delta,
+      );
+      if (!nextCategory) return prev;
+      return {
+        ...prev,
+        category: nextCategory,
+        index: 0,
+        showBack: false,
+      };
+    });
+  }, []);
+
+  const canStepCategory = useCallback(
+    (delta: number) => {
+      if (modal.mode !== "good" || modal.category === "all") return false;
+      return (
+        stepCategoryId(
+          pulsoContent.goods.categories,
+          modal.category as GoodVariant,
+          delta,
+        ) !== null
+      );
+    },
+    [modal.category, modal.mode],
+  );
 
   const toggleModalBack = useCallback(() => {
     setModal((prev) => ({
@@ -140,8 +164,8 @@ export function PulsoProviders({ children }: { children: React.ReactNode }) {
   }, []);
 
   const getActiveGoodList = useCallback(
-    () => getGoodsByCategory(modal.category, modal.featuredOnly),
-    [modal.category, modal.featuredOnly],
+    () => getGoodsByCategory(modal.category),
+    [modal.category],
   );
 
   const langValue = useMemo<LanguageContextValue>(
@@ -155,6 +179,8 @@ export function PulsoProviders({ children }: { children: React.ReactNode }) {
       openGood,
       openTicket,
       stepModal,
+      stepModalCategory,
+      canStepCategory,
       toggleModalBack,
       closeModal,
       getActiveGoodList,
@@ -164,6 +190,8 @@ export function PulsoProviders({ children }: { children: React.ReactNode }) {
       openGood,
       openTicket,
       stepModal,
+      stepModalCategory,
+      canStepCategory,
       toggleModalBack,
       closeModal,
       getActiveGoodList,
