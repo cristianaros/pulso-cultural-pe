@@ -39,25 +39,29 @@ export function CultureSection() {
         ))}
       </div>
 
+      <div className="motifs">
+        {culture.details.map((detail) => (
+          <article key={detail.id}>
+            <Image
+              src={detail.asset.src}
+              alt=""
+              width={detail.asset.width}
+              height={detail.asset.height}
+              sizes="(max-width: 760px) 26vw, 144px"
+              quality={90}
+            />
+            <h3><Bilingual text={detail.title} /></h3>
+            <p><Bilingual text={detail.description} /></p>
+          </article>
+        ))}
+      </div>
+
       <p className="culture-more">
         <a href="#retablo">
           <Bilingual text={culture.exploreRetabloCta} />
           {"\u3000↓"}
         </a>
       </p>
-
-      {culture.details.map((detail) => (
-        <details key={detail.id}>
-          <summary>
-            <span>
-              <Bilingual text={detail.title} />
-            </span>
-          </summary>
-          <p>
-            <Bilingual text={detail.description} />
-          </p>
-        </details>
-      ))}
     </section>
   );
 }

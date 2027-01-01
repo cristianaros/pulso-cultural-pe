@@ -26,7 +26,8 @@ export interface CultureSceneItem {
   readonly description: BilingualText;
 }
 
-export interface CultureAccordionItem {
+export interface CultureMotif {
+  readonly asset: ImageAsset;
   readonly id: string;
   readonly title: BilingualText;
   readonly description: BilingualText;
@@ -46,7 +47,8 @@ export interface GoodItem {
   readonly variant: GoodVariant;
   readonly bgColor: `#${string}`;
   readonly assets: readonly ImageAsset[];
-  readonly backAsset?: ImageAsset;
+  readonly alternateAsset?: ImageAsset;
+  readonly price?: string;
   readonly featuredInAll?: boolean;
   readonly name: BilingualText;
   readonly description: BilingualText;
@@ -54,6 +56,7 @@ export interface GoodItem {
 
 export interface CommemorativeTicket {
   readonly id: string;
+  readonly backAsset: ImageAsset;
   readonly numberLabel: `0${1 | 2 | 3} / 03`;
   readonly asset: ImageAsset;
   readonly name: BilingualText;
@@ -67,7 +70,7 @@ export interface ModalState {
   readonly category: GoodCategoryId;
   readonly featuredOnly: boolean;
   readonly index: number;
-  readonly showBack: boolean;
+  readonly alternateView: boolean;
 }
 
 export interface RetabloPhoto {
@@ -125,7 +128,7 @@ export interface PulsoSiteContent {
     readonly intro: BilingualText;
     readonly scenes: readonly CultureSceneItem[];
     readonly exploreRetabloCta: BilingualText;
-    readonly details: readonly CultureAccordionItem[];
+    readonly details: readonly CultureMotif[];
   };
   readonly retablo: {
     readonly photos: readonly RetabloPhoto[];
@@ -147,10 +150,8 @@ export interface PulsoSiteContent {
     readonly categories: readonly GoodFilterCategory[];
     readonly items: readonly GoodItem[];
     readonly note: BilingualText;
-    readonly modalReferenceNote: BilingualText;
-    readonly viewBackLabel: BilingualText;
-    readonly viewFrontLabel: BilingualText;
-    readonly backAltSuffix: BilingualText;
+    readonly frontView: BilingualText;
+    readonly perspectiveView: BilingualText;
   };
   readonly special: {
     readonly kickerPrefix: string;
@@ -159,13 +160,11 @@ export interface PulsoSiteContent {
     readonly description: BilingualText;
     readonly desktopHint: BilingualText;
     readonly mobileHint: BilingualText;
-    readonly sideFront: BilingualText;
-    readonly sideBack: BilingualText;
-    readonly backKicker: string;
-    readonly backBody: BilingualText;
-    readonly backThanks: BilingualText;
-    readonly prevAria: BilingualText;
-    readonly nextAria: BilingualText;
+    readonly enlargeLabel: BilingualText;
+    readonly front: BilingualText;
+    readonly back: BilingualText;
+    readonly showFront: BilingualText;
+    readonly showBack: BilingualText;
     readonly tickets: readonly CommemorativeTicket[];
   };
   readonly visit: {
@@ -173,8 +172,7 @@ export interface PulsoSiteContent {
     readonly kickerLabel: BilingualText;
     readonly heading: BilingualText;
     readonly dateRange: BilingualText;
-    readonly hours: string;
-    readonly admission: BilingualText;
+    readonly hoursAdmission: BilingualText;
     readonly school: BilingualText;
     readonly gallery: BilingualText;
     readonly address: BilingualText;

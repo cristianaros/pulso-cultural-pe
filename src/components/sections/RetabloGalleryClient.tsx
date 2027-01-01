@@ -30,7 +30,7 @@ export function RetabloGalleryClient() {
           alt={t(closedPhoto.alt)}
           width={closedPhoto.asset.width}
           height={closedPhoto.asset.height}
-          loading="eager"
+          preload
           sizes="(max-width: 760px) 84vw, 520px"
           quality={90}
           className="retablo-layer retablo-closed"
@@ -40,7 +40,7 @@ export function RetabloGalleryClient() {
           alt={t(openPhoto.alt)}
           width={openPhoto.asset.width}
           height={openPhoto.asset.height}
-          loading="eager"
+          preload
           sizes="(max-width: 760px) 84vw, 520px"
           quality={90}
           className="retablo-layer retablo-open"

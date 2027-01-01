@@ -4,11 +4,12 @@ import React, {
   createContext,
   useCallback,
   useContext,
-  useEffect,
   useMemo,
+  useLayoutEffect,
+  useRef,
   useState,
 } from "react";
-import { pulsoContent } from "@/data/pulsoContent";
+import { pulsoContent, ticketViews } from "@/data/pulsoContent";
 import {
   clampIndex,
   getGoodsForCategory,
@@ -38,7 +39,7 @@ interface ModalContextValue {
   readonly stepModal: (delta: number) => void;
   readonly stepModalCategory: (delta: number) => void;
   readonly canStepCategory: (delta: number) => boolean;
-  readonly toggleModalBack: () => void;
+  readonly toggleAlternateView: () => void;
   readonly closeModal: () => void;
   readonly getActiveGoodList: () => readonly GoodItem[];
 }
@@ -63,14 +64,32 @@ export function PulsoProviders({ children }: { children: React.ReactNode }) {
     category: "post",
     featuredOnly: false,
     index: 0,
-    showBack: false,
+    alternateView: false,
   });
 
-  useEffect(() => {
+  // The translated paragraphs change the height of all subsequent sections.
+  const anchor = useRef<{ element: Element; top: number } | null>(null);
+  useLayoutEffect(() => {
     document.documentElement.lang = locale;
+    const current = anchor.current;
+    if (current) {
+      window.scrollBy({
+        top: current.element.getBoundingClientRect().top - current.top,
+        behavior: "instant",
+      });
+      anchor.current = null;
+    }
   }, [locale]);
 
   const toggleLocale = useCallback(() => {
+    const header = document.querySelector("header")!.offsetHeight;
+    const element = Array.from(document.querySelectorAll(
+      "main section, #gallery .item, #special .trio, .retablo-stage",
+    )).findLast((node) => {
+      const rect = node.getBoundingClientRect();
+      return rect.top <= header + 80 && rect.bottom > header;
+    });
+    if (element) anchor.current = { element, top: element.getBoundingClientRect().top };
     setLocale((prev) => (prev === "ja" ? "es" : "ja"));
   }, []);
 
@@ -87,7 +106,7 @@ export function PulsoProviders({ children }: { children: React.ReactNode }) {
         category: targetCategory,
         featuredOnly: false,
         index: clampIndex(indexInList, list.length),
-        showBack: false,
+        alternateView: false,
       });
     },
     [],
@@ -99,8 +118,8 @@ export function PulsoProviders({ children }: { children: React.ReactNode }) {
       mode: "ticket",
       category: "all",
       featuredOnly: false,
-      index: clampIndex(index, TICKETS_COUNT),
-      showBack: false,
+      index: clampIndex(index, TICKETS_COUNT) * 2,
+      alternateView: false,
     });
   }, []);
 
@@ -111,7 +130,7 @@ export function PulsoProviders({ children }: { children: React.ReactNode }) {
       category: "all",
       featuredOnly: false,
       index: clampIndex(index, RETABLO_COUNT),
-      showBack: false,
+      alternateView: false,
     });
   }, []);
 
@@ -119,7 +138,7 @@ export function PulsoProviders({ children }: { children: React.ReactNode }) {
     setModal((prev) => {
       const total =
         prev.mode === "ticket"
-          ? TICKETS_COUNT
+          ? ticketViews.length
           : prev.mode === "retablo"
             ? RETABLO_COUNT
             : getGoodsByCategory(prev.category).length;
@@ -128,7 +147,7 @@ export function PulsoProviders({ children }: { children: React.ReactNode }) {
       return {
         ...prev,
         index: nextIndex,
-        showBack: false,
+        alternateView: false,
       };
     });
   }, []);
@@ -146,7 +165,7 @@ export function PulsoProviders({ children }: { children: React.ReactNode }) {
         ...prev,
         category: nextCategory,
         index: 0,
-        showBack: false,
+        alternateView: false,
       };
     });
   }, []);
@@ -165,16 +184,16 @@ export function PulsoProviders({ children }: { children: React.ReactNode }) {
     [modal.category, modal.mode],
   );
 
-  const toggleModalBack = useCallback(() => {
+  const toggleAlternateView = useCallback(() => {
     setModal((prev) => ({
       ...prev,
-      showBack: !prev.showBack,
+      alternateView: !prev.alternateView,
     }));
   }, []);
 
   const closeModal = useCallback(() => {
     setModal((prev) =>
-      prev.open ? { ...prev, open: false, showBack: false } : prev,
+      prev.open ? { ...prev, open: false, alternateView: false } : prev,
     );
   }, []);
 
@@ -197,7 +216,7 @@ export function PulsoProviders({ children }: { children: React.ReactNode }) {
       stepModal,
       stepModalCategory,
       canStepCategory,
-      toggleModalBack,
+      toggleAlternateView,
       closeModal,
       getActiveGoodList,
     }),
@@ -209,7 +228,7 @@ export function PulsoProviders({ children }: { children: React.ReactNode }) {
       stepModal,
       stepModalCategory,
       canStepCategory,
-      toggleModalBack,
+      toggleAlternateView,
       closeModal,
       getActiveGoodList,
     ],

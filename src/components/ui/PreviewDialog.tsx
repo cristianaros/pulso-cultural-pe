@@ -3,19 +3,20 @@
 import React, { useEffect, useRef } from "react";
 import Image from "next/image";
 import { useLanguage, usePreviewModal } from "@/context/PulsoProviders";
-import { pulsoContent } from "@/data/pulsoContent";
+import { ProductPrice } from "@/components/ui/ProductPrice";
+import { pulsoContent, ticketViews } from "@/data/pulsoContent";
 import { formatTwoDigitCounter } from "@/lib/goodsNavigation";
 import type { ImageAsset } from "@/types/pulso";
 import { GOOD_IMAGE_SIZES, GoodArtCard } from "@/components/ui/GoodArtCard";
 
 export function PreviewDialog() {
-  const { t } = useLanguage();
+  const { t, toggleLocale } = useLanguage();
   const {
     modal,
     stepModal,
     stepModalCategory,
     canStepCategory,
-    toggleModalBack,
+    toggleAlternateView,
     closeModal,
     getActiveGoodList,
   } = usePreviewModal();
@@ -32,22 +33,21 @@ export function PreviewDialog() {
           ? document.activeElement
           : null;
       dialog.showModal();
+      dialog.querySelector<HTMLButtonElement>("#close")?.focus({ preventScroll: true });
     } else if (!modal.open && dialog.open) {
       dialog.close();
-      lastTriggerRef.current?.focus();
+      lastTriggerRef.current?.focus({ preventScroll: true });
     }
   }, [modal.open]);
 
   const activeGoodsList = getActiveGoodList();
-  const activeTicket =
-    pulsoContent.special.tickets[modal.index] ??
-    pulsoContent.special.tickets[0];
+  const activeTicket = ticketViews[modal.index] ?? ticketViews[0];
   const activeRetabloPhoto =
     pulsoContent.retablo.photos[modal.index] ?? pulsoContent.retablo.photos[0];
   const activeGood = activeGoodsList[modal.index] ?? activeGoodsList[0];
   const totalCount =
     modal.mode === "ticket"
-      ? pulsoContent.special.tickets.length
+      ? ticketViews.length
       : modal.mode === "retablo"
         ? pulsoContent.retablo.photos.length
         : activeGoodsList.length;
@@ -65,7 +65,7 @@ export function PreviewDialog() {
             if (modal.mode === "good") return activeGoodsList[idx]?.assets[0];
             if (modal.mode === "retablo")
               return pulsoContent.retablo.photos[idx]?.asset;
-            return undefined;
+            return ticketViews[idx]?.asset;
           })
           .filter((a): a is ImageAsset => Boolean(a))
       : [];
@@ -83,24 +83,24 @@ export function PreviewDialog() {
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [modal.open, stepModal]);
 
-  const handleClose = () => {
-    closeModal();
-    requestAnimationFrame(() => {
-      lastTriggerRef.current?.focus();
-    });
-  };
-
-  const { dialog, retablo } = pulsoContent;
+  const { dialog, retablo, special } = pulsoContent;
   const isRetabloModal = modal.mode === "retablo";
+  const isTicketModal = modal.mode === "ticket";
+  const previousLabel = isRetabloModal ? retablo.prevPhotoAria : dialog.prevImageAria;
+  const nextLabel = isRetabloModal ? retablo.nextPhotoAria : dialog.nextImageAria;
+  const ticketSide = t(activeTicket.isBack ? special.back : special.front);
 
   return (
     <dialog
       ref={dialogRef}
       aria-labelledby="modal-title"
-      onClose={handleClose}
+      onCancel={(event) => {
+        event.preventDefault();
+        closeModal();
+      }}
       onClick={(e) => {
-        if (e.target === dialogRef.current || e.target === e.currentTarget) {
-          handleClose();
+        if (e.target === e.currentTarget) {
+          closeModal();
         }
       }}
     >
@@ -108,7 +108,7 @@ export function PreviewDialog() {
         className="modal-shell"
         onClick={(e) => {
           if (e.target === e.currentTarget) {
-            handleClose();
+            closeModal();
           }
         }}
       >
@@ -129,7 +129,7 @@ export function PreviewDialog() {
             <h3 id="modal-title">
               {modal.open &&
                 (modal.mode === "ticket"
-                  ? `${activeTicket.numberLabel} · ${t(activeTicket.name)}`
+                  ? t(activeTicket.name)
                   : modal.mode === "retablo"
                     ? t(retablo.kickerLabel)
                     : activeGood
@@ -137,10 +137,18 @@ export function PreviewDialog() {
                       : "")}
             </h3>
             <button
+              type="button"
+              className="modal-lang"
+              onClick={toggleLocale}
+              aria-label={t(pulsoContent.header.langToggleAria)}
+            >
+              <span>JP</span> / <span>ES</span>
+            </button>
+            <button
               id="close"
               type="button"
               aria-label={t(dialog.closeAria)}
-              onClick={handleClose}
+              onClick={closeModal}
             >
               ×
             </button>
@@ -155,7 +163,7 @@ export function PreviewDialog() {
                   alt=""
                   width={asset.width}
                   height={asset.height}
-                  unoptimized={asset.unoptimized}
+                  unoptimized={isTicketModal || asset.unoptimized}
                   loading="eager"
                   sizes={GOOD_IMAGE_SIZES}
                   quality={90}
@@ -167,9 +175,14 @@ export function PreviewDialog() {
           <div
             id="detail"
             onTouchStart={(e) => {
+              if (e.touches.length !== 1) {
+                touchStart.current = null;
+                return;
+              }
               const touch = e.touches[0];
               touchStart.current = { x: touch.clientX, y: touch.clientY };
             }}
+            onTouchCancel={() => { touchStart.current = null; }}
             onTouchEnd={(e) => {
               const start = touchStart.current;
               touchStart.current = null;
@@ -184,16 +197,22 @@ export function PreviewDialog() {
           >
             {modal.open &&
               (modal.mode === "ticket" ? (
-                <Image
-                  className="big"
-                  src={activeTicket.asset.src}
-                  alt={t(activeTicket.name)}
-                  width={activeTicket.asset.width}
-                  height={activeTicket.asset.height}
-                  loading="eager"
-                  sizes="272px"
-                  quality={90}
-                />
+                <button
+                  type="button"
+                  className="ticket-side-toggle"
+                  aria-label={t(activeTicket.isBack ? special.showFront : special.showBack)}
+                  onClick={() => stepModal(activeTicket.isBack ? -1 : 1)}
+                >
+                  <Image
+                    className="ticket-preview"
+                    src={activeTicket.asset.src}
+                    alt={`${t(activeTicket.name)} · ${ticketSide}`}
+                    width={activeTicket.asset.width}
+                    height={activeTicket.asset.height}
+                    loading="eager"
+                    unoptimized
+                  />
+                </button>
               ) : modal.mode === "retablo" ? (
                 <div className="retablo-modal-stage">
                   <Image
@@ -213,36 +232,32 @@ export function PreviewDialog() {
                     <GoodArtCard
                       item={activeGood}
                       eager
-                      alt={
-                        modal.showBack && activeGood.backAsset
-                          ? `${t(activeGood.name)} (${t(
-                              pulsoContent.goods.backAltSuffix,
-                            )})`
-                          : t(activeGood.name)
-                      }
+                      alt={t(activeGood.description)}
                       overrideAsset={
-                        modal.showBack && activeGood.backAsset
-                          ? activeGood.backAsset
+                        modal.alternateView && activeGood.alternateAsset
+                          ? activeGood.alternateAsset
                           : undefined
                       }
                     />
-                    {activeGood.backAsset && (
+                    {activeGood.alternateAsset && (
                       <div className="modal-head-row">
                         <button
                           type="button"
                           className="flip-btn"
-                          onClick={toggleModalBack}
+                          onClick={toggleAlternateView}
                         >
                           {t(
-                            modal.showBack
-                              ? pulsoContent.goods.viewFrontLabel
-                              : pulsoContent.goods.viewBackLabel,
+                            modal.alternateView
+                              ? pulsoContent.goods.perspectiveView
+                              : pulsoContent.goods.frontView,
                           )}
                         </button>
                       </div>
                     )}
-                    <p>{t(activeGood.description)}</p>
-                    <small>{t(pulsoContent.goods.modalReferenceNote)}</small>
+                    <ProductPrice item={activeGood} />
+                    {(activeGood.category === "post" || activeGood.category === "bag") && (
+                      <p className="design-caption">{t(activeGood.description)}</p>
+                    )}
                   </>
                 )
               ))}
@@ -253,23 +268,20 @@ export function PreviewDialog() {
               id="prev"
               type="button"
               disabled={!canStepPrev}
-              aria-label={t(
-                isRetabloModal ? retablo.prevPhotoAria : dialog.prevImageAria,
-              )}
+              aria-label={t(previousLabel)}
               onClick={() => stepModal(-1)}
             >
               ←
             </button>
-            <span id="num">
+            <span id="num" aria-live="polite">
+              {isTicketModal && `${ticketSide} · `}
               {formatTwoDigitCounter(modal.index, totalCount)}
             </span>
             <button
               id="next"
               type="button"
               disabled={!canStepNext}
-              aria-label={t(
-                isRetabloModal ? retablo.nextPhotoAria : dialog.nextImageAria,
-              )}
+              aria-label={t(nextLabel)}
               onClick={() => stepModal(1)}
             >
               →

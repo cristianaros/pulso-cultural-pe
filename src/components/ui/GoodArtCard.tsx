@@ -4,7 +4,7 @@ import type { GoodItem, ImageAsset } from "@/types/pulso";
 
 export const GOOD_IMAGE_SIZES = "(max-width: 760px) 84vw, 492px";
 /** Tamaño real de las tarjetas de la galería (2 columnas en móvil, 3 en escritorio). */
-export const GALLERY_IMAGE_SIZES = "(max-width: 1000px) 46vw, 380px";
+export const GALLERY_IMAGE_SIZES = "(max-width: 760px) 44vw, 33vw";
 
 export function GoodArtCard({
   item,
@@ -23,22 +23,24 @@ export function GoodArtCard({
 
   return (
     <span
-      className={`art ${item.variant}`}
+      className={`art ${item.variant} ${item.id}`}
       style={{ "--bg": item.bgColor } as React.CSSProperties}
     >
-      {assetsToRender.map((asset) => (
-        <Image
-          key={asset.src}
-          src={asset.src}
-          alt={alt}
-          width={asset.width}
-          height={asset.height}
-          unoptimized={asset.unoptimized}
-          loading={eager ? "eager" : "lazy"}
-          sizes={sizes}
-          quality={90}
-        />
-      ))}
+      <span className="artwork" key={assetsToRender[0].src}>
+        {assetsToRender.map((asset) => (
+          <Image
+            key={asset.src}
+            src={asset.src}
+            alt={alt}
+            width={asset.width}
+            height={asset.height}
+            unoptimized={asset.unoptimized}
+            loading={eager ? "eager" : "lazy"}
+            sizes={sizes}
+            quality={90}
+          />
+        ))}
+      </span>
     </span>
   );
 }

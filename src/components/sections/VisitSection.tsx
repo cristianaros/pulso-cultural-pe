@@ -19,10 +19,7 @@ export function VisitSection() {
             <Bilingual text={visit.dateRange} />
           </div>
           <p>
-            {`${visit.hours}\u3000/\u3000`}
-            <span>
-              <Bilingual text={visit.admission} />
-            </span>
+            <Bilingual text={visit.hoursAdmission} />
           </p>
         </div>
 

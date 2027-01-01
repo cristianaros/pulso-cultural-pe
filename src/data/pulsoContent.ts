@@ -563,224 +563,8 @@ const KEYCHAIN_ITEMS: readonly GoodItem[] = [
   },
 ];
 
-const NEW_STICKER_ITEMS: readonly GoodItem[] = [
-  {
-    id: "sticker-new-emblema",
-    category: "stick",
-    variant: "stick",
-    bgColor: "#fad6a8",
-    assets: [
-      {
-        src: "/assets/stickers/sticker-n-01-emblema.webp",
-        width: 660,
-        height: 450,
-      },
-    ],
-    name: CATEGORY_NAMES.stick,
-    description: {
-      ja: "ノートやスマートフォンに貼って楽しめるダイカットステッカー。",
-      es: "Sticker troquelado para personalizar libretas, laptop o celular.",
-    },
-  },
-  {
-    id: "sticker-new-marinera",
-    category: "stick",
-    variant: "stick",
-    bgColor: "#fad6a8",
-    assets: [
-      {
-        src: "/assets/stickers/sticker-n-02-marinera.webp",
-        width: 640,
-        height: 531,
-      },
-    ],
-    name: CATEGORY_NAMES.stick,
-    description: {
-      ja: "ノートやスマートフォンに貼って楽しめるダイカットステッカー。",
-      es: "Sticker troquelado para personalizar libretas, laptop o celular.",
-    },
-  },
-  {
-    id: "sticker-new-patron",
-    category: "stick",
-    variant: "stick",
-    bgColor: "#fad6a8",
-    assets: [
-      {
-        src: "/assets/stickers/sticker-n-03-patron.webp",
-        width: 611,
-        height: 555,
-      },
-    ],
-    name: CATEGORY_NAMES.stick,
-    description: {
-      ja: "ノートやスマートフォンに貼って楽しめるダイカットステッカー。",
-      es: "Sticker troquelado para personalizar libretas, laptop o celular.",
-    },
-  },
-  {
-    id: "sticker-new-logo",
-    category: "stick",
-    variant: "stick",
-    bgColor: "#fad6a8",
-    assets: [
-      {
-        src: "/assets/stickers/sticker-n-04-logo.webp",
-        width: 657,
-        height: 449,
-      },
-    ],
-    name: CATEGORY_NAMES.stick,
-    description: {
-      ja: "ノートやスマートフォンに貼って楽しめるダイカットステッカー。",
-      es: "Sticker troquelado para personalizar libretas, laptop o celular.",
-    },
-  },
-  {
-    id: "sticker-new-flor",
-    category: "stick",
-    variant: "stick",
-    bgColor: "#fad6a8",
-    assets: [
-      {
-        src: "/assets/stickers/sticker-n-05-flor.webp",
-        width: 667,
-        height: 465,
-      },
-    ],
-    name: CATEGORY_NAMES.stick,
-    description: {
-      ja: "ノートやスマートフォンに貼って楽しめるダイカットステッカー。",
-      es: "Sticker troquelado para personalizar libretas, laptop o celular.",
-    },
-  },
-  {
-    id: "sticker-new-torito",
-    category: "stick",
-    variant: "stick",
-    bgColor: "#fad6a8",
-    assets: [
-      {
-        src: "/assets/stickers/sticker-n-06-torito.webp",
-        width: 567,
-        height: 581,
-      },
-    ],
-    name: CATEGORY_NAMES.stick,
-    description: {
-      ja: "ノートやスマートフォンに貼って楽しめるダイカットステッカー。",
-      es: "Sticker troquelado para personalizar libretas, laptop o celular.",
-    },
-  },
-  {
-    id: "sticker-new-chakana",
-    category: "stick",
-    variant: "stick",
-    bgColor: "#fad6a8",
-    assets: [
-      {
-        src: "/assets/stickers/sticker-n-07-chakana.webp",
-        width: 610,
-        height: 539,
-      },
-    ],
-    name: CATEGORY_NAMES.stick,
-    description: {
-      ja: "ノートやスマートフォンに貼って楽しめるダイカットステッカー。",
-      es: "Sticker troquelado para personalizar libretas, laptop o celular.",
-    },
-  },
-  {
-    id: "sticker-new-chullo",
-    category: "stick",
-    variant: "stick",
-    bgColor: "#fad6a8",
-    assets: [
-      {
-        src: "/assets/stickers/sticker-n-08-chullo.webp",
-        width: 514,
-        height: 617,
-      },
-    ],
-    name: CATEGORY_NAMES.stick,
-    description: {
-      ja: "ノートやスマートフォンに貼って楽しめるダイカットステッカー。",
-      es: "Sticker troquelado para personalizar libretas, laptop o celular.",
-    },
-  },
-  {
-    id: "sticker-new-mapa",
-    category: "stick",
-    variant: "stick",
-    bgColor: "#fad6a8",
-    assets: [
-      {
-        src: "/assets/stickers/sticker-n-09-mapa.webp",
-        width: 471,
-        height: 653,
-      },
-    ],
-    name: CATEGORY_NAMES.stick,
-    description: {
-      ja: "ノートやスマートフォンに貼って楽しめるダイカットステッカー。",
-      es: "Sticker troquelado para personalizar libretas, laptop o celular.",
-    },
-  },
-  {
-    id: "sticker-new-ceviche",
-    category: "stick",
-    variant: "stick",
-    bgColor: "#fad6a8",
-    assets: [
-      {
-        src: "/assets/stickers/sticker-n-10-ceviche.webp",
-        width: 474,
-        height: 553,
-      },
-    ],
-    name: CATEGORY_NAMES.stick,
-    description: {
-      ja: "ノートやスマートフォンに貼って楽しめるダイカットステッカー。",
-      es: "Sticker troquelado para personalizar libretas, laptop o celular.",
-    },
-  },
-  {
-    id: "sticker-new-machu-picchu",
-    category: "stick",
-    variant: "stick",
-    bgColor: "#fad6a8",
-    assets: [
-      {
-        src: "/assets/stickers/sticker-n-11-machu-picchu.webp",
-        width: 634,
-        height: 529,
-      },
-    ],
-    name: CATEGORY_NAMES.stick,
-    description: {
-      ja: "ノートやスマートフォンに貼って楽しめるダイカットステッカー。",
-      es: "Sticker troquelado para personalizar libretas, laptop o celular.",
-    },
-  },
-  {
-    id: "sticker-new-llama",
-    category: "stick",
-    variant: "stick",
-    bgColor: "#fad6a8",
-    assets: [
-      {
-        src: "/assets/stickers/sticker-n-12-llama.webp",
-        width: 453,
-        height: 681,
-      },
-    ],
-    name: CATEGORY_NAMES.stick,
-    description: {
-      ja: "ノートやスマートフォンに貼って楽しめるダイカットステッカー。",
-      es: "Sticker troquelado para personalizar libretas, laptop o celular.",
-    },
-  },
-];
+const motifAsset = (slug: string) =>
+  PULSO_MOTIFS.find((motif) => motif.slug === slug)!.asset;
 
 const GENERATED_STICKER_ITEMS: readonly GoodItem[] = PULSO_MOTIFS.map((m) => ({
   id: `sticker-${m.slug}`,
@@ -794,6 +578,23 @@ const GENERATED_STICKER_ITEMS: readonly GoodItem[] = PULSO_MOTIFS.map((m) => ({
     ja: `${m.motifStory.ja} ノートやスマートフォンに貼って楽しめるダイカットステッカー。`,
     es: `${m.motifStory.es} Versión en sticker troquelado para personalizar libretas, laptop o celular.`,
   },
+}));
+
+const PAPER_BAGS: readonly GoodItem[] = [
+  { id: "1", ja: "女性", es: "Mujer" },
+  { id: "2", ja: "ハチドリ", es: "Colibrí" },
+  { id: "3", ja: "マリネラ", es: "Marinera" },
+  { id: "4", ja: "リャマ", es: "Llama" },
+  { id: "back", ja: "裏面（全種共通）", es: "Reverso común" },
+].map(({ id, ja, es }) => ({
+  id: `paper-bag-${id}`,
+  category: "bag",
+  variant: "bag",
+  bgColor: "#ffffff",
+  assets: [{ src: `/assets/paper-bags/${id}-perspective.jpg`, width: 1024, height: 1024 }],
+  alternateAsset: { src: `/assets/paper-bags/${id}-front.jpg`, width: 1024, height: 1024 },
+  name: CATEGORY_NAMES.bag,
+  description: { ja, es },
 }));
 
 export const pulsoContent = {
@@ -990,6 +791,7 @@ export const pulsoContent = {
     details: [
       {
         id: "machu-picchu",
+        asset: motifAsset("07-machu-picchu"),
         title: { ja: "マチュピチュ", es: "Machu Picchu" },
         description: {
           ja: "アンデスの山々に囲まれたインカの遺跡です。",
@@ -998,6 +800,7 @@ export const pulsoContent = {
       },
       {
         id: "torito-pucara",
+        asset: motifAsset("11-torito"),
         title: { ja: "プカラの牛", es: "Torito de Pucará" },
         description: {
           ja: "家族の幸せを願い、家の屋根に飾られる陶器の牛です。",
@@ -1006,6 +809,7 @@ export const pulsoContent = {
       },
       {
         id: "chullo",
+        asset: motifAsset("08-chullo"),
         title: { ja: "チューヨ", es: "Chullo" },
         description: {
           ja: "耳まで暖かく包む、アンデスの伝統的なニット帽です。",
@@ -1014,6 +818,7 @@ export const pulsoContent = {
       },
       {
         id: "zampona",
+        asset: motifAsset("03-zampona"),
         title: { ja: "サンポーニャ", es: "Zampoña" },
         description: {
           ja: "長さの異なる管を並べたアンデスの吹奏楽器です。",
@@ -1022,6 +827,7 @@ export const pulsoContent = {
       },
       {
         id: "ceviche",
+        asset: motifAsset("13-ceviche"),
         title: { ja: "セビーチェ", es: "Ceviche" },
         description: {
           ja: "魚介をライムの果汁などでマリネしたペルー料理です。",
@@ -1035,9 +841,9 @@ export const pulsoContent = {
       {
         id: "retablo-01",
         asset: {
-          src: "/assets/retablo/retablo-01.webp",
-          width: 920,
-          height: 940,
+          src: "/assets/retablo/retablo-6299.webp",
+          width: 1040,
+          height: 1120,
         },
         alt: {
           ja: "レタブロ 正面（扉を閉じた状態）",
@@ -1047,9 +853,9 @@ export const pulsoContent = {
       {
         id: "retablo-02",
         asset: {
-          src: "/assets/retablo/retablo-02.webp",
-          width: 920,
-          height: 940,
+          src: "/assets/retablo/retablo-6359.webp",
+          width: 1040,
+          height: 1120,
         },
         alt: {
           ja: "レタブロ 正面（扉を開いた状態）",
@@ -1216,59 +1022,22 @@ export const pulsoContent = {
     ],
     items: [
       {
-        id: "postcard-peru-marinera",
+        id: "postcard-mujer",
         category: "post",
         variant: "post",
         bgColor: "#fac2bd",
-        assets: [
-          {
-            src: "/assets/postcards/postcard-01-peru-marinera.webp",
-            width: 568,
-            height: 840,
-          },
-        ],
-        featuredInAll: true,
+        assets: [{ src: "/assets/postcards/mujer.webp", width: 820, height: 1087 }],
         name: CATEGORY_NAMES.post,
-        description: {
-          ja: "赤いスカートが波打つ、ペルーを象徴するマリネラの一枚。",
-          es: "La marinera de falda roja que resume el espíritu del Perú.",
-        },
+        description: { ja: "女性", es: "Mujer" },
       },
       {
-        id: "postcard-llama-machu-picchu",
+        id: "postcard-colibri",
         category: "post",
         variant: "post",
         bgColor: "#fac2bd",
-        assets: [
-          {
-            src: "/assets/postcards/postcard-02-llama-machu-picchu.webp",
-            width: 568,
-            height: 840,
-          },
-        ],
+        assets: [{ src: "/assets/postcards/colibri.webp", width: 820, height: 755 }],
         name: CATEGORY_NAMES.post,
-        description: {
-          ja: "アンデスの山々を背に歩くリャマと、マチュピチュの風景。",
-          es: "Una llama paseando frente a los Andes y Machu Picchu.",
-        },
-      },
-      {
-        id: "postcard-retablo",
-        category: "post",
-        variant: "post",
-        bgColor: "#fac2bd",
-        assets: [
-          {
-            src: "/assets/postcards/postcard-04-retablo.webp",
-            width: 568,
-            height: 840,
-          },
-        ],
-        name: CATEGORY_NAMES.post,
-        description: {
-          ja: "花模様に囲まれた、アヤクーチョのレタブロの降誕の場面。",
-          es: "El retablo ayacuchano de la natividad rodeado de flores.",
-        },
+        description: { ja: "ハチドリ", es: "Colibrí" },
       },
       {
         id: "postcard-reverso",
@@ -1285,7 +1054,7 @@ export const pulsoContent = {
         name: CATEGORY_NAMES.post,
         description: {
           ja: "裏面（全種共通）",
-          es: "Reverso común a todos los diseños",
+          es: "Reverso común",
         },
       },
       {
@@ -1346,41 +1115,14 @@ export const pulsoContent = {
       ...PIN_ITEMS,
       ...KEYCHAIN_ITEMS,
       ...GENERATED_STICKER_ITEMS,
-      ...NEW_STICKER_ITEMS,
-      {
-        id: "paper-bags",
-        category: "bag",
-        variant: "bag",
-        bgColor: "#f3e3cc",
-        assets: [{ src: "/assets/bolsas.webp", width: 1200, height: 800 }],
-        featuredInAll: true,
-        name: CATEGORY_NAMES.bag,
-        description: {
-          ja: "２枚を並べると、アンデスの女性とハチドリが向かい合います。",
-          es: "Al poner las bolsas juntas, la mujer andina y el colibrí quedan frente a frente.",
-        },
-      },
+      ...PAPER_BAGS,
     ],
     note: {
       ja: "※ 画像はデザインイメージです。",
       es: "Imágenes de referencia de la colección.",
     },
-    modalReferenceNote: {
-      ja: "※ 画像はデザインイメージです。",
-      es: "Vista de diseño · Imagen de referencia",
-    },
-    viewBackLabel: {
-      ja: "裏面デザインを見る",
-      es: "Ver reverso",
-    },
-    viewFrontLabel: {
-      ja: "表面デザインに戻る",
-      es: "Volver al frente",
-    },
-    backAltSuffix: {
-      ja: "裏面デザイン",
-      es: "Reverso",
-    },
+    frontView: { ja: "正面を見る", es: "Ver de frente" },
+    perspectiveView: { ja: "斜めから見る", es: "Ver en perspectiva" },
   },
   special: {
     kickerPrefix: "06　/　",
@@ -1394,43 +1136,38 @@ export const pulsoContent = {
       es: "Diseñé tres tickets inspirados en el retablo, la marinera y la llama. Cada uno reúne en una pequeña pieza gráfica parte del encanto del Perú.",
     },
     desktopHint: {
-      ja: "カーソルを合わせると裏面が見られます",
-      es: "Pasa el cursor para ver el reverso",
+      ja: "クリックで拡大し、もう一度クリックすると裏面が見られます。",
+      es: "Haz clic para ampliar el ticket y vuelve a hacer clic para ver el reverso.",
     },
     mobileHint: {
-      ja: "タップで裏面を見る・スワイプで絵柄を切り替える",
-      es: "Toca para girar · Desliza para cambiar",
+      ja: "タップで拡大し、もう一度タップすると裏面が見られます。スワイプで次の画像へ。",
+      es: "Toca para ampliar, vuelve a tocar para ver el reverso o desliza para avanzar.",
     },
-    sideFront: { ja: "表面", es: "Frente" },
-    sideBack: { ja: "裏面", es: "Reverso" },
-    backKicker: "PULSOとは？",
-    backBody: {
-      ja: "「PULSO」はスペイン語で「鼓動」を意味します。ペルーの文化や人々の温かさを、デザインを通じて日本に届けるプロジェクトです。",
-      es: "PULSO significa «latido» en español. Un proyecto que acerca a Japón la cultura peruana y la calidez de su gente a través del diseño.",
-    },
-    backThanks: {
-      ja: "ご来場ありがとうございました。",
-      es: "Muchas gracias por tu visita.",
-    },
-    prevAria: { ja: "前のチケット", es: "Ticket anterior" },
-    nextAria: { ja: "次のチケット", es: "Siguiente ticket" },
+    enlargeLabel: { ja: "チケットを拡大する", es: "Ampliar ticket" },
+    front: { ja: "表面", es: "Frente" },
+    back: { ja: "裏面", es: "Reverso" },
+    showFront: { ja: "表面を見る", es: "Ver frente" },
+    showBack: { ja: "裏面を見る", es: "Ver reverso" },
     tickets: [
       {
         id: "ticket-01",
         numberLabel: "01 / 03",
-        asset: { src: "/assets/ticket0.webp", width: 272, height: 563 },
+        asset: { src: "/assets/tickets/1-front.png", width: 1419, height: 2978 },
+        backAsset: { src: "/assets/tickets/1-back.png", width: 1419, height: 2977 },
         name: { ja: "レタブロ", es: "Retablo" },
       },
       {
         id: "ticket-02",
         numberLabel: "02 / 03",
-        asset: { src: "/assets/ticket1.webp", width: 272, height: 563 },
+        asset: { src: "/assets/tickets/2-front.png", width: 710, height: 1489 },
+        backAsset: { src: "/assets/tickets/2-back.png", width: 1418, height: 2977 },
         name: { ja: "マリネラ", es: "Marinera" },
       },
       {
         id: "ticket-03",
         numberLabel: "03 / 03",
-        asset: { src: "/assets/ticket2.webp", width: 272, height: 563 },
+        asset: { src: "/assets/tickets/3-front.png", width: 710, height: 1489 },
+        backAsset: { src: "/assets/tickets/3-back.png", width: 1418, height: 2977 },
         name: { ja: "リャマ", es: "Llama" },
       },
     ],
@@ -1439,15 +1176,17 @@ export const pulsoContent = {
     kickerPrefix: "07　/　",
     kickerLabel: { ja: "開催情報", es: "Exposición" },
     heading: {
-      ja: "開催情報",
-      es: "Exposición",
+      ja: "PULSO　ペルー文化展",
+      es: "PULSO · Exposición de cultura peruana",
     },
     dateRange: {
       ja: "2027.3.5（金）— 3.7（日）",
       es: "5–7 de marzo de 2027",
     },
-    hours: "10:00 – 16:00",
-    admission: { ja: "入場無料", es: "Entrada libre" },
+    hoursAdmission: {
+      ja: "10:00 – 16:00　入場無料",
+      es: "10:00 – 16:00 · Entrada libre",
+    },
     school: { ja: "東京デザイン専門学校", es: "Tokyo Design Academy" },
     gallery: {
       ja: "1号館 1階　ギャラリーAMI",
@@ -1478,3 +1217,8 @@ export const pulsoContent = {
     nextCategoryAria: { ja: "次のグッズ", es: "Siguiente categoría" },
   },
 } satisfies PulsoSiteContent;
+
+export const ticketViews = pulsoContent.special.tickets.flatMap((ticket) => [
+  { name: ticket.name, asset: ticket.asset, isBack: false },
+  { name: ticket.name, asset: ticket.backAsset, isBack: true },
+]);

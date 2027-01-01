@@ -5,17 +5,10 @@ import Image from "next/image";
 import { useLanguage } from "@/context/PulsoProviders";
 import { pulsoContent } from "@/data/pulsoContent";
 
-const SECTION_IDS = [
-  "about",
-  "culture",
-  "retablo",
-  "goods",
-  "special",
-  "visit",
-];
+const SECTION_IDS = pulsoContent.header.nav.map((link) => link.href.slice(1));
 
 export function Header() {
-  const { toggleLocale, t } = useLanguage();
+  const { locale, toggleLocale, t } = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeHref, setActiveHref] = useState<string | null>(null);
   const { header } = pulsoContent;
@@ -24,9 +17,11 @@ export function Header() {
     if (!menuOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
+        document.getElementById("menu")?.focus();
         setMenuOpen(false);
       }
     };
+    document.querySelector<HTMLElement>("#nav a")?.focus({ preventScroll: true });
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [menuOpen]);
@@ -38,7 +33,11 @@ export function Header() {
         setActiveHref(null);
         return;
       }
-      const headerHeight = window.innerWidth <= 760 ? 64 : 84;
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+        setActiveHref("#visit");
+        return;
+      }
+      const headerHeight = document.querySelector("header")!.offsetHeight;
       let current: string | null = null;
       for (const id of SECTION_IDS) {
         const el = document.getElementById(id);
@@ -58,11 +57,13 @@ export function Header() {
       window.removeEventListener("scroll", updateActive);
       window.removeEventListener("resize", updateActive);
     };
-  }, []);
+  }, [locale]);
 
   return (
-    <header>
-      <a href="#top" aria-label={t(header.logoAria)}>
+    <header onBlur={(event) => {
+      if (!event.currentTarget.contains(event.relatedTarget)) setMenuOpen(false);
+    }}>
+      <a onClick={() => setMenuOpen(false)} href="#top" aria-label={t(header.logoAria)}>
         <Image
           src={header.logo.src}
           width={header.logo.width}
